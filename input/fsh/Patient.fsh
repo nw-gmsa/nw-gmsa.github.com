@@ -62,5 +62,5 @@ Description: """
 
 Invariant: nw-patient-mrn-1
 Description: "A Patient SHALL NOT have more than one current Medical Record Number from the same assigner and system (a duplicate record). Previous MRNs are marked use = old"
-Expression: "identifier.where(type.coding.code = 'MR' and (use.empty() or use != 'old')).select(assigner.identifier.value & '|' & system).isDistinct()"
+Expression: "identifier.where(type.coding.where(code = 'MR').exists() and (use.empty() or use != 'old')).select(assigner.identifier.value & '|' & system).isDistinct()"
 Severity: #error

@@ -32,16 +32,16 @@ Expression: "response.exists() or focus.exists()"
 Severity: #error
 
 Invariant: nw-mh-focus-order
-Description: "An order message (O19, O21) SHALL have a ServiceRequest focus (MessageDefinition laboratory-order)"
-Expression: "(eventCoding.code = 'O21' or eventCoding.code = 'O19') implies focus.where(type = 'ServiceRequest' or resolve() is ServiceRequest).exists()"
+Description: "An order message (O19, O21) SHALL have a ServiceRequest focus (MessageDefinition laboratory-order). Acknowledgements are exempt"
+Expression: "(response.empty() and event.ofType(Coding).where(code = 'O21' or code = 'O19').exists()) implies focus.where(type = 'ServiceRequest' or resolve() is ServiceRequest).exists()"
 Severity: #error
 
 Invariant: nw-mh-focus-report
 Description: "A report message (R01) SHALL have a DiagnosticReport focus (MessageDefinition unsolicited-observation)"
-Expression: "eventCoding.code = 'R01' implies focus.where(type = 'DiagnosticReport' or resolve() is DiagnosticReport).exists()"
+Expression: "(response.empty() and event.ofType(Coding).where(code = 'R01').exists()) implies focus.where(type = 'DiagnosticReport' or resolve() is DiagnosticReport).exists()"
 Severity: #error
 
 Invariant: nw-mh-focus-document
 Description: "A document message (T02) SHALL have a DocumentReference focus"
-Expression: "eventCoding.code = 'T02' implies focus.where(type = 'DocumentReference' or resolve() is DocumentReference).exists()"
+Expression: "(response.empty() and event.ofType(Coding).where(code = 'T02').exists()) implies focus.where(type = 'DocumentReference' or resolve() is DocumentReference).exists()"
 Severity: #error

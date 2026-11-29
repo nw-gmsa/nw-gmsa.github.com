@@ -204,11 +204,11 @@ Description:    """
 * obeys nw-sr-placer-1 and nw-sr-specimen-subject-1
 
 Invariant: nw-sr-placer-1
-Description: "An order from the Order Placer (intent order, original-order or reflex-order) SHALL have an Order Placer Number (HL7 v2 ORC-2). Sub-orders and work orders may use the placer specimen identifier instead"
-Expression: "(intent = 'order' or intent = 'original-order' or intent = 'reflex-order') implies identifier.where(type.coding.code = 'PLAC').exists()"
+Description: "An order from the Order Placer (intent order, original-order or reflex-order) SHALL have an Order Placer Number (HL7 v2 ORC-2). Sub-orders and work orders may use the placer specimen identifier instead. The dWGS original order (subject a FamilyGeneticGroup) is exempt"
+Expression: "((intent = 'order' or intent = 'original-order' or intent = 'reflex-order') and subject.type != 'Group') implies identifier.where(type.coding.where(code = 'PLAC').exists()).exists()"
 Severity: #error
 
 Invariant: nw-sr-specimen-subject-1
 Description: "A Specimen for this order SHOULD have the same subject as the order. Exception: prenatal testing, where a maternal specimen is used for a fetal order"
-Expression: "specimen.resolve().all(subject.reference.empty() or %resource.subject.reference.empty() or subject.reference = %resource.subject.reference)"
+Expression: "specimen.resolve().all(subject.reference.empty() or %resource.subject.reference.empty() or (subject.reference = %resource.subject.reference) or (subject.identifier.value.exists() and subject.identifier.value = %resource.subject.identifier.value))"
 Severity: #warning

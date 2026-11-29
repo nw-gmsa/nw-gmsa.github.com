@@ -30,11 +30,11 @@ Expression: "entry.tail().all((%resource.entry.resource.descendants().ofType(Ref
 Severity: #warning
 
 Invariant: nw-msg-patient-1
-Description: "An order, report or document message (O19, O21, R01, T02) SHALL be about one patient: at most one Patient entry. Relatives are RelatedPerson or FamilyMemberHistory"
-Expression: "(entry.first().resource as MessageHeader).eventCoding.where(code = 'O19' or code = 'O21' or code = 'R01' or code = 'T02').exists() implies entry.where(resource is Patient).count() <= 1"
+Description: "An order, report or document message (O21, R01, T02) SHALL be about one patient: at most one Patient entry. Relatives are RelatedPerson or FamilyMemberHistory. Referrals (O19) are exempt, as they may carry the family"
+Expression: "entry.resource.ofType(MessageHeader).event.ofType(Coding).where(code = 'O21' or code = 'R01' or code = 'T02').exists() implies entry.where(resource is Patient).count() <= 1"
 Severity: #error
 
 Invariant: nw-msg-fetus-1
 Description: "A Patient with no NHS Number (e.g. a fetus) SHOULD be accompanied by the mother as a RelatedPerson (relationship MTH) with an NHS Number (HL7 v2 NK1)"
-Expression: "entry.resource.ofType(Patient).where(identifier.where(type.coding.code = 'NH').empty()).exists() implies entry.resource.ofType(RelatedPerson).where(relationship.coding.code = 'MTH' and identifier.where(type.coding.code = 'NH').exists()).exists()"
+Expression: "entry.resource.ofType(Patient).where(identifier.where(type.coding.where(code = 'NH').exists()).empty()).exists() implies entry.resource.ofType(RelatedPerson).where(relationship.coding.where(code = 'MTH').exists() and identifier.where(type.coding.where(code = 'NH').exists()).exists()).exists()"
 Severity: #warning

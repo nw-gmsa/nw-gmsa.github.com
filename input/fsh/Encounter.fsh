@@ -54,5 +54,5 @@ Description:    """
 
 Invariant: nw-encounter-id-1
 Description: "An Encounter SHALL have exactly one Visit Number (VN) or Hospital Provider Spell Identifier (AN) - HL7 v2 PV1-19"
-Expression: "identifier.where(type.coding.code = 'VN' or type.coding.code = 'AN').count() = 1"
+Expression: "identifier.where(type.coding.where(code = 'VN' or code = 'AN').exists()).count() = 1"
 Severity: #error
