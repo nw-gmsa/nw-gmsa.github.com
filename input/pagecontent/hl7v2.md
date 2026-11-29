@@ -826,6 +826,7 @@ This is based on the definition of OBR from [Digital Health and Care Wales - HL7
 | OBR-7     | Observation Date/Time              | TS          | R for ORU_R01 <span class="badge badge-danger">S</span>                               |                                                                                   | 20170126135745                                                              | When the specimen/observation was taken (ubiquitous term: **Observation Date/Time**). |
 | OBR-16    | Ordering Provider                  |             | R                                            | [Organisation Code](StructureDefinition-OrganisationCode.html)          |                                           | The organisation that placed the order (ubiquitous terms: **Ordering Facility**, **Trust**). |
 | OBR-22    | Results Rpt/Status Chng -Date/Time | TS          | R for ORU_R01 <span class="badge badge-danger">S</span>                                             |                                                                                   | 20170126135745                                                              | When the report's status last changed, e.g. when finalised (ubiquitous term: **Report Status Date/Time**). |
+| OBR-24    | Diagnostic Serv Sect ID            | ID          | O - SHOULD                                   | [HL7 Table 0074](https://terminology.hl7.org/CodeSystem-v2-0074.html)             | SP                                                                          | The laboratory discipline that produced the report, e.g. `GE` Genetics, `SP` Surgical Pathology, `CH` Chemistry, `HM` Haematology, `MB` Microbiology. Maps to `DiagnosticReport.category` and the result Observations' category. Should be sent by pathology laboratories, and for any prior (non-genomic) result carried in an order. See the note below for the default when it is absent (ubiquitous terms: **Diagnostic Service Section**, **Discipline**). |
 | OBR-25    | Result Status                      |             |                                              |                                                                                   |                                                                             | Whether the result is preliminary, final, corrected, etc. (ubiquitous term: **Result Status**). |
 | OBR-31    | Reason for Study                   | CWE         | O                                            | [Genomic Clinical Indication Codes](ValueSet-GenomicClinicalIndicationCodes.html) | R210^Lynch syndrome^GenomicClinicalIndication                               | The clinical reason the test was requested (ubiquitous terms: **Clinical Indication**, **Reason for Referral**). |
 | OBR-32    | Principal Result Interpreter       | [NDL](#ndl) | O - SHOULD                                   | [Practitioner Identifier](StructureDefinition-PractitionerIdentifier.html)                       |  C3456789^Darwin^Samuel^^^Dr^^^GMC                                                                            | The clinician who interpreted/authorised the result (ubiquitous terms: **Reporting Clinician**, **Authoriser**). |
@@ -836,6 +837,17 @@ This is based on the definition of OBR from [Digital Health and Care Wales - HL7
 
 <div class="alert alert-warning" role="alert">
 <b>ORC-3 and OBR-3:</b> HL7 v2.5.1 expects OBR-3 to repeat ORC-3. In this guide they can differ: ORC-3 is the laboratory's number for the order (e.g. iGene R-Number, <code>ServiceRequest.identifier</code>) and OBR-3 is its number for each test/report under that order (e.g. iGene T-Number, <code>DiagnosticReport.identifier</code>). This follows the <a href="https://build.fhir.org/ig/HL7/v2-to-fhir/ConceptMap-message-oru-r01-to-bundle.html" _target="_blank">v2 to FHIR ORU_R01 mapping</a>. Receivers that check ORC-3 = OBR-3 need to allow for this.
+</div>
+
+<div class="alert alert-warning" role="alert">
+<b>OBR-24 Diagnostic Service Section:</b> OBR-24 is optional, because many genomic laboratory systems don't send it. When it is present and is an <a href="https://terminology.hl7.org/CodeSystem-v2-0074.html" _target="_blank">HL7 Table 0074</a> code, it is the <code>DiagnosticReport.category</code>. Values that aren't Table 0074 codes are ignored. When it is absent, the category is worked out in this order:
+<ol>
+<li><code>GE</code> (Genetics) when OBR-4 is a <a href="ValueSet-GenomicTestCodes.html">Genomic Test Directory</a> or Digital Genomic Test Services code, or a genomic laboratory's own test code.</li>
+<li><code>LAB</code> (Laboratory) for a prior result carried in an order, such as the original histopathology report sent with a pathology reflex order.</li>
+<li><code>GE</code> when the message is from a genomic laboratory (MSH-3/MSH-4).</li>
+<li>Otherwise <code>LAB</code>.</li>
+</ol>
+So a pathology report without OBR-24 is never categorised as Genetics, but it is only recorded as generic Laboratory. Pathology laboratories should send OBR-24 so the specific discipline (e.g. <code>SP</code>, <code>CH</code>, <code>HM</code>) is kept.
 </div>
 
 <div class="alert alert-info" role="alert">
