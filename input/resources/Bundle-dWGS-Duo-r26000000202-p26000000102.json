@@ -23,7 +23,7 @@
         "sender": {
           "identifier": {
             "system": "https://fhir.nhs.uk/Id/ods-organization-code",
-            "value": "699N0"
+            "value": "699C0"
           }
         },
         "destination": [
@@ -121,7 +121,7 @@
             "assigner": {
               "identifier": {
                 "system": "https://fhir.nhs.uk/Id/ods-organization-code",
-                "value": "699N0"
+                "value": "699C0"
               }
             },
             "type": {
@@ -138,7 +138,7 @@
             "assigner": {
               "identifier": {
                 "system": "https://fhir.nhs.uk/Id/ods-organization-code",
-                "value": "699N0"
+                "value": "699C0"
               }
             },
             "type": {
@@ -156,7 +156,7 @@
           "assigner": {
             "identifier": {
               "system": "https://fhir.nhs.uk/Id/ods-organization-code",
-              "value": "699N0"
+              "value": "699C0"
             }
           },
           "type": {
@@ -340,9 +340,9 @@
         "organization": {
           "identifier": {
             "system": "https://fhir.nhs.uk/Id/ods-organization-code",
-            "value": "699N0"
+            "value": "699C0"
           },
-          "display": "Northern Genetics Service, Newcastle (NE&Y Genomics)"
+          "display": "The Leeds Genetics Laboratory (NE&Y Genomics)"
         }
       }
     },
@@ -402,7 +402,7 @@
             "assigner": {
               "identifier": {
                 "system": "https://fhir.nhs.uk/Id/ods-organization-code",
-                "value": "699N0"
+                "value": "699C0"
               }
             }
           }
@@ -437,6 +437,16 @@
           "reference": "urn:uuid:f0b551dd-23d8-4eac-81af-8675dd1873fb",
           "type": "PractitionerRole"
         },
+        "performer": [
+          {
+            "type": "Organization",
+            "identifier": {
+              "system": "https://fhir.nhs.uk/Id/ods-organization-code",
+              "value": "699X0"
+            },
+            "display": "NHS North West Genomics"
+          }
+        ],
         "specimen": [
           {
             "reference": "urn:uuid:e67648e0-5874-45f2-8e8b-eda1cf5a46cc",

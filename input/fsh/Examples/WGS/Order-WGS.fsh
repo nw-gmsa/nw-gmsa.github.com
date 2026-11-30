@@ -11,8 +11,8 @@ Usage: #example
 * practitioner.display = "Duty Scientist on behalf of NEYGLH Medical"
 
 * organization.identifier.system = $ods-code
-* organization.identifier.value = "699N0"
-* organization.display = "Northern Genetics Service, Newcastle (NE&Y Genomics)"
+* organization.identifier.value = "699C0"
+* organization.display = "The Leeds Genetics Laboratory (NE&Y Genomics)"
 
 
 Instance: ServiceRequest-WGS
@@ -24,7 +24,7 @@ Usage: #example
 * identifier[OrderPlacerNumber].type = $v2-0203#PLAC
 * identifier[OrderPlacerNumber].value = "4000000004"
 * identifier[OrderPlacerNumber].assigner.identifier.system = $ods-code
-* identifier[OrderPlacerNumber].assigner.identifier.value = "699N0"
+* identifier[OrderPlacerNumber].assigner.identifier.value = "699C0"
 
 * requisition
   * type = $v2-0203#PGN
@@ -44,7 +44,7 @@ Usage: #example
   * type = #PractitionerRole
   * reference = "urn:uuid:d8573b87-4984-48e4-87f5-599509c0a5bc"
   * identifier.system = $ods-code
-  * identifier.value = "699N0"
+  * identifier.value = "699C0"
 
 * subject.reference = "urn:uuid:eaf97963-82df-4623-9bab-ab9476b295d7"
 * subject.display = "Gilly BROUGH"
@@ -74,13 +74,13 @@ Usage: #example
   * value = "D26-1B04"
   * type = $v2-0203#FILL
   * assigner.identifier.system = $ods-code
-  * assigner.identifier.value = "699N0"
+  * assigner.identifier.value = "699C0"
 * accessionIdentifier
   * system = "https://genomicsengland.co.uk/healthcare/primary-sample-id"
   * value = "S26-1A04"
   * type = $v2-0203#ACSN
   * assigner.identifier.system = $ods-code
-  * assigner.identifier.value = "699N0"
+  * assigner.identifier.value = "699C0"
 * container[0].extension[device].valueReference.type = "Device"
 * container[0].extension[device].valueReference.display = "DNA tube (FluidX 2D barcode)"
 * container[0].identifier[0].system = "https://genomicsengland.co.uk/healthcare/lab-sample-id"

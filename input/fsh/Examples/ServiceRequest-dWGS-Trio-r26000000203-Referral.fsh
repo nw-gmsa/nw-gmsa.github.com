@@ -46,8 +46,8 @@ Usage: #example
 * performer[organization]
   * type = #Organization
   * identifier.system = $ods-code
-  * identifier.value = "699N0"
-  * display = "Northern Genetics Service, Newcastle (NE&Y Genomics)"
+  * identifier.value = "699C0"
+  * display = "The Leeds Genetics Laboratory (NE&Y Genomics)"
 
 * authoredOn = "2026-08-10"
 

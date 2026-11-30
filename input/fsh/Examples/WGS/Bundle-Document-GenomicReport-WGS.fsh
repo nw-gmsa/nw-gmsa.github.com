@@ -118,7 +118,7 @@ Usage: #inline
   * identifier.type = $v2-0203#PLAC
   * identifier.value = "4000000004"
   * identifier.assigner.identifier.system = $ods-code
-  * identifier.assigner.identifier.value = "699N0"
+  * identifier.assigner.identifier.value = "699C0"
   * reference = "urn:uuid:74e1181c-035a-42c4-9f05-d14831a99980"
 * specimen[+].reference = "urn:uuid:ace6ede5-177c-4560-a407-02e27a6545bc"
 * status = #final

@@ -1,6 +1,6 @@
 // FHIR Messages for the Whole Genome Sequencing ExampleScenario: the Laboratory Order (LAB-1) for the dWGS Trio
 // referral r26000000203 from North Cumbria Integrated Care NHS FT (RNN) to the Requesting Genomic Laboratory
-// (NE&Y Genomics, 699N0), and the RGL's Laboratory Report (LAB-3) back to the Trust. The integration engine looks up the
+// (NE&Y Genomics, 699C0), and the RGL's Laboratory Report (LAB-3) back to the Trust. The integration engine looks up the
 // participant results and adds them to the Laboratory Report as an enhanced R01, used internally before the FHIR Document.
 // In practice the referral is registered in Genomics England's TOMS, which is not FHIR; the O19 message
 // illustrates the content of the referral as it reaches the RGL. Its subject is the family.
@@ -22,7 +22,7 @@ Usage: #example
 * sender.identifier.value = "RNN"
 * sender.display = "NORTH CUMBRIA INTEGRATED CARE NHS FOUNDATION TRUST"
 * destination.receiver.identifier.system = $ods-code
-* destination.receiver.identifier.value = "699N0"
+* destination.receiver.identifier.value = "699C0"
 * destination.receiver.display = "NE&Y GENOMICS"
 * destination.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/NEYGenomics"
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/RNN"
@@ -49,9 +49,9 @@ Usage: #example
 RuleSet: WGSReferralReportContent
 * identifier[ReportIdentifier]
   * value = "NEY26-r26000000203"
-  * system = "http://www.acme.org/diagnosticreport/identifiers/699N0"
+  * system = "http://www.acme.org/diagnosticreport/identifiers/699C0"
   * assigner.identifier.system = $ods-code
-  * assigner.identifier.value = "699N0"
+  * assigner.identifier.value = "699C0"
 * basedOn[OrderFillerNumber]
   * type = "ServiceRequest"
   * identifier.type = $v2-0203#FILL
@@ -72,7 +72,7 @@ RuleSet: WGSReferralReportContent
 * issued = "2026-11-02T12:00:00+00:00"
 * performer[organization]
   * identifier.system = $ods-code
-  * identifier.value = "699N0"
+  * identifier.value = "699C0"
   * type = #Organization
   * display = "NE&Y GENOMICS"
 * resultsInterpreter[author]
@@ -116,7 +116,7 @@ Usage: #example
 * meta.lastUpdated = "2026-11-02T12:00:00+00:00"
 * eventCoding = http://terminology.hl7.org/CodeSystem/v2-0003#R01
 * sender.identifier.system = $ods-code
-* sender.identifier.value = "699N0"
+* sender.identifier.value = "699C0"
 * sender.display = "NE&Y GENOMICS"
 * destination.receiver.identifier.system = $ods-code
 * destination.receiver.identifier.value = "RNN"
@@ -151,7 +151,7 @@ Usage: #example
 * meta.lastUpdated = "2026-11-02T12:05:00+00:00"
 * eventCoding = http://terminology.hl7.org/CodeSystem/v2-0003#R01
 * sender.identifier.system = $ods-code
-* sender.identifier.value = "699N0"
+* sender.identifier.value = "699C0"
 * sender.display = "NE&Y GENOMICS"
 * destination.receiver.identifier.system = $ods-code
 * destination.receiver.identifier.value = "699X0"
@@ -186,7 +186,7 @@ Title: "Variant - MECP2, dWGS Trio referral r26000000203"
 Description: "Fictitious example: the de novo MECP2 variant found in the Proband by trio whole genome sequencing, interpreted by the RGL"
 Usage: #example
 
-* insert GenomicResultObservation(59721fb3-b791-4ff8-8f8d-a9a44c602c05, 2026-10-28T14:10:00+00:00, 699N0, NE&Y GENOMICS)
+* insert GenomicResultObservation(59721fb3-b791-4ff8-8f8d-a9a44c602c05, 2026-10-28T14:10:00+00:00, 699C0, NE&Y GENOMICS)
 * code = $loinc#69548-6 "Genetic variant assessment"
 * subject.reference = "https://fhir.nwgenomics.nhs.uk/Patient/Patient-Brough"
 * subject.display = "Gilly BROUGH"
@@ -217,7 +217,7 @@ Title: "Diagnostic Implication - MECP2, dWGS Trio referral r26000000203"
 Description: "Fictitious example: pathogenic classification of the de novo MECP2 variant"
 Usage: #example
 
-* insert GenomicResultObservation(c19d9c74-cfb6-428d-8ce8-7aca96b5f53b, 2026-10-28T14:10:00+00:00, 699N0, NE&Y GENOMICS)
+* insert GenomicResultObservation(c19d9c74-cfb6-428d-8ce8-7aca96b5f53b, 2026-10-28T14:10:00+00:00, 699C0, NE&Y GENOMICS)
 * subject.reference = "https://fhir.nwgenomics.nhs.uk/Patient/Patient-Brough"
 * subject.display = "Gilly BROUGH"
 * subject.identifier
@@ -237,7 +237,7 @@ Usage: #example
 * identifier[+].value = "0349b609-bc9c-40e2-8c34-ee322adceca8"
 * identifier[=].system = "http://www.example.org/documentreference/identifier"
 * identifier[=].assigner.identifier.system = $ods-code
-* identifier[=].assigner.identifier.value = "699N0"
+* identifier[=].assigner.identifier.value = "699C0"
 * status = #current
 * date = "2026-11-02T12:00:00+00:00"
 * type = $sct#1054161000000101 "Genetic report"
@@ -245,10 +245,10 @@ Usage: #example
   * reference = "urn:uuid:efc76d09-a4d9-46cb-8aa5-98748594ceae"
   * type = "DiagnosticReport"
   * identifier.type = $v2-0203#FILL
-  * identifier.system = "http://www.acme.org/diagnosticreport/identifiers/699N0"
+  * identifier.system = "http://www.acme.org/diagnosticreport/identifiers/699C0"
   * identifier.value = "NEY26-r26000000203"
   * identifier.assigner.identifier.system = $ods-code
-  * identifier.assigner.identifier.value = "699N0"
+  * identifier.assigner.identifier.value = "699C0"
 * context.related[OrderGroupNumber]
   * type = "ServiceRequest"
   * identifier.type = $v2-0203#PGN
@@ -266,7 +266,7 @@ Usage: #example
   * system = "https://fhir.nhs.uk/Id/nhs-number"
   * value = "9737383362"
 * author[+].identifier.system = $ods-code
-* author[=].identifier.value = "699N0"
+* author[=].identifier.value = "699C0"
 * custodian.identifier.system = $ods-code
-* custodian.identifier.value = "699N0"
+* custodian.identifier.value = "699C0"
 
