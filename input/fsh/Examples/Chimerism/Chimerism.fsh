@@ -5,6 +5,7 @@
 // https://github.com/nw-gmsa/Testing/blob/main/Input/Chimerism/Clatterbridge-REN-ORU_R01.txt
 // Fictitious example: identifiers, dates and results are illustrative only.
 
+// Ned LIVERPOOL as the subject - used by the Lynch syndrome pathology reflex examples
 RuleSet: LiverpoolSubject
 * subject.reference = "urn:uuid:d6faafcf-db64-4c11-9da8-25f36774c1bd"
 * subject.display = "Ned LIVERPOOL"
@@ -12,12 +13,20 @@ RuleSet: LiverpoolSubject
   * system = "https://fhir.nhs.uk/Id/nhs-number"
   * value = "9737383206"
 
+// Deviprasad CHERUPARA, the Chimerism Monitoring scenario's patient
+RuleSet: CheruparaSubject
+* subject.reference = "urn:uuid:3f7a2c1e-6b8d-4e2f-9a1c-5d0e7b4c2a19"
+* subject.display = "Deviprasad CHERUPARA"
+* subject.identifier
+  * system = "https://fhir.nhs.uk/Id/nhs-number"
+  * value = "9730146950"
+
 // Result Observation: OBX-3 LOINC code, then the local Histotrac (IMM) code from OBX-3.4
 RuleSet: ChimerismResult(id, loinc, loincDisplay, local)
 * insert GenomicResultObservation({id}, 2026-08-17T10:32:00+01:00, R0A, MANCHESTER UNIVERSITY NHS FOUNDATION TRUST)
 * code.coding[+] = $loinc#{loinc} "{loincDisplay}"
 * code.coding[+] = Chimerism#{local}
-* insert LiverpoolSubject
+* insert CheruparaSubject
 * specimen.reference = "urn:uuid:9e62aa72-44d2-4f12-9520-675786ddd362"
 
 Instance: PractitionerRole-Requester-Haematology-REN
@@ -62,7 +71,7 @@ Usage: #example
   * assigner.identifier.value = "REN"
 
 * status = #available
-* insert LiverpoolSubject
+* insert CheruparaSubject
 * type = $sct#119297000 "Blood specimen"
 * collection.collectedDateTime = "2026-08-10T09:15:00+01:00"
 
@@ -93,7 +102,7 @@ Usage: #example
   * reference = "urn:uuid:7dfc232c-0b01-46e6-834a-95a85b9090c9"
   * identifier.system = $ods-code
   * identifier.value = "REN"
-* insert LiverpoolSubject
+* insert CheruparaSubject
 * performer[+]
   * type = #Organization
   * identifier.system = $ods-code
@@ -131,7 +140,7 @@ Description: "Fictitious example: the LAB-1 Laboratory Order in the [Chimerism M
 Usage: #example
 * insert MessageBundle("urn:uuid:cdbef8e9-1ffa-470c-aa9e-22b335af3d5a", "2026-08-10T09:00:00+01:00")
 * insert EntryDocument("urn:uuid:8cca19a8-57ea-40d8-9355-05dae22576a6", MessageHeader-O21-Chimerism)
-* insert EntryDocument("urn:uuid:d6faafcf-db64-4c11-9da8-25f36774c1bd", Patient-Liverpool)
+* insert EntryDocument("urn:uuid:3f7a2c1e-6b8d-4e2f-9a1c-5d0e7b4c2a19", Patient-Cherupara)
 * insert EntryDocument("urn:uuid:fae1337c-11bd-471d-9cf8-0ad85d257d7b", ServiceRequest-Chimerism)
 * insert EntryDocument("urn:uuid:7dfc232c-0b01-46e6-834a-95a85b9090c9", PractitionerRole-Requester-Haematology-REN)
 * insert EntryDocument("urn:uuid:d327a578-2a4f-44ed-9ed4-39b479cb444e", Specimen-Chimerism-Order)
@@ -151,14 +160,14 @@ Usage: #example
   * assigner.identifier.system = $ods-code
   * assigner.identifier.value = "R0A"
 * status = #available
-* insert LiverpoolSubject
+* insert CheruparaSubject
 * type = $sct#119297000 "Blood specimen"
 * collection.collectedDateTime = "2026-08-10T09:15:00+01:00"
 * receivedTime = "2026-08-10T11:00:00+01:00"
 
 Instance: Observation-Chimerism-Recipient
 InstanceOf: LaboratoryAnalyteResult
-Title: "Observation - recipient-derived cells (chimerism), Ned Liverpool"
+Title: "Observation - recipient-derived cells (chimerism), Deviprasad Cherupara"
 Description: "Fictitious example: 0% recipient-derived cells in peripheral blood by STR (OBX 1), i.e. full donor chimerism. Method and kit from the report's NTE segments"
 Usage: #example
 
@@ -169,7 +178,7 @@ Usage: #example
 
 Instance: Observation-Chimerism-InformativeMarkers
 InstanceOf: LaboratoryAnalyteResult
-Title: "Observation - informative STR markers (chimerism), Ned Liverpool"
+Title: "Observation - informative STR markers (chimerism), Deviprasad Cherupara"
 Description: "Fictitious example: the STR markers that distinguish donor from recipient (OBX 2, a repeating value in HL7 v2)"
 Usage: #example
 
@@ -178,7 +187,7 @@ Usage: #example
 
 Instance: Observation-Chimerism-CellType
 InstanceOf: LaboratoryAnalyteResult
-Title: "Observation - cell type tested (chimerism), Ned Liverpool"
+Title: "Observation - cell type tested (chimerism), Deviprasad Cherupara"
 Description: "Fictitious example: the cells the DNA was extracted from (OBX 3) - peripheral blood leukocytes, no cell selection"
 Usage: #example
 
@@ -187,7 +196,7 @@ Usage: #example
 
 Instance: Observation-Chimerism-TimePostTransplant
 InstanceOf: LaboratoryAnalyteResult
-Title: "Observation - time since transplant (chimerism), Ned Liverpool"
+Title: "Observation - time since transplant (chimerism), Deviprasad Cherupara"
 Description: "Fictitious example: 31 months since the stem cell transplant (OBX 4)"
 Usage: #example
 
@@ -196,7 +205,7 @@ Usage: #example
 
 Instance: Observation-Chimerism-TransplantDate
 InstanceOf: LaboratoryAnalyteResult
-Title: "Observation - date of transplant (chimerism), Ned Liverpool"
+Title: "Observation - date of transplant (chimerism), Deviprasad Cherupara"
 Description: "Fictitious example: the date of the stem cell transplant (OBX 5)"
 Usage: #example
 
@@ -205,7 +214,7 @@ Usage: #example
 
 Instance: Observation-Chimerism-DonorID
 InstanceOf: LaboratoryAnalyteResult
-Title: "Observation - donor identifier (chimerism), Ned Liverpool"
+Title: "Observation - donor identifier (chimerism), Deviprasad Cherupara"
 Description: "Fictitious example: the stem cell donor's identifier (OBX 6)"
 Usage: #example
 
@@ -214,13 +223,13 @@ Usage: #example
 
 Instance: DiagnosticReport-Chimerism-Report
 InstanceOf: LaboratoryReport
-Title: "Diagnostic Report - GT1368 Chimerism by STR Testing, Ned Liverpool"
+Title: "Diagnostic Report - GT1368 Chimerism by STR Testing, Deviprasad Cherupara"
 Description: "Fictitious example: the Histocompatibility and Immunogenetics laboratory's LAB-3 report, based on the Laboratory Order (identified by its Order Placer Number), with the chimerism results and the report as a PDF"
 Usage: #example
 
 // Hand-written narrative: a generated one links presentedForm.url, and urn: is not a valid hyperlink scheme
 * text.status = #generated
-* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>GT1368 Chimerism by STR Testing - Post Stem Cell Transplant, for Ned LIVERPOOL. Recipient-derived cells 0% in peripheral blood, 31 months after transplant.</p></div>"
+* text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>GT1368 Chimerism by STR Testing - Post Stem Cell Transplant, for Deviprasad CHERUPARA. Recipient-derived cells 0% in peripheral blood, 31 months after transplant.</p></div>"
 * identifier[ReportIdentifier]
   * value = "C,26.6512478.P"
   * system = "http://www.acme.org/diagnosticreport/identifiers/R0A"
@@ -238,7 +247,7 @@ Usage: #example
 * code.coding[ProcedureCodeDigitalGenomicTestServices] = $DGTS#GT1368 "Chimerism by STR Testing - Post Stem Cell Transplant"
 * code.coding[UKCoreReportCode] = $sct#4241000179101 "Laboratory report"
 * code.coding[2] = $loinc#112449-4 "Chimerism post transplant panel without cell selection - Specimen"
-* insert LiverpoolSubject
+* insert CheruparaSubject
 * effectiveDateTime = "2026-08-10T09:15:00+01:00"
 * issued = "2026-08-17T10:32:00+01:00"
 * performer[organization]
@@ -261,13 +270,13 @@ Usage: #example
 * result[+].reference = "urn:uuid:58e8efd4-49c3-4eba-a55b-381f98dbd5a3"
 * result[+].reference = "urn:uuid:0e897244-1636-4eb5-b94a-0f19042499bf"
 * conclusion = "Recipient-derived cells 0% (full donor chimerism)."
-* insert ReportPDF(urn:uuid:490dd702-7121-482d-ba0a-d5af6382f65a, GT1368 Chimerism Report - Ned LIVERPOOL, 2026-08-17)
+* insert ReportPDF(urn:uuid:490dd702-7121-482d-ba0a-d5af6382f65a, GT1368 Chimerism Report - Deviprasad CHERUPARA, 2026-08-17)
 
 // The report PDF (HL7 v2 OBX 7, ED) - written out rather than ReportPDFDocumentReferenceByIdentifier, which is for
 // Genomic Test Directory genetic reports
 Instance: DocumentReference-Chimerism-Report
 InstanceOf: DocumentReference
-Title: "Document Reference - GT1368 Chimerism Report PDF, Ned Liverpool"
+Title: "Document Reference - GT1368 Chimerism Report PDF, Deviprasad Cherupara"
 Description: "Fictitious example: the Histocompatibility and Immunogenetics laboratory's LAB-3 report as a PDF, related to its DiagnosticReport and the Laboratory Order"
 Usage: #example
 
@@ -278,7 +287,7 @@ Usage: #example
 * status = #current
 * date = "2026-08-17T10:32:00+01:00"
 * type = $sct#909871000000100 "Histocompatibility and immunogenetics"
-* insert LiverpoolSubject
+* insert CheruparaSubject
 * context.related[DiagnosticReport]
   * type = "DiagnosticReport"
   * identifier.type = $v2-0203#FILL
@@ -330,7 +339,7 @@ Description: "Fictitious example: the LAB-3 Laboratory Report in the [Chimerism 
 Usage: #example
 * insert MessageBundle("urn:uuid:e540dbc7-9693-4143-9049-d747ca78ca60", "2026-08-17T10:33:23+01:00")
 * insert EntryDocument("urn:uuid:7a20614c-05d3-4879-836d-e669b772e515", MessageHeader-R01-Chimerism)
-* insert EntryDocument("urn:uuid:d6faafcf-db64-4c11-9da8-25f36774c1bd", Patient-Liverpool)
+* insert EntryDocument("urn:uuid:3f7a2c1e-6b8d-4e2f-9a1c-5d0e7b4c2a19", Patient-Cherupara)
 * insert EntryDocument("urn:uuid:fd62bc04-10f6-4f00-a3d2-204547d9f54d", DiagnosticReport-Chimerism-Report)
 * insert EntryDocument("urn:uuid:f347bd24-5317-426d-a7df-2745213ba695", Observation-Chimerism-Recipient)
 * insert EntryDocument("urn:uuid:72098b78-c517-459d-8282-415de55f5c4f", Observation-Chimerism-InformativeMarkers)
