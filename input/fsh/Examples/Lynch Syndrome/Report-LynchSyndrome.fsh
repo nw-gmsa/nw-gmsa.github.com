@@ -23,7 +23,7 @@ Usage: #example
   * identifier.system = "http://www.acme.org/servicerequest"
   * identifier.value = "66717"
   * identifier.assigner.identifier.system = $ods-code
-  * identifier.assigner.identifier.value = "699X0"
+  * identifier.assigner.identifier.value = "R0A"
 * status = #final
 * category[Genetics] = http://terminology.hl7.org/CodeSystem/v2-0074#GE "Genetics"
 * code.coding[+] = $GTD#R210.2

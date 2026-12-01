@@ -173,9 +173,12 @@ Usage: #example
   * assigner.identifier.system = $ods-code
   * assigner.identifier.value = "690S0"
 * status = #completed
-* intent = #filler-order
+// The Trust's order: from the oncologist at Manchester University NHS FT to its pathology laboratory - the first order in
+// Ned Liverpool's chain (histopathology, the genomic reflex, the referral to clinical genetics, R210.2)
+* intent = #order
 * category[+] = $sct#108252007 "Laboratory procedure"
-* code = http://www.acme.org/CodeSystem/690S0#HISTO "Histopathology"
+* code.coding[+] = http://www.acme.org/CodeSystem/690S0#HISTO "Histopathology"
+* code.coding[+] = $sct#306206005
 * insert LiverpoolSubject
 * insert LynchReflexSpell
 * requester

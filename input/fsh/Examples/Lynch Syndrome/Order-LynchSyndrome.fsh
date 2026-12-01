@@ -5,14 +5,14 @@
 Instance: ServiceRequest-LynchSyndrome
 InstanceOf: ServiceRequest
 Title: "ServiceRequest - R210.2 Inherited MMR deficiency (Lynch syndrome)"
-Description: "Fictitious example: request for Lynch syndrome germline testing after tumour MMR immunohistochemistry showed loss of MLH1 and PMS2"
+Description: "Fictitious example: request for Lynch syndrome germline testing by clinical genetics, after tumour MMR immunohistochemistry showed loss of MLH1 and PMS2 and the oncologist referred Ned Liverpool to clinical genetics (basedOn the referral)"
 Usage: #example
 
 * identifier[OrderPlacerNumber].type = $v2-0203#PLAC
 * identifier[OrderPlacerNumber].system = "http://www.acme.org/servicerequest"
 * identifier[OrderPlacerNumber].value = "66717"
 * identifier[OrderPlacerNumber].assigner.identifier.system = $ods-code
-* identifier[OrderPlacerNumber].assigner.identifier.value = "699X0"
+* identifier[OrderPlacerNumber].assigner.identifier.value = "R0A"
 
 * status = #active
 * intent = #order
@@ -23,11 +23,23 @@ Usage: #example
 
 * code = $test-directory#R210.2
 
+// Ordered by clinical genetics, which received the oncologist's referral
 * requester
   * type = #PractitionerRole
-  * reference = "urn:uuid:ee9b8fcc-c233-43e1-b7fb-b58ce4cf1db8"
+  * reference = "urn:uuid:3c9e0f6a-7b21-4d4e-9f3a-2a8c5d1e7b44"
   * identifier.system = $ods-code
   * identifier.value = "R0A"
+  * display = "FICTITIOUS, Miriam"
+
+// The referral to clinical genetics (O19) this order follows, by its Order Placer Number
+* basedOn[+]
+  * type = "ServiceRequest"
+  * identifier.type = $v2-0203#PLAC
+  * identifier.system = "http://www.acme.org/servicerequest/R0A"
+  * identifier.value = "R0A-REF-23-0917"
+  * identifier.assigner.identifier.system = $ods-code
+  * identifier.assigner.identifier.value = "R0A"
+  * display = "Referral to clinical genetics"
 
 * subject.reference = "urn:uuid:d6faafcf-db64-4c11-9da8-25f36774c1bd"
 * subject.display = "Ned LIVERPOOL"
@@ -120,8 +132,8 @@ Usage: #example
 * insert EntryDocument("urn:uuid:d6faafcf-db64-4c11-9da8-25f36774c1bd", Patient-Liverpool)
 * insert EntryDocument("urn:uuid:c0627dab-6f98-4846-beba-d9412ed3a60e", ServiceRequest-LynchSyndrome)
 * insert EntryDocument("urn:uuid:b39fa232-e0b8-4589-b12c-fd038d0d0b7f", Encounter-LynchReflex-Spell)
-// Requester PractitionerRole
-* insert EntryDocument("urn:uuid:ee9b8fcc-c233-43e1-b7fb-b58ce4cf1db8", ee9b8fcc-c233-43e1-b7fb-b58ce4cf1db8)
+// Requester PractitionerRole (clinical genetics)
+* insert EntryDocument("urn:uuid:3c9e0f6a-7b21-4d4e-9f3a-2a8c5d1e7b44", PractitionerRole-ClinicalGeneticist-R0A)
 * insert EntryDocument("urn:uuid:635eaecb-a9c9-488e-978b-f63b12ce52b1", Specimen-LynchSyndrome)
 // Copy of the pathology report (ServiceRequest.supportingInfo)
 * insert EntryDocument("urn:uuid:5bbcf981-f3bc-4f17-ad6b-330ce6aedbf0", DocumentReference-LynchSyndrome-PathologyReport)
@@ -188,8 +200,8 @@ Usage: #example
 
 Instance: ServiceRequest-LynchSyndrome-Referral
 InstanceOf: http://hl7.org/fhir/StructureDefinition/ServiceRequest
-Title: "ServiceRequest - Referral of the Liverpool family to clinical genetics (predictive testing)"
-Description: "Fictitious example: after the Laboratory Report finds a pathogenic MLH1 variant, the requesting clinician refers the family to clinical genetics so other members can be tested. A clinical referral, not a laboratory order: the subject is the family, and the testing done is referenced as the Genomic Report document on the central registry."
+Title: "ServiceRequest - Referral of the Liverpool family to clinical genetics (suspected Lynch syndrome)"
+Description: "Fictitious example: tumour MMR immunohistochemistry shows loss of MLH1 and PMS2 and the reflex test finds no MLH1 promoter hypermethylation, so the oncologist refers the family to clinical genetics, which orders Ned Liverpool's R210.2 germline testing (basedOn this referral) and, if a pathogenic variant is found, sees the family for predictive testing. A clinical referral, not a laboratory order: the subject is the family, and the pathology report is referenced as supporting information."
 Usage: #example
 
 * identifier[+]
@@ -206,7 +218,7 @@ Usage: #example
   * reference = "urn:uuid:02e60af2-7ffd-427e-870d-1b8c662fdc64"
   * type = "Group"
   * display = "Liverpool family"
-* authoredOn = "2023-09-15"
+* authoredOn = "2023-09-04"
 * requester
   * type = "PractitionerRole"
   * reference = "urn:uuid:ee9b8fcc-c233-43e1-b7fb-b58ce4cf1db8"
@@ -219,9 +231,9 @@ Usage: #example
 * reasonCode[+] = $GCC#R210 "Inherited MMR deficiency (Lynch syndrome)"
 * supportingInfo[+]
   * type = "DocumentReference"
-  * reference = "urn:uuid:7163f6f6-24f3-47ee-bb9c-c88b7591e93a"
-  * display = "R210.2 Genomic Report document (central registry), Ned Liverpool"
-* note[+].text = "Heterozygous pathogenic germline MLH1 variant (Lynch syndrome) found in Ned Liverpool. Please see the family for genetic counselling and predictive testing of relatives for the same variant."
+  * reference = "urn:uuid:5bbcf981-f3bc-4f17-ad6b-330ce6aedbf0"
+  * display = "Cellular pathology report - tumour MMR immunohistochemistry"
+* note[+].text = "Caecal adenocarcinoma. Tumour MMR immunohistochemistry: loss of MLH1 and PMS2; MLH1 promoter hypermethylation not detected. Suspected Lynch syndrome - please assess for R210.2 germline testing and see the family."
 
 Instance: DocumentReference-LynchSyndrome-Registry-GenomicReport
 InstanceOf: DocumentReference
@@ -261,7 +273,7 @@ Usage: #example
   * identifier.system = "http://www.acme.org/servicerequest"
   * identifier.value = "66717"
   * identifier.assigner.identifier.system = $ods-code
-  * identifier.assigner.identifier.value = "699X0"
+  * identifier.assigner.identifier.value = "R0A"
 * context.event[+] = $test-directory#R210.2
 * content[+]
   * attachment.contentType = #application/fhir+json
@@ -275,11 +287,11 @@ Usage: #example
 
 Instance: MessageHeader-LynchSyndrome-Referral
 InstanceOf: MessageHeader
-Title: "Message Header - Referral to clinical genetics (O19), Lynch syndrome predictive testing"
+Title: "Message Header - Referral to clinical genetics (O19), suspected Lynch syndrome"
 Description: "Fictitious example: referral from MANCHESTER UNIVERSITY NHS FOUNDATION TRUST to the MANCHESTER CENTRE FOR GENOMIC MEDICINE, sent via NHS e-Referral Service (eRS) or a Genomics England Limited application"
 Usage: #example
 
-* meta.lastUpdated = "2023-09-15T11:00:00+00:00"
+* meta.lastUpdated = "2023-09-04T11:00:00+00:00"
 * eventCoding = http://terminology.hl7.org/CodeSystem/v2-0003#O19
 * sender.identifier.system = $ods-code
 * sender.identifier.value = "R0A"
@@ -300,11 +312,13 @@ InstanceOf: BundleMessage
 Title: "Bundle 'Message' - Referral to clinical genetics (O19), Lynch syndrome predictive testing"
 Description: "Fictitious example: the referral of the family to clinical genetics for predictive testing in the [Lynch Syndrome](ExampleScenario-LynchSyndrome.html) scenario. The subject is the family (a [Family Genetic Group](StructureDefinition-FamilyGeneticGroup.html)) and the Genomic Report document for the testing done, held on the central registry, is referenced as supporting information."
 Usage: #example
-* insert MessageBundle("urn:uuid:16e26d6b-ad58-4958-9ca2-23d3c601a4ce", "2023-09-15T11:00:00+00:00")
+* insert MessageBundle("urn:uuid:16e26d6b-ad58-4958-9ca2-23d3c601a4ce", "2023-09-04T11:00:00+00:00")
 * insert EntryDocument("urn:uuid:72b799d1-8f94-42fe-918b-f0c7e690b797", MessageHeader-LynchSyndrome-Referral)
 * insert EntryDocument("urn:uuid:900876c3-9e3e-42c9-9fd7-131499a6feaa", ServiceRequest-LynchSyndrome-Referral)
 * insert EntryDocument("urn:uuid:02e60af2-7ffd-427e-870d-1b8c662fdc64", Group-LynchSyndrome-Family-Liverpool)
 * insert EntryDocument("urn:uuid:d6faafcf-db64-4c11-9da8-25f36774c1bd", Patient-Liverpool)
 * insert EntryDocument("urn:uuid:a9184839-c29d-4a5a-b394-594356b22796", Patient-Leeds)
 * insert EntryDocument("urn:uuid:ee9b8fcc-c233-43e1-b7fb-b58ce4cf1db8", ee9b8fcc-c233-43e1-b7fb-b58ce4cf1db8)
-* insert EntryDocument("urn:uuid:7163f6f6-24f3-47ee-bb9c-c88b7591e93a", DocumentReference-LynchSyndrome-Registry-GenomicReport)
+// The pathology report (supportingInfo), with its PDF
+* insert EntryDocument("urn:uuid:5bbcf981-f3bc-4f17-ad6b-330ce6aedbf0", DocumentReference-LynchSyndrome-PathologyReport)
+* insert EntryDocument("urn:uuid:7ef49da9-f398-496a-befe-37ec391d9bf7", Binary-Sample)

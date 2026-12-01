@@ -221,7 +221,8 @@ Usage: #example
   * assigner.identifier.system = $ods-code
   * assigner.identifier.value = "690D0"
 * status = #completed
-* intent = #filler-order
+// The Trust's order to its pathology laboratory - the original order the genomic reflex order is based on
+* intent = #order
 * category[+] = $sct#108252007 "Laboratory procedure"
 * code = http://www.acme.org/CodeSystem/690D0#HISTO "Histopathology"
 * insert BurnleySubject
