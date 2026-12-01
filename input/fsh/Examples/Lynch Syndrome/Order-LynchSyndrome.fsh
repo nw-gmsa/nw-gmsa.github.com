@@ -201,7 +201,7 @@ Usage: #example
 Instance: ServiceRequest-LynchSyndrome-Referral
 InstanceOf: http://hl7.org/fhir/StructureDefinition/ServiceRequest
 Title: "ServiceRequest - Referral of the Liverpool family to clinical genetics (suspected Lynch syndrome)"
-Description: "Fictitious example: tumour MMR immunohistochemistry shows loss of MLH1 and PMS2 and the reflex test finds no MLH1 promoter hypermethylation, so the oncologist refers the family to clinical genetics, which orders Ned Liverpool's R210.2 germline testing (basedOn this referral) and, if a pathogenic variant is found, sees the family for predictive testing. A clinical referral, not a laboratory order: the subject is the family, and the pathology report is referenced as supporting information."
+Description: "Fictitious example: tumour MMR immunohistochemistry shows loss of MLH1 and PMS2 and the reflex test finds no MLH1 promoter hypermethylation, so the oncologist refers the family to clinical genetics, and Genomics England Limited, which performs the referral, orders the testing from the GLH (that GEL-to-GLH order is not shown; the GLH's R210.2 order is basedOn this referral) and, if a pathogenic variant is found, sees the family for predictive testing. A clinical referral, not a laboratory order: the subject is the family, and the pathology report is referenced as supporting information."
 Usage: #example
 
 * identifier[+]
@@ -211,7 +211,8 @@ Usage: #example
   * assigner.identifier.system = $ods-code
   * assigner.identifier.value = "R0A"
 * status = #active
-* intent = #order
+// The original order: the referral to Genomics England Limited, which the GLH's order is based on (as for dWGS)
+* intent = #original-order
 * priority = #routine
 * code = $sct#306119003 "Referral to genetics service"
 * subject
@@ -226,8 +227,8 @@ Usage: #example
 * performer[+]
   * type = "Organization"
   * identifier.system = $ods-code
-  * identifier.value = "R0A"
-  * display = "MANCHESTER CENTRE FOR GENOMIC MEDICINE"
+  * identifier.value = "8J834"
+  * display = "GENOMICS ENGLAND LIMITED"
 * reasonCode[+] = $GCC#R210 "Inherited MMR deficiency (Lynch syndrome)"
 * supportingInfo[+]
   * type = "DocumentReference"
@@ -288,7 +289,7 @@ Usage: #example
 Instance: MessageHeader-LynchSyndrome-Referral
 InstanceOf: MessageHeader
 Title: "Message Header - Referral to clinical genetics (O19), suspected Lynch syndrome"
-Description: "Fictitious example: referral from MANCHESTER UNIVERSITY NHS FOUNDATION TRUST to the MANCHESTER CENTRE FOR GENOMIC MEDICINE, sent via NHS e-Referral Service (eRS) or a Genomics England Limited application"
+Description: "Fictitious example: referral from MANCHESTER UNIVERSITY NHS FOUNDATION TRUST to GENOMICS ENGLAND LIMITED"
 Usage: #example
 
 * meta.lastUpdated = "2023-09-04T11:00:00+00:00"
@@ -297,9 +298,9 @@ Usage: #example
 * sender.identifier.value = "R0A"
 * sender.display = "MANCHESTER UNIVERSITY NHS FOUNDATION TRUST"
 * destination.receiver.identifier.system = $ods-code
-* destination.receiver.identifier.value = "R0A"
-* destination.receiver.display = "MANCHESTER CENTRE FOR GENOMIC MEDICINE"
-* destination.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/eRS"
+* destination.receiver.identifier.value = "8J834"
+* destination.receiver.display = "GENOMICS ENGLAND LIMITED"
+* destination.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/GEL"
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/EPIC"
 * source.software = "MFT Epic"
 * focus[+]

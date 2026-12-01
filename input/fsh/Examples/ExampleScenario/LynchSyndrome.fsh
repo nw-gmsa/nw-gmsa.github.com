@@ -70,13 +70,13 @@ Usage: #definition
 
 * process[+]
   * title = "4. Referral to clinical genetics (O19)"
-  * description = "Tumour IHC suggests the bowel cancer may be linked to an inherited gene variant, and MLH1 promoter hypermethylation was not found, so the Order Placer refers the family to clinical genetics, with the pathology report, via eRS or a Genomics England Limited application. The subject of the referral is the family."
+  * description = "Tumour IHC suggests the bowel cancer may be linked to an inherited gene variant, and MLH1 promoter hypermethylation was not found, so the Order Placer refers the family to clinical genetics, with the pathology report: the referral is to Genomics England Limited, which performs it. The subject of the referral is the family. Genomics England then orders the testing from the GLH - that order is not shown here, and the GLH's Laboratory Order is based on the referral."
   * insert ProcessCreateEvent(10, "Send referral", placer, referral, Referral, 1, [[ See [Genetic Clinical Referral](StructureDefinition-GeneticClinicalReferral.html) ]])
   * insert ProcessCreateEvent(11, "Route referral", referral, clingen, Referral, 1, [[ ]])
 
 * process[+]
   * title = "5. Laboratory Order (LAB-1)"
-  * description = "Clinical genetics assesses the referral and orders R210.2 diagnostic testing on a blood sample, based on the referral. The order goes to the North West GLH through the RIE."
+  * description = "Clinical genetics assesses the referral and orders R210.2 diagnostic testing on a blood sample, based on the referral (the Genomics England order to the GLH that comes between them is not shown). The order goes to the North West GLH through the RIE."
   * insert ProcessCreateEvent(12, "Send Laboratory Order", clingen, glh, Order, 1, [[ See [Genomic Test Order Process](ExampleScenario-GenomicTestOrderProcess.html) ]])
 
 * process[+]
