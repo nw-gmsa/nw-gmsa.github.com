@@ -14,7 +14,7 @@ Description: "Laboratory order for M4.14 Non-Small Cell Lung Cancer ctDNA testin
 
 * identifier[OrderFillerNumber].type = $v2-0203#FILL
 * identifier[OrderFillerNumber].value = "T26-59XG"
-* identifier[OrderFillerNumber].system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+* identifier[OrderFillerNumber].system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
 * identifier[OrderFillerNumber].assigner.identifier.system = $ods-code
 * identifier[OrderFillerNumber].assigner.identifier.value = "699X0"
 

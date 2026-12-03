@@ -31,7 +31,7 @@ Description: "The ctDNA genetic report, as a PDF, from the North West GLH, relat
 * context.related[DiagnosticReport].reference = "urn:uuid:0a6ad8ec-b069-4a65-8c65-c7569d8413e3"
 * context.related[DiagnosticReport].type = "DiagnosticReport"
 * context.related[DiagnosticReport].identifier.type = $v2-0203#FILL
-* context.related[DiagnosticReport].identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+* context.related[DiagnosticReport].identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
 * context.related[DiagnosticReport].identifier.value = "T26-59XG"
 * context.related[DiagnosticReport].identifier.assigner.identifier.system = $ods-code
 * context.related[DiagnosticReport].identifier.assigner.identifier.value = "699X0"

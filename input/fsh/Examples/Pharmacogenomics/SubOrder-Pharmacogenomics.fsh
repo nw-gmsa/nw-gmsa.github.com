@@ -1,7 +1,7 @@
 // Sub-order (ILW LAB-35) and sub-order report (LAB-36) for the Pharmacogenomics ExampleScenario, inside the North West GLH (699X0).
 // iGene (Order Filler, Lab 1) sub-orders the R454.1 test to StarLIMS (the satellite LIMS, Lab 2), which tests the sample.
 // OmicsDSS performs the analytic processing that generates the pharmacogenomic results, which StarLIMS reports back to iGene.
-// iGene uses its test number (iGene/ReportIdentifier) as the placer number of the sub-order.
+// iGene uses its test number (iGene/TestAccessionIdentifier) as the placer number of the sub-order.
 // Fictitious example: identifiers and dates are illustrative only.
 
 Instance: StarLIMS
@@ -30,7 +30,7 @@ Usage: #example
 
 * identifier[OrderPlacerNumber].type = $v2-0203#PLAC
 * identifier[OrderPlacerNumber].value = "T26-62PX"
-* identifier[OrderPlacerNumber].system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+* identifier[OrderPlacerNumber].system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
 * identifier[OrderPlacerNumber].assigner.identifier.system = $ods-code
 * identifier[OrderPlacerNumber].assigner.identifier.value = "699X0"
 
@@ -128,7 +128,7 @@ Usage: #example
 * basedOn[OrderPlacerNumber]
   * type = "ServiceRequest"
   * identifier.type = $v2-0203#PLAC
-  * identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+  * identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
   * identifier.value = "T26-62PX"
   * identifier.assigner.identifier.system = $ods-code
   * identifier.assigner.identifier.value = "699X0"
@@ -164,7 +164,7 @@ Title: "Document Reference - R454.1 sub-order report PDF (StarLIMS), Mace Northw
 Description: "Fictitious example: StarLIMS's LAB-36 report as a PDF, related to its DiagnosticReport and the sub-order"
 Usage: #example
 
-* insert ReportPDFDocumentReferenceByIdentifier(37429919-2138-4b0c-b391-e1e75cc46b54, 699X0, 2026-11-02T11:20:00+00:00, https://fhir.nwgenomics.nhs.uk/StarLIMS/ReportIdentifier, SL26-008831, https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier, T26-62PX, 699X0, urn:uuid:09220c30-d80f-4eb9-8d9a-5b8ca8247944, R454.1)
+* insert ReportPDFDocumentReferenceByIdentifier(37429919-2138-4b0c-b391-e1e75cc46b54, 699X0, 2026-11-02T11:20:00+00:00, https://fhir.nwgenomics.nhs.uk/StarLIMS/ReportIdentifier, SL26-008831, https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier, T26-62PX, 699X0, urn:uuid:09220c30-d80f-4eb9-8d9a-5b8ca8247944, R454.1)
 * subject.reference = "urn:uuid:50d6aefa-e2d2-439a-820f-cb495c72ae6a"
 * subject.display = "Mace NORTHWICH"
 * subject.identifier

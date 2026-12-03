@@ -4,7 +4,7 @@
 // discrete results in the FHIR Repository - the Cepheid GeneXpert test result (TestResultsMessage-BCRABL-Cepheid) is
 // based on the work order T26-61BC, which is also the Laboratory Report identifier - and sends Leeds an enhanced R01
 // with the discrete results (GenomicsReportMessage-BCRABL-Enhanced).
-// iGene uses its test number (iGene/ReportIdentifier) as the Laboratory Report identifier.
+// iGene uses its test number (iGene/TestAccessionIdentifier) as the Laboratory Report identifier.
 // Fictitious example: identifiers, dates and results are illustrative only.
 
 RuleSet: BCRABLReportContent
@@ -13,7 +13,7 @@ RuleSet: BCRABLReportContent
 * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>M84.2 Chronic Myeloid Leukaemia, MRD BCR-ABL1 RT-qPCR, for Rob LEEDS. BCR-ABL1 POSITIVE, above the upper limit of quantification.</p></div>"
 * identifier[ReportIdentifier]
   * value = "T26-61BC"
-  * system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+  * system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
   * assigner.identifier.system = $ods-code
   * assigner.identifier.value = "699X0"
 * basedOn[OrderPlacerNumber]
@@ -73,7 +73,7 @@ Title: "Document Reference - M84.2 Laboratory Report PDF, Rob Leeds"
 Description: "Fictitious example: the North West GLH's LAB-3 report as a PDF, related to its DiagnosticReport and the Laboratory Order"
 Usage: #example
 
-* insert ReportPDFDocumentReferenceByIdentifier(83d04ada-e52d-4e5b-ae04-8c80c2f786a4, 699X0, 2026-07-14T14:10:00+01:00, https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier, T26-61BC, http://www.acme.org/servicerequest/RR8, RR8-26-08812, RR8, urn:uuid:9c44c546-8f74-4b46-a6f1-af32a9526b13, M84.2)
+* insert ReportPDFDocumentReferenceByIdentifier(83d04ada-e52d-4e5b-ae04-8c80c2f786a4, 699X0, 2026-07-14T14:10:00+01:00, https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier, T26-61BC, http://www.acme.org/servicerequest/RR8, RR8-26-08812, RR8, urn:uuid:9c44c546-8f74-4b46-a6f1-af32a9526b13, M84.2)
 * subject.reference = "urn:uuid:4a0d3d55-6a1b-4f8e-9c55-3f1f2b6c0a71"
 * subject.display = "Rob LEEDS"
 * subject.identifier

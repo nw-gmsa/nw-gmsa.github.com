@@ -9,7 +9,7 @@
 RuleSet: iGeneNarrativeReportContent
 * identifier[ReportIdentifier]
   * value = "T26-59XG"
-  * system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+  * system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
   * assigner.identifier.system = $ods-code
   * assigner.identifier.value = "699X0"
 
@@ -17,7 +17,7 @@ RuleSet: iGeneNarrativeReportContent
   * type = "ServiceRequest"
   * identifier.type = $v2-0203#FILL
   * identifier.value = "T26-59XG"
-  * identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+  * identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
   * identifier.assigner.identifier.system = $ods-code
   * identifier.assigner.identifier.value = "699X0"
 
@@ -240,7 +240,7 @@ Usage: #example
 
 * identifier
   * value = "T26-59XG"
-  * system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+  * system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
   * assigner.identifier.system = $ods-code
   * assigner.identifier.value = "699X0"
 
@@ -353,7 +353,7 @@ Usage: #example
 * context.related[DiagnosticReport]
   * type = "DiagnosticReport"
   * identifier.type = $v2-0203#FILL
-  * identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+  * identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
   * identifier.value = "T26-59XG"
   * identifier.assigner.identifier.system = $ods-code
   * identifier.assigner.identifier.value = "699X0"

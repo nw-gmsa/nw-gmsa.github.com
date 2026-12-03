@@ -262,7 +262,7 @@ An alternative approach would use existing event triggers in common use in the N
                     "value": "699X0"
                   }
                 },
-                "system": "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier",
+                "system": "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier",
                 "type": {
                   "coding": [
                     {
@@ -312,7 +312,7 @@ An alternative approach would use existing event triggers in common use in the N
                 "value": "699X0"
               }
             },
-            "system": "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier",
+            "system": "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier",
             "type": {
               "coding": [
                 {

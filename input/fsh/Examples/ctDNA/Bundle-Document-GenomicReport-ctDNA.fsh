@@ -8,7 +8,7 @@ Usage: #example
 
 * identifier
   * value = "T26-59XG"
-  * system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+  * system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
   * assigner.identifier.system = $ods-code
   * assigner.identifier.value = "699X0"
 

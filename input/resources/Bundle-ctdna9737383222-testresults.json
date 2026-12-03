@@ -184,7 +184,7 @@
                 "value": "699X0"
               }
             },
-            "system": "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier",
+            "system": "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier",
             "type": {
               "coding": [
                 {
@@ -1647,7 +1647,7 @@
                   "value": "699X0"
                 }
               },
-              "system": "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier",
+              "system": "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier",
               "type": {
                 "coding": [
                   {

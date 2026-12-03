@@ -32,7 +32,7 @@ Usage: #example
   * type = "ServiceRequest"
   * identifier.type = $v2-0203#PLAC
   * identifier.value = "T26-61BC"
-  * identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+  * identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
   * identifier.assigner.identifier.system = $ods-code
   * identifier.assigner.identifier.value = "699X0"
 

@@ -28,7 +28,7 @@ Usage: #example
 
 * identifier[OrderPlacerNumber].type = $v2-0203#PLAC
 * identifier[OrderPlacerNumber].value = "T26-61BC"
-* identifier[OrderPlacerNumber].system = "https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier"
+* identifier[OrderPlacerNumber].system = "https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier"
 * identifier[OrderPlacerNumber].assigner.identifier.system = $ods-code
 * identifier[OrderPlacerNumber].assigner.identifier.value = "699X0"
 

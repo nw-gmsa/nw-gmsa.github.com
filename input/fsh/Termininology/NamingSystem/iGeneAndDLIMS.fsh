@@ -11,13 +11,13 @@ RuleSet: LIMSNamingSystem(name, uri, type)
   * preferred = true
 
 
-Instance: iGene-ReportIdentifier
+Instance: iGene-TestAccessionIdentifier
 InstanceOf: NamingSystem
-Title: "iGene Report Identifier"
-Description: "iGene test number (e.g. `T26-59XG`), assigned by NW GLH (699X0). Used as the Order Filler Number (`ServiceRequest.identifier[OrderFillerNumber]`) of the Laboratory Order, the Order Placer Number (`ServiceRequest.identifier[OrderPlacerNumber]`) of iGene work orders (LTW LAB-4), and the Laboratory Report identifier (`DiagnosticReport.identifier`)."
+Title: "iGene Test Accession Identifier"
+Description: "iGene test number, the TestAccessionIdentifier (e.g. `T26-59XG`), assigned by NW GLH (699X0). Used as the Order Filler Number (`ServiceRequest.identifier[OrderFillerNumber]`) of the Laboratory Order, the Order Placer Number (`ServiceRequest.identifier[OrderPlacerNumber]`) of iGene work orders (LTW LAB-4), and the Laboratory Report identifier (`DiagnosticReport.identifier`)."
 Usage: #definition
-* insert LIMSNamingSystem(IGeneReportIdentifier, https://fhir.nwgenomics.nhs.uk/iGene/ReportIdentifier, FILL)
-* description = "iGene test number (e.g. `T26-59XG`), assigned by NW GLH (699X0). Used as the Order Filler Number (`ServiceRequest.identifier[OrderFillerNumber]`) of the Laboratory Order, the Order Placer Number (`ServiceRequest.identifier[OrderPlacerNumber]`) of iGene work orders (LTW LAB-4), and the Laboratory Report identifier (`DiagnosticReport.identifier`)."
+* insert LIMSNamingSystem(IGeneTestAccessionIdentifier, https://fhir.nwgenomics.nhs.uk/iGene/TestAccessionIdentifier, FILL)
+* description = "iGene test number, the TestAccessionIdentifier (e.g. `T26-59XG`), assigned by NW GLH (699X0). Used as the Order Filler Number (`ServiceRequest.identifier[OrderFillerNumber]`) of the Laboratory Order, the Order Placer Number (`ServiceRequest.identifier[OrderPlacerNumber]`) of iGene work orders (LTW LAB-4), and the Laboratory Report identifier (`DiagnosticReport.identifier`)."
 
 
 Instance: iGene-ReferralIdentifier
