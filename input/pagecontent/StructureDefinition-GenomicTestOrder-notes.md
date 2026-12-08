@@ -238,10 +238,10 @@ Genomic Test Order archetype above, just created by a different actor.
 
 ```mermaid
 flowchart TB
-    LO["Laboratory Order<br/>(Original Order)<br/>intent = order / reflex"]
+    LO["Laboratory Order<br/>(Original Order)<br/>intent = order / reflex-order"]
     WO["Work Order<br/>intent = instance-order"]
     SC["Subcontracted Order<br/>intent = filler-order"]
-    RO["Reflex Order<br/>intent = reflex"]
+    RO["Reflex Order<br/>intent = reflex-order"]
 
     LO -->|"Order Filler creates<br/>(Filler Order)"| WO
     LO -->|"Order Filler creates<br/>(Filler Order)"| SC
@@ -253,9 +253,10 @@ Filler Order shapes in the table below - a Work Order, a Subcontracted
 Order, or a Reflex Order - each created *by* the Order Filler rather than
 the original requester, and each carrying its own `intent` value. See
 [Diagnostic Model Overview - Linking Related
-Orders](diagnostic-core.html#linking-related-orders-servicerequestrequisition)
-for how `ServiceRequest.requisition` ties a Filler Order back to the
-Original Order it descends from.
+Orders](diagnostic-core.html#linking-related-orders-servicerequestbasedon-and-requisition)
+for how `ServiceRequest.basedOn` ties a Filler Order back to the Original
+Order it fulfils, and how `ServiceRequest.requisition` carries the Placer
+Group Number shared by the whole family of orders.
 
 In IHE Laboratory Testing Workflow, the Original Order is the key entity in
 [LAB-1](overview.html#diagnostic-testing), and the Filler Order is the key entity
@@ -267,10 +268,10 @@ Workflow](#diagnostic-workflow) above.
 
 | Type                | Description                                                                                                                                                     | IHE PALM | Created by   | Original Order Intent | Filler Order Intent   |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|--------------|----------------------------------------|-----------------------|
-| Laboratory Order    | A request for one or more laboratory investigations submitted by the requesting clinician or system.                                                            | LAB-1    | Order Placer | order / reflex                         |                       | 
+| Laboratory Order    | A request for one or more laboratory investigations submitted by the requesting clinician or system.                                                            | LAB-1    | Order Placer | order / reflex-order                   |                       | 
 | Work Order          | A subordinate order created by the laboratory to organise and fulfil part of the overall Laboratory Order, for example iGene placing OMICS DSS analysis with DLIMS. | LAB-4    | Order Filler |                                        | instance-order       | 
 | Subcontracted Order | A laboratory order forwarded to another laboratory for fulfilment, for example when a specialised test is referred to an external provider.                     | LAB-35   | Order Filler |                                        | filler-order |
-| Reflex Order        | A new order created automatically by the Order Filler based on previous test results, for example when pathology findings automatically trigger a genomic test. | LAB-35   | Order Filler |                                        | reflex                | 
+| Reflex Order        | A new order created automatically by the Order Filler based on previous test results, for example when pathology findings automatically trigger a genomic test. | LAB-35   | Order Filler |                                        | reflex-order          | 
 {:.grid}
 
 #### Order Entry Questions

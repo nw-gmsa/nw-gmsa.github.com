@@ -12,7 +12,7 @@ test panel or a single specimen requesting several tests).
 | Ubiquitous Term    | HL7 FHIR                       | HL7 v2                          | OID  | Notes |
 |----------------------|-----------------------------------|-----------------------------------|------|-------|
 | Order Group Number   | ServiceRequest.requisition (type = PGN) | Placer Group Number (ORC-4) | none - locally assigned | Groups several ServiceRequests placed together |
-| Parent Order Number  | ServiceRequest.requisition (type = PGN) | Parent (ORC-8) - **provisional** | none - locally assigned | The parent order's Filler (or Placer) Order Number, on a Sub-Contracted, Reflex or Work Order |
+| Parent Order Number  | Not this identifier: `ServiceRequest.basedOn`, by the parent's [Order Filler Number](StructureDefinition-OrderFillerNumber.html) (type FILL) or Placer Order Number (type PLAC) | Parent (ORC-8) | none - the parent's own number | On a Sub-Contracted, Reflex or Work Order, the order it fulfils. A parent is not a group, so it is carried in `basedOn`, not `requisition` - see [Linking Related Orders](diagnostic-core.html#linking-related-orders-servicerequestbasedon-and-requisition) |
 {:.grid}
 
 ### Examples

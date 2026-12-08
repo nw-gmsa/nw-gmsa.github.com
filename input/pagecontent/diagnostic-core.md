@@ -303,65 +303,74 @@ Summary of the modelling differences:
   loops above into a single FHIR Document - there is no `ServiceRequest`
   behind it and nothing for `ServiceRequest.intent` to describe.
 
-#### Linking Related Orders: ServiceRequest.requisition
+#### Linking Related Orders: ServiceRequest.basedOn and requisition
 
 `ServiceRequest.intent` says what *kind* of order a given `ServiceRequest`
-is, but not which original Laboratory Order it belongs to - that's a separate
-job, done by `ServiceRequest.requisition` (HL7 v2 `ORC-4`, Placer Group
-Number - see [Order Group Number](StructureDefinition-OrderGroupNumber.html)).
-A Sub-Contracted Order, a Reflex Order and a Work Order are each their own
-`ServiceRequest` resource, with their own identifier and their own `intent`
-value (`filler-order`, `reflex-order`, `instance-order` respectively - see
-the table above) - but its `requisition` most often carries the **original**
-Laboratory Order's own **Filler Order Number** ([Order Filler
-Number](StructureDefinition-OrderFillerNumber.html), `ORC-3`) - the
-identifier the Order Filler itself already assigned when it first received
-that order - rather than a new group number invented for the child order. It
-may instead carry the original order's **Placer Order Number** (`ORC-2`)
-where that's what the receiving system expects, but Filler Order Number is
-the more common choice, since it's the identifier already under the Order
-Filler's own control. In HL7 v2 this parent reference is carried in `ORC-8`
-(Parent), which is **provisionally** mapped to `ServiceRequest.requisition`
-alongside `ORC-4`. Either way, this is what lets every order in the
-family be found and correlated back to the one original Laboratory Order,
-however many sub-contract/reflex/work-order hops it went through.
+is, but not which order it belongs to. FHIR links related requests in two
+ways: "either by a 'basedOn' relationship (i.e. one request is fulfilling
+another) or by having a common requisition"
+([FHIR R4 ServiceRequest.requisition](https://hl7.org/fhir/R4/servicerequest-definitions.html#ServiceRequest.requisition)).
+This guide uses both, for different jobs:
+
+- **`basedOn`: the parent order.** A Sub-Contracted Order, a Reflex Order
+  and a Work Order are each their own `ServiceRequest`, with their own
+  identifier and their own `intent` (`filler-order`, `reflex-order`,
+  `instance-order` - see the table above). Each one *fulfils* the order it
+  came from, so it references that order in `basedOn`, by identifier: most
+  often the original Laboratory Order's own **Filler Order Number**
+  ([Order Filler Number](StructureDefinition-OrderFillerNumber.html),
+  `ORC-3`, type `FILL`), the identifier already under the Order Filler's own
+  control; or its **Placer Order Number** (`ORC-2`, type `PLAC`) where that's
+  what the receiving system expects. In HL7 v2 the parent is carried in
+  `ORC-8` (Parent). The [HL7 v2-to-FHIR IG](https://build.fhir.org/ig/HL7/v2-to-fhir/ConceptMap-segment-obr-to-servicerequest.html)
+  maps `OBR-29` (Parent) to `basedOn`, and does not yet map `ORC-8`.
+- **`requisition`: the Placer Group Number.** Orders placed together share
+  one group identifier ([Order Group Number](StructureDefinition-OrderGroupNumber.html),
+  `ORC-4`, type `PGN`), as the
+  [HL7 v2-to-FHIR IG](https://build.fhir.org/ig/HL7/v2-to-fhir/ConceptMap-segment-orc-to-servicerequest.html)
+  maps it. In genomics the group number is often the number of the original
+  referral (the iGene referral number, or the NGIS referral id), and every
+  order in the chain carries it, so `requisition` still lets the whole family
+  of orders be found, however many sub-contract, reflex or work-order hops it
+  went through.
 
 The same logic applies one level further up the chain, for [Genetic
 Referrals - Referral Data Model](GeneticReferrals.html#referral-data-model):
-a Referral's own Referral Number - Placer (`OMG_O19` `ORC-2`, the same field as a
-Laboratory Order's Placer Order Number) or Filler (`ORC-3`, as its Filler Order
-Number) - becomes the `requisition` on any Laboratory Order(s) that result
-from that referral, the same way a Laboratory Order's own number becomes the
-`requisition` on any Sub-Contracted Order, Reflex Order or Work Order beneath
-it.
+a Laboratory Order that results from a Referral is `basedOn` that Referral,
+quoting its Referral Number - Placer (`OMG_O19` `ORC-2`, the same field as a
+Laboratory Order's Placer Order Number) or Filler (`ORC-3`). Where the
+referral number is also used as the group number, it is carried in
+`requisition` too.
 
 ```mermaid
 flowchart TB
-    REF["Referral<br/>identifier (Placer/Filler Referral Number) = REF-001"]
-    LO["Laboratory Order<br/>intent = order<br/>requisition = REF-001<br/>identifier[OrderFillerNumber] (Filler) = FIL-001"]
-    SC["Sub-Contracted Order<br/>intent = filler-order<br/>requisition = FIL-001"]
-    RO["Reflex Order<br/>intent = reflex-order<br/>requisition = FIL-001"]
-    WO["Work Order<br/>intent = instance-order<br/>requisition = FIL-001"]
+    REF["Referral<br/>identifier (Referral Number) = REF-001"]
+    LO["Laboratory Order<br/>intent = order<br/>basedOn = REF-001<br/>identifier[OrderFillerNumber] = FIL-001<br/>requisition = REF-001"]
+    SC["Sub-Contracted Order<br/>intent = filler-order<br/>basedOn = FIL-001<br/>requisition = REF-001"]
+    RO["Reflex Order<br/>intent = reflex-order<br/>basedOn = FIL-001<br/>requisition = REF-001"]
+    WO["Work Order<br/>intent = instance-order<br/>basedOn = FIL-001<br/>requisition = REF-001"]
 
-    REF -.->|"requisition references<br/>Referral Number<br/>(where the order results<br/>from a referral)"| LO
-    LO -.->|"requisition references original<br/>order's Filler Order Number<br/>(most often)"| SC
-    LO -.->|"requisition references original<br/>order's Filler Order Number<br/>(most often)"| RO
-    LO -.->|"requisition references original<br/>order's Filler Order Number<br/>(most often)"| WO
+    REF -.->|"basedOn: Referral Number<br/>(where the order results<br/>from a referral)"| LO
+    LO -.->|"basedOn: original order's<br/>Filler Order Number"| SC
+    LO -.->|"basedOn: original order's<br/>Filler Order Number"| RO
+    LO -.->|"basedOn: original order's<br/>Filler Order Number"| WO
 ```
 
-[Distributed WGS (dWGS)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md#singleton-duo-and-trio-testing) uses
-`requisition` slightly differently again - there, several sibling
-participants' sub-orders (Proband, Family Member(s)) each get their **own**
-new `ServiceRequest`, and all of them share **one** requisition value
-assigned by the Requesting Genomic Laboratory for the referral as a whole,
-rather than each one referencing back to a single parent order's own Filler
-Order Number.
+Every order in the family carries the same `requisition` (the group number,
+here the referral number), and each child points to its own parent through
+`basedOn`.
+
+[Distributed WGS (dWGS)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md#singleton-duo-and-trio-testing)
+shows the group number at work: several sibling participants' sub-orders
+(Proband, Family Member(s)) each get their **own** new `ServiceRequest`,
+and all of them share **one** `requisition` value, the NGIS referral id
+assigned for the referral as a whole.
 
 #### Linking Across Diagnostic Services
 
-`ServiceRequest.requisition` links one order to the order it was *derived
-from*, within a single family descending from one Laboratory Order (or
-Referral). Two other identifiers link work together in a different way -
+`ServiceRequest.basedOn` and `requisition` link one order to the order it was
+*derived from*, within a single family descending from one Laboratory Order
+(or Referral). Two other identifiers link work together in a different way -
 correlating genuinely separate, independently-placed orders that happen to
 share the same patient episode or the same physical specimen, potentially
 across *different* diagnostic services entirely (genomics, pathology,

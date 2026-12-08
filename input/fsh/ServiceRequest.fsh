@@ -40,7 +40,7 @@ Description:    """
 * identifier[OrderFillerNumber] insert Obligation(#SHOULD:populate-if-known, https://fhir.nwgenomics.nhs.uk/ActorDefinition/Subcontractor)
 
 * requisition only OrderGroupNumber
-* requisition ^short = "Identifier assigned by the Order Placer. (HL7 v2 ORC-4 Placer Group Number, provisionally ORC-8 Parent)"
+* requisition ^short = "Placer Group Number: shared by orders placed together, and in genomics often by every order descending from one referral. (HL7 v2 ORC-4 Placer Group Number)"
 * requisition insert Obligation(#SHOULD:populate-if-known, https://fhir.nwgenomics.nhs.uk/ActorDefinition/OrderPlacer)
 * requisition insert Obligation(#SHOULD:populate-if-known, https://fhir.nwgenomics.nhs.uk/ActorDefinition/Requestor)
 * requisition insert Obligation(#SHOULD:populate-if-known, https://fhir.nwgenomics.nhs.uk/ActorDefinition/OrderFiller)
@@ -161,7 +161,7 @@ Description:    """
 * subject.identifier only NHSIdentifier or NGISReferralId or GenomicsPedigreeNumber
 
 * basedOn 0..* MS
-* basedOn ^short = "SHALL reference a parent request where this ServiceRequest is based on a previous request, e.g. in the case of reanalysis and cascade testing, or Germline Late tests in the Tumour First/Germline Late scenario"
+* basedOn ^short = "SHALL reference the parent request this ServiceRequest fulfils: for a Sub-Contracted, Reflex or Work Order, the original order (most often by its Order Filler Number); also reanalysis, cascade testing, or Germline Late tests in the Tumour First/Germline Late scenario. (HL7 v2 ORC-8 Parent)"
 // The parent request need not be a genomic test, e.g. the original pathology order behind a genomic reflex order
 * basedOn only Reference(http://hl7.org/fhir/StructureDefinition/ServiceRequest)
 * basedOn.identifier only OrderPlacerNumber or OrderFillerNumber
