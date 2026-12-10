@@ -9,7 +9,7 @@
   "experimental": false,
   "date": "2026-12-10",
   "publisher": "NHS North West Genomics",
-  "description": "The future external resource API to the Regional Genomic Data Repository: a read only FHIR facade, so that systems outside the network can query the wagons in the yard. It will conform to the HL7 Europe Health Data API (1.0.0-ballot) as a Resource Access Provider (EEHRxF-ResourceAccessProvider, which builds on the HL7 International Patient Access server). The repository itself stays internal (RegionalGenomicDataRepository); documents are provided by the Regional Genomic Document API (RegionalGenomicDocumentAPI). This is a statement of requirements for a system not yet built. Resources follow the EU Health Data API expectations (SHALL and SHOULD on each resource and search parameter). The genomic resources the EU API does not cover (orders and specimens) are added, so the depth of the regional yard is available too. Content conforms to the NW Genomics profiles; Patient also conforms to the EU Core Patient profile, as the EU Health Data API expects.\n\nThe OpenAPI definition generated from this CapabilityStatement, [HealthDataAPI.openapi.json](https://nw-gmsa.github.io/HealthDataAPI.openapi.json), can be viewed in [Swagger UI](https://petstore.swagger.io/?url=https://nw-gmsa.github.io/HealthDataAPI.openapi.json) or [Swagger Editor](https://editor.swagger.io/?url=https://nw-gmsa.github.io/HealthDataAPI.openapi.json).",
+  "description": "The future external resource API to the Regional Genomic Data Repository: a read only FHIR facade, so that systems outside the network can query the wagons in the yard. It will conform to the HL7 Europe Health Data API (1.0.0-ballot) as a Resource Access Provider (EEHRxF-ResourceAccessProvider, which builds on the HL7 International Patient Access server). The repository itself stays internal (RegionalGenomicDataRepository); documents are provided by the Regional Genomic Document API (RegionalGenomicDocumentAPI). This is a statement of requirements for a system not yet built. Access is authorised with IHE IUA (SMART Backend Services) and audited with IHE BALP, retrievable with IHE ATNA Retrieve ATNA Audit Event [ITI-81]. Resources follow the EU Health Data API expectations (SHALL and SHOULD on each resource and search parameter). The genomic resources the EU API does not cover (orders and specimens) are added, so the depth of the regional yard is available too. Content conforms to the NW Genomics profiles; Patient also conforms to the EU Core Patient profile, as the EU Health Data API expects.\n\nThe OpenAPI definition generated from this CapabilityStatement, [HealthDataAPI.openapi.json](https://nw-gmsa.github.io/HealthDataAPI.openapi.json), can be viewed in [Swagger UI](https://petstore.swagger.io/?url=https://nw-gmsa.github.io/HealthDataAPI.openapi.json) or [Swagger Editor](https://editor.swagger.io/?url=https://nw-gmsa.github.io/HealthDataAPI.openapi.json).",
   "kind": "requirements",
   "instantiates": [
     "http://hl7.eu/fhir/health-data-api/CapabilityStatement/EEHRxF-ResourceAccessProvider"
@@ -25,9 +25,17 @@
   "rest": [
     {
       "mode": "server",
-      "documentation": "Read only (read and search-type). No create, update or delete: the wagons are loaded into the yard by the Regional Integration Engine FHIR Server, not through this API. Unauthorised requests return 401, 403 or 404.",
+      "documentation": "Read only (read and search-type), with IHE ATNA Retrieve ATNA Audit Event [ITI-81] for its audit trail. No create, update or delete: the wagons are loaded into the yard by the Regional Integration Engine FHIR Server, not through this API. Unauthorised requests return 401, 403 or 404.",
       "security": {
         "service": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/restful-security-service",
+                "code": "OAuth"
+              }
+            ]
+          },
           {
             "coding": [
               {
@@ -37,7 +45,7 @@
             ]
           }
         ],
-        "description": "SMART Backend Services, as the EU Health Data API requires: JWT client credentials (RFC 7523), TLS 1.2 or higher, scopes system/<Resource>.read and system/<Resource>.search for each resource below. Every look-up is audited. See the Diagnostics Interoperability Handbook, Chapter 13: Security Considerations."
+        "description": "IHE Internet User Authorization (IUA): an OAuth2 access token from the authorization server (Get Access Token [ITI-71]), presented on every request (Incorporate Access Token [ITI-72]). For the EU Health Data API this is SMART Backend Services: JWT client credentials (RFC 7523), TLS 1.2 or higher, scopes system/[Resource].read and system/[Resource].search for each resource below. Each access is recorded as an IHE BALP AuditEvent (including the access token used), which can be retrieved with ITI-81. Unauthorised requests return 401, 403 or 404. See the Diagnostics Interoperability Handbook, Chapter 13: Security Considerations."
       },
       "resource": [
         {
@@ -639,6 +647,122 @@
               ],
               "name": "accession",
               "type": "token"
+            }
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHALL"
+            }
+          ],
+          "type": "AuditEvent",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/AuditEvent",
+          "supportedProfile": [
+            "https://profiles.ihe.net/ITI/BALP/StructureDefinition/IHE.BasicAudit.Read",
+            "https://profiles.ihe.net/ITI/BALP/StructureDefinition/IHE.BasicAudit.Query",
+            "https://profiles.ihe.net/ITI/BALP/StructureDefinition/IHE.BasicAudit.PatientRead",
+            "https://profiles.ihe.net/ITI/BALP/StructureDefinition/IHE.BasicAudit.PatientQuery",
+            "https://profiles.ihe.net/ITI/BALP/StructureDefinition/IHE.BasicAudit.OAUTHaccessTokenUse.Minimal"
+          ],
+          "documentation": "IHE ATNA Retrieve ATNA Audit Event [ITI-81] (GET [base]/AuditEvent), as an IHE BALP Audit Record Repository (IHE.BALP.ATNA.AuditRecordRepository) for search and read: the audit events recorded for resource access: each read and search, using the IHE Basic Audit Log Patterns (BALP) profiles. Audit events are recorded by the server, not submitted to it.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read",
+              "documentation": "ITI-81: an AuditEvent by its id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "search-type",
+              "documentation": "ITI-81: Retrieve ATNA Audit Event"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "_id",
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+              "type": "token",
+              "documentation": "The AuditEvent id"
+            },
+            {
+              "name": "_lastUpdated",
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+              "type": "date",
+              "documentation": "When the AuditEvent was stored"
+            },
+            {
+              "name": "date",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-date",
+              "type": "date",
+              "documentation": "When the event happened"
+            },
+            {
+              "name": "address",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-address",
+              "type": "string",
+              "documentation": "The network address of an agent"
+            },
+            {
+              "name": "agent.identifier",
+              "type": "token",
+              "documentation": "Who took part, by identifier"
+            },
+            {
+              "name": "patient.identifier",
+              "type": "token",
+              "documentation": "The patient the event is about, for example https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "name": "entity.identifier",
+              "type": "token",
+              "documentation": "A resource the event is about, by identifier"
+            },
+            {
+              "name": "entity-type",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-entity-type",
+              "type": "token",
+              "documentation": "The type of resource the event is about"
+            },
+            {
+              "name": "entity-role",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-entity-role",
+              "type": "token",
+              "documentation": "The role of the resource in the event"
+            },
+            {
+              "name": "source.identifier",
+              "type": "token",
+              "documentation": "The system that recorded the event, by identifier"
+            },
+            {
+              "name": "type",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-type",
+              "type": "token",
+              "documentation": "The type of event"
+            },
+            {
+              "name": "subtype",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-subtype",
+              "type": "token",
+              "documentation": "The subtype of event, for example the FHIR interaction"
+            },
+            {
+              "name": "outcome",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-outcome",
+              "type": "token",
+              "documentation": "The outcome of the event"
             }
           ]
         }

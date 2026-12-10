@@ -6,6 +6,7 @@ Usage:  #definition
 * status = #draft
 * kind = http://hl7.org/fhir/operation-kind#operation
 * code = #process-message
+* affectsState = true
 * name = "ProcessMessage"
 * system = true
 * type = false

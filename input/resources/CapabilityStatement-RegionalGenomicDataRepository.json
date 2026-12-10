@@ -314,7 +314,7 @@
             {
               "name": "performer",
               "type": "reference",
-              "documentation": "The laboratory the work is waiting at, for example performer:identifier=<ODS code>"
+              "documentation": "The laboratory the work is waiting at, for example performer:identifier=[ODS code]"
             },
             {
               "name": "authored",

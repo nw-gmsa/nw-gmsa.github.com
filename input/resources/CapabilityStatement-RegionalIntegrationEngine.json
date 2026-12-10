@@ -38,7 +38,7 @@
       "resource": [
         {
           "type": "Bundle",
-          "documentation": "FHIR Messages (Bundle type message). $process-message accepts them. Search is the message queue for a receiver: messages waiting for an organisation, by ODS code, which the receiver deletes (DELETE Bundle/[id], or POST the Bundle) once it has taken them.\n\n## Process Message\n\nSee [Submit Test Order Form (Send HL7 FHIR Message Laboratory Order)](https://nw-gmsa.github.io/en/MQ.html#send-message)\n\n```\nPOST [base]/$process-message\n```\n\n## Search (Poll for Messages)\n\nSee [Asynchronous Message Delivery](https://nw-gmsa.github.io/en/MQ.html#search---checking-an-inbox-fhir)\n\n```\nGET [base]/Bundle?message.receiver:identifier=[odsCode]&_lastUpdated=[date]\n```\n\nExample: `GET [base]/Bundle?message.receiver:identifier=R0A&_lastUpdated=gt2025-02-01`, which returns a [Bundle 'SearchSet' - Genomics Order](https://nw-gmsa.github.io/en/Bundle-GenomicsOrderSearchSet.html)\n\n## Acknowledge (delete from the queue)\n\nOnce the receiver has taken a message, it removes it from its queue:\n\n```\nDELETE [base]/Bundle/[id]\n```\n\nor POST the message Bundle back to `[base]/Bundle`.",
+          "documentation": "FHIR Messages (Bundle type message). $process-message accepts them. Search is the message queue for a receiver: messages waiting for an organisation, by ODS code, which the receiver deletes (DELETE Bundle/[id], or POST the Bundle) once it has taken them.\n\n**Process Message.** See [Submit Test Order Form (Send HL7 FHIR Message Laboratory Order)](https://nw-gmsa.github.io/en/MQ.html#send-message)\n\n```\nPOST [base]/$process-message\n```\n\n**Search (poll for messages).** See [Asynchronous Message Delivery](https://nw-gmsa.github.io/en/MQ.html#search---checking-an-inbox-fhir)\n\n```\nGET [base]/Bundle?message.receiver:identifier=[odsCode]&_lastUpdated=[date]\n```\n\nExample: `GET [base]/Bundle?message.receiver:identifier=R0A&_lastUpdated=gt2025-02-01`, which returns a [Bundle 'SearchSet' - Genomics Order](https://nw-gmsa.github.io/en/Bundle-GenomicsOrderSearchSet.html)\n\n**Acknowledge (delete from the queue).** Once the receiver has taken a message, it removes it from its queue:\n\n```\nDELETE [base]/Bundle/[id]\n```\n\nor POST the message Bundle back to `[base]/Bundle`.",
           "interaction": [
             {
               "code": "read"
@@ -67,87 +67,100 @@
           ]
         },
         {
-          "type": "OrganizationAffiliation",
-          "documentation": "Passed on to the ODS FHIR API (Operation.CareDirectory), for example whether an organisation is in an ICB (used when routing orders).",
-          "interaction": [
-            {
-              "code": "search-type"
-            }
-          ],
-          "searchParam": [
-            {
-              "name": "participating-organization",
-              "type": "reference"
-            },
-            {
-              "name": "primary-organization",
-              "type": "reference"
-            }
-          ]
-        },
-        {
           "type": "AuditEvent",
           "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/AuditEvent",
-          "documentation": "IHE ATNA Retrieve ATNA Audit Event [ITI-81]: search and read the audit events held in the Regional Genomic Data Repository. Audit events sent to the RIE (POST AuditEvent) are stored there too.",
+          "supportedProfile": [
+            "https://profiles.ihe.net/ITI/BALP/StructureDefinition/IHE.BasicAudit.Read",
+            "https://profiles.ihe.net/ITI/BALP/StructureDefinition/IHE.BasicAudit.Query",
+            "https://profiles.ihe.net/ITI/BALP/StructureDefinition/IHE.BasicAudit.PatientRead",
+            "https://profiles.ihe.net/ITI/BALP/StructureDefinition/IHE.BasicAudit.PatientQuery",
+            "https://profiles.ihe.net/ITI/BALP/StructureDefinition/IHE.BasicAudit.OAUTHaccessTokenUse.Minimal"
+          ],
+          "documentation": "IHE ATNA Retrieve ATNA Audit Event [ITI-81] (GET [base]/AuditEvent), as an IHE BALP Audit Record Repository (IHE.BALP.ATNA.AuditRecordRepository) for search and read: the audit events recorded for the RIE: each message processed, and each request to the RIE FHIR Server, using the IHE Basic Audit Log Patterns (BALP) profiles. Audit events are recorded by the server, not submitted to it.",
           "interaction": [
             {
               "code": "read",
-              "documentation": "ITI-81"
+              "documentation": "ITI-81: an AuditEvent by its id"
             },
             {
               "code": "search-type",
               "documentation": "ITI-81: Retrieve ATNA Audit Event"
-            },
-            {
-              "code": "create",
-              "documentation": "Record an audit event"
             }
           ],
           "searchParam": [
             {
-              "name": "date",
+              "name": "_id",
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+              "type": "token",
+              "documentation": "The AuditEvent id"
+            },
+            {
+              "name": "_lastUpdated",
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
               "type": "date",
-              "documentation": "ITI-81: when the event happened"
+              "documentation": "When the AuditEvent was stored"
             },
             {
-              "name": "patient",
-              "type": "reference",
-              "documentation": "ITI-81: the patient the event is about"
-            },
-            {
-              "name": "entity",
-              "type": "reference",
-              "documentation": "ITI-81: a resource the event is about"
-            },
-            {
-              "name": "agent",
-              "type": "reference",
-              "documentation": "ITI-81: who took part"
-            },
-            {
-              "name": "source",
-              "type": "reference",
-              "documentation": "ITI-81: the system that reported the event"
-            },
-            {
-              "name": "type",
-              "type": "token",
-              "documentation": "ITI-81: the type of event"
-            },
-            {
-              "name": "subtype",
-              "type": "token",
-              "documentation": "ITI-81: the subtype of event"
-            },
-            {
-              "name": "outcome",
-              "type": "token",
-              "documentation": "ITI-81: the outcome of the event"
+              "name": "date",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-date",
+              "type": "date",
+              "documentation": "When the event happened"
             },
             {
               "name": "address",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-address",
               "type": "string",
-              "documentation": "ITI-81: the network address of an agent"
+              "documentation": "The network address of an agent"
+            },
+            {
+              "name": "agent.identifier",
+              "type": "token",
+              "documentation": "Who took part, by identifier"
+            },
+            {
+              "name": "patient.identifier",
+              "type": "token",
+              "documentation": "The patient the event is about, for example https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "name": "entity.identifier",
+              "type": "token",
+              "documentation": "A resource the event is about, by identifier"
+            },
+            {
+              "name": "entity-type",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-entity-type",
+              "type": "token",
+              "documentation": "The type of resource the event is about"
+            },
+            {
+              "name": "entity-role",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-entity-role",
+              "type": "token",
+              "documentation": "The role of the resource in the event"
+            },
+            {
+              "name": "source.identifier",
+              "type": "token",
+              "documentation": "The system that recorded the event, by identifier"
+            },
+            {
+              "name": "type",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-type",
+              "type": "token",
+              "documentation": "The type of event"
+            },
+            {
+              "name": "subtype",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-subtype",
+              "type": "token",
+              "documentation": "The subtype of event, for example the FHIR interaction"
+            },
+            {
+              "name": "outcome",
+              "definition": "http://hl7.org/fhir/SearchParameter/AuditEvent-outcome",
+              "type": "token",
+              "documentation": "The outcome of the event"
             }
           ]
         }
