@@ -1,0 +1,404 @@
+{
+  "resourceType": "CapabilityStatement",
+  "id": "RegionalGenomicDocumentAPI",
+  "url": "https://fhir.nwgenomics.nhs.uk/CapabilityStatement/RegionalGenomicDocumentAPI",
+  "version": "0.1.0",
+  "name": "RegionalGenomicDocumentAPI",
+  "title": "Regional Genomic Document API (IHE MHD Document Responder, EU Health Data API Document Access Provider)",
+  "status": "draft",
+  "experimental": false,
+  "date": "2026-12-10",
+  "publisher": "NHS North West Genomics",
+  "description": "A FHIR facade to the Regional Genomic Data Repository for document access, as an IHE Mobile access to Health Documents (MHD) Document Responder (Find Document References [ITI-67] and Retrieve Document [ITI-68]), conforming to the HL7 Europe Health Data API (1.0.0-ballot) Document Access Provider (EEHRxF-DocumentAccessProvider), which adds IHE PDQm Patient Demographics Query [ITI-78] and SMART Backend Services. The repository itself is internal; this API is how other systems find and retrieve its documents. The documents are the attested reports that pass the RIE's Results Switch: the DocumentReference is the document's metadata (aligned with the XDS DocumentEntry), and the document itself is a Binary, the report PDF or a FHIR Document. The same DocumentReferences are published to the NHS England National Record Locator (NRL) by the RIE (Event.DocumentNotification), so a consumer that finds a pointer in NRL retrieves the document here with ITI-68. What the repository holds is described by the RegionalGenomicDataRepository CapabilityStatement; the API itself is better described by an OpenAPI definition. See https://nw-gmsa.github.io/en/MHD.html\n\nThe OpenAPI definition generated from this CapabilityStatement, [RegionalGenomicDocumentAPI.openapi.json](https://nw-gmsa.github.io/RegionalGenomicDocumentAPI.openapi.json), can be viewed in [Swagger UI](https://petstore.swagger.io/?url=https://nw-gmsa.github.io/RegionalGenomicDocumentAPI.openapi.json) or [Swagger Editor](https://editor.swagger.io/?url=https://nw-gmsa.github.io/RegionalGenomicDocumentAPI.openapi.json).",
+  "kind": "instance",
+  "instantiates": [
+    "https://profiles.ihe.net/ITI/MHD/CapabilityStatement/IHE.MHD.DocumentResponder",
+    "http://hl7.eu/fhir/health-data-api/CapabilityStatement/EEHRxF-DocumentAccessProvider"
+  ],
+  "implementation": {
+    "description": "Regional Genomic Document API, a FHIR facade to the Regional Genomic Data Repository (RIE production item Operation.GenomicDataRepository). Owner: NW Genomics, hosted by Manchester University NHS Foundation Trust (ODS R0A)."
+  },
+  "fhirVersion": "4.0.1",
+  "format": [
+    "application/fhir+json",
+    "application/fhir+xml"
+  ],
+  "implementationGuide": [
+    "https://profiles.ihe.net/ITI/MHD/ImplementationGuide/ihe.iti.mhd",
+    "http://hl7.eu/fhir/health-data-api/ImplementationGuide/hl7.fhir.eu.health-data-api"
+  ],
+  "rest": [
+    {
+      "mode": "server",
+      "documentation": "IHE MHD Document Responder and EU Health Data API Document Access Provider, read only: ITI-67, ITI-68 and ITI-78, a facade to the Regional Genomic Data Repository. Documents are added by the RIE as reports pass the Results Switch, not through MHD Provide Document Bundle [ITI-65] or Simplified Publish [ITI-105].",
+      "security": {
+        "service": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/restful-security-service",
+                "code": "SMART-on-FHIR"
+              }
+            ]
+          }
+        ],
+        "description": "SMART Backend Services, as the EU Health Data API requires: JWT client credentials (RFC 7523), TLS 1.2 or higher, scopes system/DocumentReference.read, system/DocumentReference.search, system/Binary.read, system/Bundle.read, system/Patient.read and system/Patient.search. Every look-up is audited (IHE ATNA / BALP AuditEvent). See the Diagnostics Interoperability Handbook, Chapter 13: Security Considerations."
+      },
+      "resource": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHALL"
+            }
+          ],
+          "type": "DocumentReference",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/DocumentReference",
+          "supportedProfile": [
+            "http://hl7.eu/fhir/health-data-api/StructureDefinition/EehrxfMhdDocumentReference",
+            "https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Minimal.DocumentReference"
+          ],
+          "documentation": "Find Document References [ITI-67]: search for the documents about a patient, then follow content.attachment.url to retrieve each one with ITI-68.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read",
+              "documentation": "ITI-67: a DocumentReference by its id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "search-type",
+              "documentation": "ITI-67: Find Document References, GET or POST _search"
+            }
+          ],
+          "searchRevInclude": [
+            "Provenance:target"
+          ],
+          "searchParam": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "patient",
+              "definition": "http://hl7.org/fhir/SearchParameter/clinical-patient",
+              "type": "reference",
+              "documentation": "The patient, by id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "type",
+              "definition": "http://hl7.org/fhir/SearchParameter/clinical-type",
+              "type": "token",
+              "documentation": "The kind of document, for example the genomic report type"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "_id",
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+              "type": "token",
+              "documentation": "The DocumentReference id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "category",
+              "definition": "http://hl7.org/fhir/SearchParameter/DocumentReference-category",
+              "type": "token",
+              "documentation": "The class of document"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "date",
+              "definition": "http://hl7.org/fhir/SearchParameter/clinical-date",
+              "type": "date",
+              "documentation": "When the DocumentReference was created (ge, le, gt, lt)"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "status",
+              "definition": "http://hl7.org/fhir/SearchParameter/DocumentReference-status",
+              "type": "token",
+              "documentation": "current, superseded or entered-in-error"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "identifier",
+              "definition": "http://hl7.org/fhir/SearchParameter/clinical-identifier",
+              "type": "token",
+              "documentation": "The document's identifier (the XDS uniqueId or entryUUID)"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "MAY"
+                }
+              ],
+              "name": "patient.identifier",
+              "type": "token",
+              "documentation": "The patient's identifier, for example https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "MAY"
+                }
+              ],
+              "name": "period",
+              "definition": "http://hl7.org/fhir/SearchParameter/DocumentReference-period",
+              "type": "date",
+              "documentation": "The time of the service the document is about"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "MAY"
+                }
+              ],
+              "name": "format",
+              "definition": "http://hl7.org/fhir/SearchParameter/DocumentReference-format",
+              "type": "token",
+              "documentation": "The document format, for example a PDF or a FHIR Document"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "MAY"
+                }
+              ],
+              "name": "setting",
+              "definition": "http://hl7.org/fhir/SearchParameter/DocumentReference-setting",
+              "type": "token",
+              "documentation": "The clinical setting"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "MAY"
+                }
+              ],
+              "name": "facility",
+              "definition": "http://hl7.org/fhir/SearchParameter/DocumentReference-facility",
+              "type": "token",
+              "documentation": "The kind of facility"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "MAY"
+                }
+              ],
+              "name": "related",
+              "definition": "http://hl7.org/fhir/SearchParameter/DocumentReference-related",
+              "type": "reference",
+              "documentation": "Related identifiers or resources, for example the order the report is for"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "MAY"
+                }
+              ],
+              "name": "creation",
+              "definition": "https://profiles.ihe.net/ITI/MHD/SearchParameter/DocumentReference-Creation",
+              "type": "date",
+              "documentation": "IHE MHD: when the document itself was created (attachment.creation)"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "MAY"
+                }
+              ],
+              "name": "_lastUpdated",
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-lastUpdated",
+              "type": "date",
+              "documentation": "What changed since the last check, for example gt2026-12-01"
+            }
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHALL"
+            }
+          ],
+          "type": "Binary",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Binary",
+          "documentation": "Retrieve Document [ITI-68]: GET the DocumentReference's content.attachment.url, which is [base]/Binary/{id}. With Accept application/pdf (or the attachment's contentType) the document is returned as it is: the PDF, or the FHIR Document. With Accept application/fhir+json it is returned as a Binary resource.",
+          "interaction": [
+            {
+              "code": "read",
+              "documentation": "ITI-68: Retrieve Document",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHALL"
+            }
+          ],
+          "type": "Patient",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Patient",
+          "supportedProfile": [
+            "http://hl7.eu/fhir/base/StructureDefinition/patient-eu-core"
+          ],
+          "documentation": "IHE PDQm Patient Demographics Query [ITI-78], as the EU Health Data API Document Access Provider requires: find the patient, then their documents.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read",
+              "documentation": "ITI-78: a Patient by its id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "search-type",
+              "documentation": "ITI-78: Patient Demographics Query"
+            }
+          ],
+          "searchParam": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "identifier",
+              "definition": "http://hl7.org/fhir/SearchParameter/Patient-identifier",
+              "type": "token",
+              "documentation": "For example https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "_id",
+              "definition": "http://hl7.org/fhir/SearchParameter/Resource-id",
+              "type": "token",
+              "documentation": "The Patient id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "family",
+              "definition": "http://hl7.org/fhir/SearchParameter/individual-family",
+              "type": "string",
+              "documentation": "Family name"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "given",
+              "definition": "http://hl7.org/fhir/SearchParameter/individual-given",
+              "type": "string",
+              "documentation": "Given name"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "birthdate",
+              "definition": "http://hl7.org/fhir/SearchParameter/individual-birthdate",
+              "type": "date",
+              "documentation": "Date of birth"
+            }
+          ]
+        }
+      ],
+      "interaction": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "MAY"
+            }
+          ],
+          "code": "search-system"
+        }
+      ]
+    }
+  ]
+}

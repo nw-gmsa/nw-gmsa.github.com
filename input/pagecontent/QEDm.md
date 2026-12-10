@@ -77,7 +77,7 @@ Accept: application/fhir+json
     <tr>
         <td>
             <div class="alert alert-danger" role="alert">
-            <b>FHIR CapabilityStatement:</b> <a href="CapabilityStatement-HealthDataAPI.html#DiagnosticReport1-4" _target="_blank">DiagnosticReport</a> 
+            <b>FHIR CapabilityStatement:</b> <a href="CapabilityStatement-HealthDataAPI.html#DiagnosticReport1-6" _target="_blank">DiagnosticReport</a> 
             </div>
         </td>
         <td>

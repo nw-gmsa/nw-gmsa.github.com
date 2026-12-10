@@ -1,0 +1,813 @@
+{
+  "resourceType": "CapabilityStatement",
+  "id": "RegionalGenomicDataRepository",
+  "url": "https://fhir.nwgenomics.nhs.uk/CapabilityStatement/RegionalGenomicDataRepository",
+  "version": "0.1.0",
+  "name": "RegionalGenomicDataRepository",
+  "title": "Regional Genomic Data Repository (internal)",
+  "status": "draft",
+  "experimental": false,
+  "date": "2026-12-10",
+  "publisher": "NHS North West Genomics",
+  "description": "What the Regional Genomic Data Repository (the Genomic Clinical Repository, a FHIR Repository, RIE production item Operation.GenomicDataRepository) holds: the resources the RIE's Order Switch and Results Switch copy into it from every order, sub-order, work order, result and report, and the NW Genomics profiles they conform to. This statement is for internal use. The repository is an internal system: it is used by the RIE (storing messages, and message enrichment) and by Data Engineering (picking up work and storing results). Other systems reach it through facades: the Regional Genomic Document API (RegionalGenomicDocumentAPI) for documents, and in future the Regional Genomic Data API (HealthDataAPI) for resources, which will conform to the HL7 Europe Health Data API. This is the content of the wagons in the yard, not the trains: the messages that carried them are described by the Regional Integration Engine FHIR Server's CapabilityStatement (RegionalIntegrationEngine). The repository is an off-the-shelf FHIR server, so its own metadata endpoint lists every search parameter and interaction it supports; this statement lists the ones the network relies on. The API itself (paths, headers, errors, examples) is better described by an OpenAPI definition.\n\nThe OpenAPI definition generated from this CapabilityStatement, [RegionalGenomicDataRepository.openapi.json](https://nw-gmsa.github.io/RegionalGenomicDataRepository.openapi.json), can be viewed in [Swagger UI](https://petstore.swagger.io/?url=https://nw-gmsa.github.io/RegionalGenomicDataRepository.openapi.json) or [Swagger Editor](https://editor.swagger.io/?url=https://nw-gmsa.github.io/RegionalGenomicDataRepository.openapi.json).",
+  "kind": "instance",
+  "implementation": {
+    "description": "Regional Genomic Data Repository (RIE production item Operation.GenomicDataRepository), internal. Owner: NW Genomics, hosted by Manchester University NHS Foundation Trust (ODS R0A)."
+  },
+  "fhirVersion": "4.0.1",
+  "format": [
+    "application/fhir+json"
+  ],
+  "rest": [
+    {
+      "mode": "server",
+      "documentation": "Written by the RIE (Process.MessageRepository), as FHIR transactions, matching each resource on its business identifiers (a search first, then an update by id, or a conditional create or update), so that wagons from different trains, arriving days apart, land on the same patient, order and specimen. Read by the RIE for message enrichment, and by Data Engineering to pick up work. Other systems use the facades in front of it, such as the Regional Genomic Document API.",
+      "security": {
+        "service": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/restful-security-service",
+                "code": "OAuth"
+              }
+            ]
+          }
+        ],
+        "description": "OAuth2 (IHE IUA). Every look-up is audited (AuditEvent). See the Diagnostics Interoperability Handbook, Chapter 13: Security Considerations."
+      },
+      "resource": [
+        {
+          "type": "Patient",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Patient",
+          "documentation": "The patient, from the PID segment or FHIR Message, checked against PDS.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "family",
+              "type": "string"
+            },
+            {
+              "name": "given",
+              "type": "string"
+            },
+            {
+              "name": "birthdate",
+              "type": "date"
+            },
+            {
+              "name": "gender",
+              "type": "token"
+            }
+          ]
+        },
+        {
+          "type": "RelatedPerson",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/RelatedPerson",
+          "documentation": "Family members and contacts.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            }
+          ]
+        },
+        {
+          "type": "Practitioner",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Practitioner",
+          "documentation": "Requesting clinicians and clinical scientists (GMC and other professional codes).",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            }
+          ]
+        },
+        {
+          "type": "PractitionerRole",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/PractitionerRole",
+          "documentation": "The requester or performer in their organisation.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "practitioner",
+              "type": "reference"
+            },
+            {
+              "name": "organization",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "type": "Organization",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Organization",
+          "documentation": "NHS Trusts, laboratories and other organisations, by ODS code.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Encounter",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/HospitalSpell",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Visit"
+          ],
+          "documentation": "The hospital spell or visit the order was placed in.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/ServiceRequest",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/GenomicTestOrder",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/GeneticClinicalReferral"
+          ],
+          "documentation": "Orders (LAB-1), sub-orders (LAB-35) and work orders (LAB-4), linked to each other by basedOn. Data Engineering picks up work by performer and status.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchInclude": [
+            "ServiceRequest:patient",
+            "ServiceRequest:specimen",
+            "ServiceRequest:requester"
+          ],
+          "searchRevInclude": [
+            "DiagnosticReport:based-on",
+            "Task:based-on",
+            "Specimen:request"
+          ],
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "name": "requisition",
+              "type": "token",
+              "documentation": "The group (requisition) identifier shared by an order and its sub-orders"
+            },
+            {
+              "name": "based-on",
+              "type": "reference"
+            },
+            {
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "name": "performer",
+              "type": "reference",
+              "documentation": "The laboratory the work is waiting at, for example performer:identifier=<ODS code>"
+            },
+            {
+              "name": "authored",
+              "type": "date"
+            },
+            {
+              "name": "_lastUpdated",
+              "type": "date",
+              "documentation": "What changed since the last check, for example gt2026-12-01"
+            }
+          ]
+        },
+        {
+          "type": "Task",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Task",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/WorkOrder"
+          ],
+          "documentation": "Progress of an order or work order at a laboratory or service.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "name": "based-on",
+              "type": "reference"
+            },
+            {
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "name": "owner",
+              "type": "reference"
+            },
+            {
+              "name": "_lastUpdated",
+              "type": "date",
+              "documentation": "What changed since the last check, for example gt2026-12-01"
+            }
+          ]
+        },
+        {
+          "type": "Specimen",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Specimen",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/PrimarySample"
+          ],
+          "documentation": "Specimens, by accession number, linked to the order.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "name": "accession",
+              "type": "token"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Observation",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/LaboratoryAnalyteResult",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Variant",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/DiagnosticImplication",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/TherapeuticImplication",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/MolecularConsequence",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Genotype",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Haplotype",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/GenomicStudyPanel",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Observation-Panel",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/ObservationOrder",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/molecular-biomarker"
+          ],
+          "documentation": "Structured results: analyser results (for example BCR-ABL1), reportable variants and implications from analysis services, ask at order entry questions, and the results coupled onto reports by message enrichment.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "name": "category",
+              "type": "token"
+            },
+            {
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "based-on",
+              "type": "reference"
+            },
+            {
+              "name": "specimen",
+              "type": "reference"
+            },
+            {
+              "name": "_lastUpdated",
+              "type": "date",
+              "documentation": "What changed since the last check, for example gt2026-12-01"
+            }
+          ]
+        },
+        {
+          "type": "DiagnosticReport",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/DiagnosticReport",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/GenomicTestReport",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/LaboratoryReport",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/TestResults"
+          ],
+          "documentation": "Reports (LAB-3) and sub-order results (LAB-36): the attested report with its PDF (presentedForm) and links to its structured results.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchInclude": [
+            "DiagnosticReport:result",
+            "DiagnosticReport:based-on",
+            "DiagnosticReport:specimen"
+          ],
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "name": "based-on",
+              "type": "reference"
+            },
+            {
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "name": "category",
+              "type": "token"
+            },
+            {
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "result",
+              "type": "reference"
+            },
+            {
+              "name": "_lastUpdated",
+              "type": "date",
+              "documentation": "What changed since the last check, for example gt2026-12-01"
+            }
+          ]
+        },
+        {
+          "type": "DocumentReference",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/DocumentReference",
+          "documentation": "Reports as documents. Document access, IHE MHD Find Document References [ITI-67] and Retrieve Document [ITI-68], is provided by the Regional Genomic Document API facade (RegionalGenomicDocumentAPI).",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "name": "type",
+              "type": "token"
+            },
+            {
+              "name": "category",
+              "type": "token"
+            },
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "status",
+              "type": "token"
+            }
+          ]
+        },
+        {
+          "type": "Binary",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Binary",
+          "documentation": "Report PDFs, FHIR Documents and original HL7 v2 messages. Retrieve Document [ITI-68] reads a report's Binary (see RegionalGenomicDocumentAPI).",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "create"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Condition",
+          "documentation": "Clinical indication and diagnosis given with the order.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "name": "code",
+              "type": "token"
+            }
+          ]
+        },
+        {
+          "type": "FamilyMemberHistory",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/FamilyMemberHistory",
+          "documentation": "Family history given with the order.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/FamilyGeneticGroup",
+          "documentation": "Families tested together (for example trio whole genome sequencing).",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "update"
+            }
+          ],
+          "versioning": "versioned",
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            },
+            {
+              "name": "member",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "type": "Device",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/LaboratoryInformationSystem",
+          "documentation": "Laboratory systems, analysers and analysis services that sent messages.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            }
+          ],
+          "conditionalCreate": true,
+          "conditionalUpdate": true,
+          "searchParam": [
+            {
+              "name": "identifier",
+              "type": "token",
+              "documentation": "Business identifier, for example the NHS number, order number (placer or filler), accession number or report identifier. The RIE matches resources on it when it writes them."
+            }
+          ]
+        },
+        {
+          "type": "AuditEvent",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/AuditEvent",
+          "documentation": "Audit of access to the repository and the RIE (IHE ATNA, BALP), stored by the Regional Integration Engine FHIR Server, and retrieved through it with ITI-81.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by reference, or chained, for example patient.identifier=https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "agent",
+              "type": "reference"
+            }
+          ]
+        }
+      ],
+      "interaction": [
+        {
+          "code": "transaction",
+          "documentation": "How the RIE writes each message's resources, matched on their business identifiers."
+        },
+        {
+          "code": "batch"
+        },
+        {
+          "code": "search-system"
+        }
+      ]
+    }
+  ]
+}

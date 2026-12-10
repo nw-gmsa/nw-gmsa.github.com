@@ -1,0 +1,196 @@
+{
+  "resourceType": "CapabilityStatement",
+  "id": "RegionalIntegrationEngine",
+  "url": "https://fhir.nwgenomics.nhs.uk/CapabilityStatement/RegionalIntegrationEngine",
+  "version": "0.1.0",
+  "name": "RegionalIntegrationEngine",
+  "title": "Regional Integration Engine FHIR Server",
+  "status": "draft",
+  "experimental": false,
+  "date": "2026-12-10",
+  "publisher": "NHS North West Genomics",
+  "description": "The Regional Integration Engine's FHIR interface (RIE production item FHIR.Server, class RIE.FHIR.Server). It is an external interface for incoming data, the FHIR equivalent of the RIE's HL7 v2 messaging. It describes the trains the RIE accepts and sends, as FHIR Messages (supportedMessage, each a MessageDefinition naming its focus resources and profiles), the message queue, validation and audit. $process-message also unmarshals each incoming message (the train) into the Regional Genomic Data Repository: the message's resources (the wagons) are taken out of the Bundle and stored as individual resources, matched on their business identifiers to the patient, order and specimen already there, before the message is switched on. What the messages leave in the yard is described by the Regional Genomic Data Repository's CapabilityStatement (RegionalGenomicDataRepository), and document access by the Regional Genomic Document API (RegionalGenomicDocumentAPI). The API itself (paths, headers, errors, examples) is better described by an OpenAPI definition. It is published in the NW Genomics IG (https://nw-gmsa.github.io/en/), and replaces the statement hard coded in RIE.FHIR.Process.CapabilityStatement (and RIE.FHIR.Server CapabilityStatement), which the metadata endpoint returns at present.\n\nThe OpenAPI definition generated from this CapabilityStatement, [RegionalIntegrationEngine.openapi.json](https://nw-gmsa.github.io/RegionalIntegrationEngine.openapi.json), can be viewed in [Swagger UI](https://petstore.swagger.io/?url=https://nw-gmsa.github.io/RegionalIntegrationEngine.openapi.json) or [Swagger Editor](https://editor.swagger.io/?url=https://nw-gmsa.github.io/RegionalIntegrationEngine.openapi.json).",
+  "kind": "instance",
+  "implementation": {
+    "description": "NW Genomics Regional Integration Engine (InterSystems Health Connect), FHIR.Server. Owner: NW Genomics, hosted by Manchester University NHS Foundation Trust (ODS R0A)."
+  },
+  "fhirVersion": "4.0.1",
+  "format": [
+    "application/fhir+json"
+  ],
+  "rest": [
+    {
+      "mode": "server",
+      "documentation": "Every request except metadata and $validate needs an OAuth2 bearer token, checked by token introspection (OAuth2.IntrospectionOperation). Requests from the RIE's own local service (RIE.Service.FHIRHTTPService, same server only) need no token. Each request is audited (RIE.Audit).",
+      "security": {
+        "service": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/restful-security-service",
+                "code": "OAuth"
+              }
+            ]
+          }
+        ],
+        "description": "OAuth2 (IHE IUA), token introspection. See the Diagnostics Interoperability Handbook, Chapter 13: Security Considerations."
+      },
+      "resource": [
+        {
+          "type": "Bundle",
+          "documentation": "FHIR Messages (Bundle type message). $process-message accepts them. Search is the message queue for a receiver: messages waiting for an organisation, by ODS code, which the receiver deletes (DELETE Bundle/[id], or POST the Bundle) once it has taken them.\n\n## Process Message\n\nSee [Submit Test Order Form (Send HL7 FHIR Message Laboratory Order)](https://nw-gmsa.github.io/en/MQ.html#send-message)\n\n```\nPOST [base]/$process-message\n```\n\n## Search (Poll for Messages)\n\nSee [Asynchronous Message Delivery](https://nw-gmsa.github.io/en/MQ.html#search---checking-an-inbox-fhir)\n\n```\nGET [base]/Bundle?message.receiver:identifier=[odsCode]&_lastUpdated=[date]\n```\n\nExample: `GET [base]/Bundle?message.receiver:identifier=R0A&_lastUpdated=gt2025-02-01`, which returns a [Bundle 'SearchSet' - Genomics Order](https://nw-gmsa.github.io/en/Bundle-GenomicsOrderSearchSet.html)\n\n## Acknowledge (delete from the queue)\n\nOnce the receiver has taken a message, it removes it from its queue:\n\n```\nDELETE [base]/Bundle/[id]\n```\n\nor POST the message Bundle back to `[base]/Bundle`.",
+          "interaction": [
+            {
+              "code": "read"
+            },
+            {
+              "code": "search-type"
+            },
+            {
+              "code": "create"
+            },
+            {
+              "code": "delete"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "message.receiver:identifier",
+              "type": "token",
+              "documentation": "Required: the receiving organisation's ODS code"
+            },
+            {
+              "name": "_lastUpdated",
+              "type": "date",
+              "documentation": "With the gt or lt prefix"
+            }
+          ]
+        },
+        {
+          "type": "OrganizationAffiliation",
+          "documentation": "Passed on to the ODS FHIR API (Operation.CareDirectory), for example whether an organisation is in an ICB (used when routing orders).",
+          "interaction": [
+            {
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "participating-organization",
+              "type": "reference"
+            },
+            {
+              "name": "primary-organization",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "type": "AuditEvent",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/AuditEvent",
+          "documentation": "IHE ATNA Retrieve ATNA Audit Event [ITI-81]: search and read the audit events held in the Regional Genomic Data Repository. Audit events sent to the RIE (POST AuditEvent) are stored there too.",
+          "interaction": [
+            {
+              "code": "read",
+              "documentation": "ITI-81"
+            },
+            {
+              "code": "search-type",
+              "documentation": "ITI-81: Retrieve ATNA Audit Event"
+            },
+            {
+              "code": "create",
+              "documentation": "Record an audit event"
+            }
+          ],
+          "searchParam": [
+            {
+              "name": "date",
+              "type": "date",
+              "documentation": "ITI-81: when the event happened"
+            },
+            {
+              "name": "patient",
+              "type": "reference",
+              "documentation": "ITI-81: the patient the event is about"
+            },
+            {
+              "name": "entity",
+              "type": "reference",
+              "documentation": "ITI-81: a resource the event is about"
+            },
+            {
+              "name": "agent",
+              "type": "reference",
+              "documentation": "ITI-81: who took part"
+            },
+            {
+              "name": "source",
+              "type": "reference",
+              "documentation": "ITI-81: the system that reported the event"
+            },
+            {
+              "name": "type",
+              "type": "token",
+              "documentation": "ITI-81: the type of event"
+            },
+            {
+              "name": "subtype",
+              "type": "token",
+              "documentation": "ITI-81: the subtype of event"
+            },
+            {
+              "name": "outcome",
+              "type": "token",
+              "documentation": "ITI-81: the outcome of the event"
+            },
+            {
+              "name": "address",
+              "type": "string",
+              "documentation": "ITI-81: the network address of an agent"
+            }
+          ]
+        }
+      ],
+      "operation": [
+        {
+          "name": "process-message",
+          "definition": "https://fhir.nwgenomics.nhs.uk/OperationDefinition/ProcessMessage",
+          "documentation": "Accepts a FHIR Message (supportedMessage below), unmarshals it into the Regional Genomic Data Repository (each resource in the message stored individually, matched on its business identifiers), and switches it on as FHIR or HL7 v2. Returns an acknowledgement, with the HL7 v2 message when ReturnV2inMessageResponse is on."
+        },
+        {
+          "name": "validate",
+          "definition": "http://hl7.org/fhir/OperationDefinition/Resource-validate",
+          "documentation": "Validates a FHIR resource or FHIR Message against the NW Genomics profiles. An HL7 v2 message sent as a Binary (contentType x-application/hl7-v2+er7) is converted to a FHIR Message first, and that is validated."
+        }
+      ]
+    }
+  ],
+  "messaging": [
+    {
+      "documentation": "FHIR Messages sent to $process-message, and sent on by the RIE. Each MessageDefinition names the message's focus resources and the NW Genomics profiles they conform to.",
+      "supportedMessage": [
+        {
+          "mode": "receiver",
+          "definition": "https://fhir.nwgenomics.nhs.uk/MessageDefinition/laboratory-order"
+        },
+        {
+          "mode": "sender",
+          "definition": "https://fhir.nwgenomics.nhs.uk/MessageDefinition/laboratory-order"
+        },
+        {
+          "mode": "receiver",
+          "definition": "https://fhir.nwgenomics.nhs.uk/MessageDefinition/unsolicited-observation"
+        },
+        {
+          "mode": "sender",
+          "definition": "https://fhir.nwgenomics.nhs.uk/MessageDefinition/unsolicited-observation"
+        },
+        {
+          "mode": "sender",
+          "definition": "https://fhir.nwgenomics.nhs.uk/MessageDefinition/acknowledgement"
+        }
+      ]
+    }
+  ]
+}

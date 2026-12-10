@@ -1,0 +1,648 @@
+{
+  "resourceType": "CapabilityStatement",
+  "id": "HealthDataAPI",
+  "url": "https://fhir.nwgenomics.nhs.uk/CapabilityStatement/HealthDataAPI",
+  "version": "0.1.0",
+  "name": "HealthDataAPI",
+  "title": "Regional Genomic Data API (external, future)",
+  "status": "draft",
+  "experimental": false,
+  "date": "2026-12-10",
+  "publisher": "NHS North West Genomics",
+  "description": "The future external resource API to the Regional Genomic Data Repository: a read only FHIR facade, so that systems outside the network can query the wagons in the yard. It will conform to the HL7 Europe Health Data API (1.0.0-ballot) as a Resource Access Provider (EEHRxF-ResourceAccessProvider, which builds on the HL7 International Patient Access server). The repository itself stays internal (RegionalGenomicDataRepository); documents are provided by the Regional Genomic Document API (RegionalGenomicDocumentAPI). This is a statement of requirements for a system not yet built. Resources follow the EU Health Data API expectations (SHALL and SHOULD on each resource and search parameter). The genomic resources the EU API does not cover (orders and specimens) are added, so the depth of the regional yard is available too. Content conforms to the NW Genomics profiles; Patient also conforms to the EU Core Patient profile, as the EU Health Data API expects.\n\nThe OpenAPI definition generated from this CapabilityStatement, [HealthDataAPI.openapi.json](https://nw-gmsa.github.io/HealthDataAPI.openapi.json), can be viewed in [Swagger UI](https://petstore.swagger.io/?url=https://nw-gmsa.github.io/HealthDataAPI.openapi.json) or [Swagger Editor](https://editor.swagger.io/?url=https://nw-gmsa.github.io/HealthDataAPI.openapi.json).",
+  "kind": "requirements",
+  "instantiates": [
+    "http://hl7.eu/fhir/health-data-api/CapabilityStatement/EEHRxF-ResourceAccessProvider"
+  ],
+  "fhirVersion": "4.0.1",
+  "format": [
+    "application/fhir+json",
+    "application/fhir+xml"
+  ],
+  "implementationGuide": [
+    "http://hl7.eu/fhir/health-data-api/ImplementationGuide/hl7.fhir.eu.health-data-api"
+  ],
+  "rest": [
+    {
+      "mode": "server",
+      "documentation": "Read only (read and search-type). No create, update or delete: the wagons are loaded into the yard by the Regional Integration Engine FHIR Server, not through this API. Unauthorised requests return 401, 403 or 404.",
+      "security": {
+        "service": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/restful-security-service",
+                "code": "SMART-on-FHIR"
+              }
+            ]
+          }
+        ],
+        "description": "SMART Backend Services, as the EU Health Data API requires: JWT client credentials (RFC 7523), TLS 1.2 or higher, scopes system/<Resource>.read and system/<Resource>.search for each resource below. Every look-up is audited. See the Diagnostics Interoperability Handbook, Chapter 13: Security Considerations."
+      },
+      "resource": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHALL"
+            }
+          ],
+          "type": "Patient",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Patient",
+          "documentation": "EU Health Data API: SHALL. Conforms to the NW Genomics Patient profile and the EU Core Patient profile (patient-eu-core).",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "_id",
+              "type": "token"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "identifier",
+              "type": "token",
+              "documentation": "For example https://fhir.nhs.uk/Id/nhs-number|9449305552"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "family",
+              "type": "string"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "given",
+              "type": "string"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "birthdate",
+              "type": "date"
+            }
+          ],
+          "supportedProfile": [
+            "http://hl7.eu/fhir/base/StructureDefinition/patient-eu-core"
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHOULD"
+            }
+          ],
+          "type": "Practitioner",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Practitioner",
+          "documentation": "EU Health Data API: SHOULD, read only.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read"
+            }
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHOULD"
+            }
+          ],
+          "type": "Organization",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Organization",
+          "documentation": "EU Health Data API: SHOULD, read only.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read"
+            }
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHOULD"
+            }
+          ],
+          "type": "Condition",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Condition",
+          "documentation": "EU Health Data API: SHOULD. The clinical indication and diagnosis given with genomic orders.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "clinical-status",
+              "type": "token"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "category",
+              "type": "token"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "code",
+              "type": "token"
+            }
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHOULD"
+            }
+          ],
+          "type": "Observation",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Observation",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/LaboratoryAnalyteResult",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Variant",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/DiagnosticImplication",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/TherapeuticImplication",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/MolecularConsequence",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Genotype",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Haplotype",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/GenomicStudyPanel",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/molecular-biomarker"
+          ],
+          "documentation": "EU Health Data API: SHOULD. Structured results, including analyser results and reportable variants.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "category",
+              "type": "token"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "status",
+              "type": "token"
+            }
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHOULD"
+            }
+          ],
+          "type": "DiagnosticReport",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/DiagnosticReport",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/GenomicTestReport",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/LaboratoryReport"
+          ],
+          "documentation": "EU Health Data API: SHOULD. Genomic and laboratory reports.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "category",
+              "type": "token"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "status",
+              "type": "token"
+            }
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "SHOULD"
+            }
+          ],
+          "type": "Encounter",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Encounter",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/HospitalSpell",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Visit"
+          ],
+          "documentation": "EU Health Data API: SHOULD.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "status",
+              "type": "token"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "class",
+              "type": "token"
+            }
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "MAY"
+            }
+          ],
+          "type": "ServiceRequest",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/ServiceRequest",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/GenomicTestOrder",
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/GeneticClinicalReferral"
+          ],
+          "documentation": "Regional addition (not in the EU Health Data API): genomic orders and their progress, for example whether a genomic test is already in progress before another is ordered.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "status",
+              "type": "token",
+              "documentation": "For example, orders still in progress"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "code",
+              "type": "token"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "authored",
+              "type": "date"
+            }
+          ]
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+              "valueCode": "MAY"
+            }
+          ],
+          "type": "Specimen",
+          "profile": "https://fhir.nwgenomics.nhs.uk/StructureDefinition/Specimen",
+          "supportedProfile": [
+            "https://fhir.nwgenomics.nhs.uk/StructureDefinition/PrimarySample"
+          ],
+          "documentation": "Regional addition (not in the EU Health Data API): specimens linked to the orders.",
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "read"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "search-type"
+            }
+          ],
+          "searchParam": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "name": "patient",
+              "type": "reference",
+              "documentation": "The patient, by id"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "name": "accession",
+              "type": "token"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

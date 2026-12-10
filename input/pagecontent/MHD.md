@@ -58,7 +58,7 @@ Binary can be FHIR Document or PDF.
     <tr>
         <td>
             <div class="alert alert-danger" role="alert">
-            <b>FHIR CapabilityStatement:</b> <a href="CapabilityStatement-HealthDataAPI.html#Binary1-2" _target="_blank">Binary</a> 
+            <b>FHIR CapabilityStatement:</b> <a href="CapabilityStatement-RegionalGenomicDocumentAPI.html#Binary1-2" _target="_blank">Binary</a> 
             </div>
         </td>
 	</tr>
@@ -82,7 +82,7 @@ This is currently being elaborated and subject to change.
     <tr>
         <td>
             <div class="alert alert-danger" role="alert">
-            <b>FHIR CapabilityStatement:</b> <a href="CapabilityStatement-HealthDataAPI.html#DocumentReference1-3" _target="_blank">DocumentReference</a> 
+            <b>FHIR CapabilityStatement:</b> <a href="CapabilityStatement-RegionalGenomicDocumentAPI.html#DocumentReference1-1" _target="_blank">DocumentReference</a> 
             </div>
         </td>
         <td>
