@@ -152,7 +152,7 @@ pages:
     title: Architecture
     generation: markdown
   exchange.md:
-    title: Architecture - Enterprise Integration Patterns (EIP)
+    title: Architecture - Diagnostic Integration Patterns
     generation: markdown
   diagnostic-core.md:
     title: Diagnostic Model Overview
@@ -371,7 +371,7 @@ menu:
     FHIR Validation: testing-resources.html
     Support: support.html
     Architecture: architecture.html
-    Enterprise Integration Patterns (EIP): exchange.html
+    Diagnostic Integration Patterns: exchange.html
     Developer Guides: DeveloperGuides.html
 
 groups:
