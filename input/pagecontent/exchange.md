@@ -741,7 +741,8 @@ what goes to it.
 
 Sending the results (the numbered steps):
 
-1. The LIMS sends its results (`ORU_R01`) to the RIE. A Message Filter passes on only discrete results
+1. The LIMS sends its results (`ORU_R01`) to the
+   [integration adaptor](#integration-adaptor-a-micro-rie). A Message Filter passes on only discrete results
    for tests requested by general practice. The Messaging Gateway converts them to a FHIR document
    `Bundle`, one patient and one `DiagnosticReport` each, following the NHS England Pathology FHIR
    Implementation Guide on UK Core, and sends it to the Pathology API.
@@ -754,13 +755,59 @@ The acknowledgement comes back (the lettered steps):
 
 - **a.** The GP system stores an acknowledgement in PDM, saying whether it processed the results.
 - **b.** PDM publishes an acknowledgement event to MNS.
-- **c.** MNS delivers the event to the RIE's Messaging Gateway.
+- **c.** MNS delivers the event to the adaptor's Messaging Gateway.
 - **d and e.** The gateway retrieves the acknowledgement through the Pathology API, which reads it from
   PDM.
 
 PDM is also where the [Single Patient Record (UGR)](#single-patient-record-ugr) keeps its phase 2 FHIR
 Documents, so the same national store serves both. For the RIE it is one more filter and gateway: the
 LIMS sends its results once, as it already does, and the gateway adds the NHS England interaction.
+
+#### Radiology: National Imaging Registry
+
+NHS England's
+[National Imaging Registry (NIR) API](https://digital.nhs.uk/developer/api-catalogue/national-imaging-registry-api)
+lets authorised systems view a patient's imaging history, including examinations, diagnostic reports and
+imaging studies, for direct care. It is federated: one query to NIR is forwarded to the imaging networks,
+and the results come back as one list.
+
+This is the [REST API](#9-rest-api-share-persisted-data-as-resources) pattern applied to imaging. At
+present NIR's client interactions are XML based, and we use their REST equivalents. So an
+[integration adaptor](#integration-adaptor-a-micro-rie) sits in front of NIR. Its API Gateway, like a
+[Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api), gives clients the EU Health Document and Data APIs over REST. Clients use the same API as for any other
+document or data source, and don't need to know how the gateway reaches NIR. Behind the gateway, it calls
+NIR's IHE interactions: Cross Gateway Query [ITI-38], Cross Gateway Retrieve [ITI-39] and Cross Gateway
+Retrieve Imaging Document Set [RAD-75].
+
+In the same adaptor, a [Wire Tap](#11-wire-tap-an-audit-record-of-every-exchange) records each query in the Audit Record
+Repository, so we can say who looked at which patient's imaging. NIR audits the same queries on its
+own side.
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-nir.svg" alt="National Imaging Registry behind an API Gateway"/>
+<br clear="all"/>
+<p class="figureTitle">National Imaging Registry behind an API Gateway</p>
+
+#### Radiology consumer: imaging and genomic reports together
+
+A radiology system, such as Sectra PACS, can show a patient's genomic reports alongside their imaging,
+using IHE document sharing on both sides:
+
+- **Radiology reports and images** come from NIR, through the IHE interactions it already supports:
+  Cross Gateway Query [ITI-38] and Cross Gateway Retrieve [ITI-39] for reports, and Cross Gateway
+  Retrieve Imaging Document Set [RAD-75] for images.
+- **Genomic reports** come from the RIE, through its IHE MHD API, the EU Health Document API: Find
+  Document References [ITI-67] and Retrieve Document [ITI-68]. The reports are held in the FHIR
+  Repository (see [REST API](#9-rest-api-share-persisted-data-as-resources)).
+  A [Wire Tap](#11-wire-tap-an-audit-record-of-every-exchange) records each access as an IHE BALP
+  `AuditEvent` in the Audit Record Repository, so we can say who looked at which patient's genomic
+  report.
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-radiology-consumer.svg" alt="A radiology consumer retrieving imaging and genomic reports"/>
+<br clear="all"/>
+<p class="figureTitle">A radiology consumer retrieving imaging and genomic reports</p>
+
+Both are standard IHE document sharing profiles, so the radiology supplier needs no new kind of
+interface: it finds and retrieves documents in the same way, whichever service holds them.
 
 #### Integration adaptor: a micro RIE
 
