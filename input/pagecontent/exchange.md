@@ -8,7 +8,7 @@ built from. Most are [Enterprise Integration Patterns](https://www.enterpriseint
 applied to diagnostic orders and reports; each is shown with the NW Genomics systems that use it. The
 use cases that follow show how they combine for NHS England integration.
 
-### How it works: eleven proven patterns
+### How it works: twelve proven patterns
 
 The RIE is built from established
 [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/), the common
@@ -563,6 +563,42 @@ If each system records to the same Audit Record Repository, or to repositories t
 together, one patient's order or report could be followed from end to end: from the Trust, through the
 RIE, to the laboratory and the shared care record.
 
+#### 12. Message Filter: only what each recipient should receive
+
+A [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html) passes on only the messages a recipient should receive, and drops the rest.
+It doesn't change the messages it passes.
+
+In diagnostics, a filter is often an information governance or clinical safety decision, not just a
+question of what a system can accept. For example, NW Genomics shares only cancer reports with the
+Greater Manchester Care Record (GMCR). This stops clinicians from inadvertently revealing a genomic
+condition to a patient prematurely, before the clinician who ordered the test has discussed the result
+with them.
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-filter.svg" alt="Message Filter: only cancer reports for patients in the GMCR catchment"/>
+<br clear="all"/>
+<p class="figureTitle">Message Filter: only cancer reports for patients in the GMCR catchment</p>
+
+The GMCR feed uses two filters. The patient must be in the GMCR catchment (a Greater Manchester
+postcode, or a GP practice registered with GMCR), and the report must carry a cancer test code. 
+
+With NHS England services, filters are often used to elaborate a smaller use case before general
+adoption:
+
+- **[Single Patient Record (UGR)](#single-patient-record-ugr):** only the report types the UGR takes,
+  ctDNA reports at first.
+- **[NHS England Pathology API](#nhs-england-pathology-api):** only discrete results, for tests
+  requested by general practice.
+
+Widening the use case then means changing the filter, not the interface.
+
+A filter applied on an API is often used to implement role-based access restrictions. For example, it
+stops administrative staff from accessing clinical records: the same query returns the clinical
+resources to a clinician and leaves them out for an administrator, based on the role in the caller's
+access token. 
+
+Because filter rules decide who sees a patient's results, they should be agreed with the clinical
+safety and information governance leads, and changed with the same care.
+
 ### Use cases
 
 #### dWGS: decentralised whole genome sequencing
@@ -847,6 +883,7 @@ on Apache Camel in a Docker container.
 | Share stored orders, reports and results with any system | REST API: the HL7 Europe Health Data API and the EHDS model (or US Core); for the NW LIMS, provided by the FHIR Repository |
 | Placer and Filler kept in step without copying documents | Event Messages (Order Created, Accepted, Rejected, Completed), once orders and reports are held in a shared record |
 | Accountability: who sent, received or viewed which patient's data | Wire Tap on every message exchange and API query, recorded as IHE BALP `AuditEvent`s in the Audit Record Repository |
+| Each recipient gets only what it should (information governance, clinical safety) | Message Filter, for example only cancer reports for patients in the GMCR catchment |
 | Low cost of adoption for Trusts | Runs on Health Connect, on site or in the cloud |
 {:.grid}
 
