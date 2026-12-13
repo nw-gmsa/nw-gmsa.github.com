@@ -92,7 +92,7 @@ order and specimen identifiers (the aggregate of
 [Chapter 2](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/02-OrderingProcess.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
 from that assembled genomic record: by the time the report arrives, the order, sub-orders, work orders,
 specimens and structured results for the same request are already there. See
-[Chapter 14: The Rail Yard](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/14-GenomicClinicalRepository.md) for the repository itself.
+[Chapter 15: The Rail Yard](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/15-GenomicClinicalRepository.md) for the repository itself.
 
 **When a report passes the Results Switch, the RIE picks up wagons from the yard.** It looks in
 the FHIR Repository for structured results that belong to the same order, matching on the
@@ -198,7 +198,7 @@ order on as it arrived. See [Pathology to Genomics Reflex, option
 ![Content Enricher: order enriched with the pathology report](rie-enricher-order.svg)
 
 For a less technical version, see
-[Chapter 14: The Rail Yard](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/14-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
+[Chapter 15: The Rail Yard](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/15-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
 
 #### 5. Canonical Data Model: the reason the other patterns stay simple {#5-canonical-data-model-the-reason-the-other-patterns-stay-simple}
 
@@ -507,13 +507,13 @@ carries on to its destination unchanged.
 | What is tapped | Where | What the audit record says |
 |---|---|---|
 | Message exchanges: orders, reports, status updates and events (HL7 v2 and FHIR Messages) | The Order Switch and Results Switch, the [Messaging Bridge](#8-messaging-bridge-joining-two-integration-engines) and the [Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api) (for example to NHS England GOMS) | Who sent it, who received it, when, the message type (for example `OML_O21`, `ORU_R01`) and the patient it concerns |
-| API queries: FHIR RESTful reads and searches | The RIE's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 14](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/14-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
+| API queries: FHIR RESTful reads and searches | The RIE's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 15](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/15-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
 {:.grid}
 
 Audit consumers, such as information governance, search the repository with IHE Retrieve ATNA Audit
 Event [ITI-81] (`GET /AuditEvent`). They can answer the questions that matter for accountability: who sent
 which patient's order or report, to whom, and when; and who looked at which patient's data. See
-[Chapter 13: Audit logging](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/13-SecurityConsiderations.md#audit-logging).
+[Chapter 14: Audit logging](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/14-SecurityConsiderations.md#audit-logging).
 
 The clinical content itself reaches the
 [FHIR Repository](#4-message-enrichment-narrative-and-structured-results-in-one-report) and the
