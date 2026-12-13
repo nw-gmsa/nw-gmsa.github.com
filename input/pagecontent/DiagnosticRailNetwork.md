@@ -1,7 +1,6 @@
 <div class="alert alert-info" role="alert">
-This page is published from
-<a href="https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/01-DiagnosticRailNetwork.md">Chapter 1: Building a Diagnostic Rail Network</a>
-of the Diagnostics Interoperability Handbook, which goes on to the detail of each part of the network. Edit the handbook, not this page.
+This page is published from Chapter 1: Building a Diagnostic Rail Network of the Diagnostics Interoperability Handbook, which goes on to the detail of each part of the network.
+Edit the handbook, not this page.
 </div>
 
 An analogy anyone can follow: diagnostic orders, specimens and reports as trains, wagons and stations
@@ -37,11 +36,11 @@ Within each region, NHS Trusts don't send orders straight to whichever lab runs 
 
 Draw that out and you get a rail map: local lines from hospitals, junctions at the regional hubs, and a main line between the specialist labs.
 
-![The Northern Genomic Rail Network](genomic_rail_network_map.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="genomic_rail_network_map.svg" alt="The Northern Genomic Rail Network"/>
+<br clear="all"/>
+<p class="figureTitle">The Northern Genomic Rail Network</p>
 
 *NHS Trusts send orders along local lines to their regional hub. The hubs route them along the main line to the lab that runs the test.*
-
-> **In this handbook:** [Chapter 7: why a regional integration engine matters](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/07-RegionalIntegrationEngine.md#why-it-matters) · [Chapter 2: NW Genomics, the regional service behind this network](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/02-OrderingProcess.md#nw-genomics)
 
 #### The gauge problem
 
@@ -53,9 +52,9 @@ The railways had exactly this problem. In 1844, a broad-gauge line from Bristol 
 
 Today we call it "bespoke mapping". Every time a message crosses from one organisation to another, someone builds and maintains a translation. It's the same changeover at Gloucester, just in software.
 
-![HL7 v2 differences as a break of gauge](hl7v2_break_of_gauge.svg)
-
-> **In this handbook:** [Chapter 2: no national standard for diagnostics](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/02-OrderingProcess.md#no-national-standard-for-diagnostics) · [Chapter 12, 2.4: HL7 v2 versions](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md#24-hl7-v2-versions)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="hl7v2_break_of_gauge.svg" alt="HL7 v2 differences as a break of gauge"/>
+<br clear="all"/>
+<p class="figureTitle">HL7 v2 differences as a break of gauge</p>
 
 #### How the railways fixed it
 
@@ -66,8 +65,6 @@ In 1842 the railway companies themselves set up the Railway Clearing House. Befo
 Parliament came later. The Gauge Act of 1846 made the narrow gauge the standard for new lines, and even then the last broad-gauge track wasn't converted until 1892.
 
 The lesson for us is that the operators agreed the shared rules among themselves first. Legislation followed, and the full change took decades.
-
-> **In this handbook:** [Chapter 3: from a local standard to a shared one](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/03-CoreDataModel.md#from-a-local-standard-to-a-shared-one) · [Chapter 10: making a standards delivery chain work](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/10-CancerPathwaysAndStandards.md#making-it-work)
 
 #### Steam, diesel and electric
 
@@ -92,7 +89,9 @@ Results are wagons too. A genetic variant, or the diagnostic implication drawn f
 
 The network deliberately says nothing about how a result is stored when it arrives. That's the yard's business: an SQL database, an openEHR repository, or something else. But the codes still help at the yard. If the yard uses openEHR, the archetype for that result is bound to the same LOINC codes, so the wagon is shunted into the right siding without anyone needing to know how it was carried.
 
-![The result wagon](result_wagon_loinc.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="result_wagon_loinc.svg" alt="The result wagon"/>
+<br clear="all"/>
+<p class="figureTitle">The result wagon</p>
 
 There's one more set of standards to bring in, and it comes from before the wagon is even loaded. Genomic results start life in an analysis pipeline, and the bioinformatics world has its own standards from the Global Alliance for Genomics and Health (GA4GH). The Variant Call Format (VCF) holds the variants a pipeline finds. The Variation Representation Specification (VRS) describes variants precisely and consistently. Phenopackets bring together a patient's phenotype, diagnoses and variants in one package.
 
@@ -102,11 +101,13 @@ So GA4GH and HL7 aren't rivals either. One shapes the freight at the pit; the ot
 
 That also means no one has to wait for the whole network to be electrified. A hospital that only sends HL7 v2, or even CSV, can still join.
 
-![Change the locomotive, keep the wagons](data_train_locomotive_swap.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="data_train_locomotive_swap.svg" alt="Change the locomotive, keep the wagons"/>
+<br clear="all"/>
+<p class="figureTitle">Change the locomotive, keep the wagons</p>
 
 *A data train leaves a FHIR stretch, changes to an HL7 v2 locomotive at the integration engine and carries on with the same wagons. Where neither is available, CSV still hauls the load.*
 
-> **In this handbook:** [Chapter 3: identifying the patient](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/03-CoreDataModel.md#the-patient-wagon) · [Diagnostic Integration Patterns: the Message Translator](exchange.html#1-message-translator-any-format-in-the-regional-standard-out) · [Diagnostic Integration Patterns: the Canonical Data Model](exchange.html#5-canonical-data-model-the-reason-the-other-patterns-stay-simple) · [Chapter 3: a canonical data model, built use case by use case](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/03-CoreDataModel.md#a-canonical-data-model-built-use-case-by-use-case) · [Chapter 3: backporting from FHIR to HL7 v2](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/03-CoreDataModel.md#backporting-from-fhir-to-hl7-v2) · [Chapter 3: forward porting IHE LTW identifiers and process into FHIR](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/03-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir) · [Chapter 12, 3.3: define data standards in FHIR, backport to HL7 v2](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md#33-define-data-standards-in-fhir-backport-to-hl7-v2)
+> **See also:** [Diagnostic Integration Patterns: the Message Translator](exchange.html#1-message-translator-any-format-in-the-regional-standard-out) · [Diagnostic Integration Patterns: the Canonical Data Model](exchange.html#5-canonical-data-model-the-reason-the-other-patterns-stay-simple)
 
 #### One line, or a network?
 
@@ -122,8 +123,6 @@ That's what IHE profiles do. IHE Laboratory Testing Workflow (LTW) defines the a
 
 A single connection can get by without them. A network can't. And because IHE LTW is built on HL7 v2, and its model carries over into FHIR, adopting it doesn't mean choosing a locomotive. It's part of the gauge.
 
-> **In this handbook:** [Chapter 2: a process model, mapped to IHE LTW](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/02-OrderingProcess.md#a-process-model-mapped-to-ihe-ltw) · [Chapter 2: the interaction models already matched](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/02-OrderingProcess.md#several-closed-related-loops) · [Chapter 3: forward porting IHE LTW identifiers and process into FHIR](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/03-CoreDataModel.md#forward-porting-ihe-ltw-identifiers-into-fhir) · [Chapter 12, 1.1: the closed loop (IHE LTW and RAD)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md#11-the-closed-loop)
-
 #### Which station takes which train
 
 Not every station could take every train. A small country station might handle passengers but not livestock. A goods yard might have a crane strong enough for timber but not for heavy machinery. So the Railway Clearing House published a handbook of stations: every station, junction and siding in the country, with the traffic each one could accept and the maximum power of its crane. Before a load was sent, a clerk could check that the station at the other end could take it.
@@ -134,13 +133,15 @@ So the network needs its own handbook of stations: a directory service. For each
 
 A directory doesn't just answer questions. It can do the routing too. A signal box sets the points for each train from its destination, so it reaches the right platform without the driver having to choose. A regional hub can do the same: read the test code and where the order came from, look it up in the directory, and send the order to the right lab system automatically. The hospital doesn't need to know which lab runs which test this month. It just sends the order to the hub.
 
-![Which station takes which train](directory_services_routing.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="directory_services_routing.svg" alt="Which station takes which train"/>
+<br clear="all"/>
+<p class="figureTitle">Which station takes which train</p>
 
 *Two hospitals order the same test. The hub looks up the test code and where each order came from, and sets the route: one to Liverpool, one to Manchester. The test assignments are examples.*
 
 That also makes changes easier. When a test moves to another lab, or a lab can't take work for a while, the directory is updated once, and new orders follow the new route without every hospital changing its systems.
 
-> **In this handbook:** [Chapter 5: directory services and routing](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/05-DirectoryServicesAndRouting.md) · [Diagnostic Integration Patterns: the Dynamic Router](exchange.html#2-dynamic-router-one-inbound-channel-many-destinations)
+> **See also:** [Diagnostic Integration Patterns: the Dynamic Router](exchange.html#2-dynamic-router-one-inbound-channel-many-destinations)
 
 #### Tracking the wagons
 
@@ -154,9 +155,9 @@ The same approach can follow a specimen from hospital to hub to lab: a barcode o
 
 Picture the specimen itself as a wagon. It's labelled the same way wherever it goes: its type and the body site it came from are coded in SNOMED CT, and it carries a GS1 barcode. That barcode is the same identifier the messages use, whether the wagon is being pulled by FHIR (`Specimen.identifier`) or by HL7 v2 (the `SPM` segment). The wagon can move between hospitals and labs, and none of them needs to know how any of the others records it internally. They only need to read the label.
 
-![The specimen wagon](specimen_wagon.svg)
-
-> **In this handbook:** [Chapter 13: tracking the wagons, specimen tracking with GS1](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/13-TrackingTheWagons.md)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="specimen_wagon.svg" alt="The specimen wagon"/>
+<br clear="all"/>
+<p class="figureTitle">The specimen wagon</p>
 
 #### Station announcements
 
@@ -179,11 +180,11 @@ These are the announcements that most need to reach people quickly, because some
 
 That's something a network can work on. Once the stations share a common set of announcements, a cancellation or a diversion can reach the right people as soon as it happens, not days later when someone asks where the result is.
 
-![This service is being diverted](order_diversion_alder_hey.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="order_diversion_alder_hey.svg" alt="This service is being diverted"/>
+<br clear="all"/>
+<p class="figureTitle">This service is being diverted</p>
 
 *An illustrative diversion: an order from Alder Hey for the Manchester lab can't be fulfilled, so it's rerouted to Leeds. Each step is announced to Alder Hey and the hub as it happens.*
-
-> **In this handbook:** [Chapter 6: event notifications](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/06-EventNotifications.md) · [Chapter 12, 1.1: the closed loop](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md#11-the-closed-loop) · [Chapter 10: the North West children's cancer example](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/10-CancerPathwaysAndStandards.md#nhs-north-west-children-cancer-example)
 
 #### What's already on our network
 
@@ -193,7 +194,7 @@ We aren't starting from nothing. Some of the network is already in place.
 
 **The national ticket office.** NHS England's Genomic Order Management Service is an online system for ordering genomic tests, rather like booking a through ticket. It isn't connected to our network yet, but we've already shown that its orders can be converted into our HL7 v2 messages and passed to a lab. When it connects, the track should fit.
 
-> **In this handbook:** [Chapter 9: monitoring network performance](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/09-MonitoringNetworkPerformance.md) · [Diagnostic Integration Patterns: the Messaging Bridge between regional engines](exchange.html#8-messaging-bridge-joining-two-integration-engines) · [Chapter 2: the Genomic Order Management Service](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/02-OrderingProcess.md#genomic-order-management-service-goms)
+> **See also:** [Diagnostic Integration Patterns: the Messaging Bridge between regional engines](exchange.html#8-messaging-bridge-joining-two-integration-engines)
 
 #### Private owners, public rules
 
@@ -207,11 +208,11 @@ Today it tends to work the other way round. Exchange networks build a separate i
 
 Some changeover at the junctions is fine. Trusts have their own integration engines, and they'll keep translating between their local systems and the network in their own sidings. The problem is when the main line itself has no common gauge, so every junction needs its own bespoke changeover, maintained by whoever runs the network.
 
-![Private owners, public rules](private_owner_junctions.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="private_owner_junctions.svg" alt="Private owners, public rules"/>
+<br clear="all"/>
+<p class="figureTitle">Private owners, public rules</p>
 
 *Today, a private network maintains a separate adapter for each lab system's own HL7 v2. With an NHS-defined gauge, private networks build to the rules once, and trust integration engines handle any local changeover.*
-
-> **In this handbook:** [Chapter 12, 2.3: the cost falls on NHS Trusts, not suppliers](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md#23-the-cost-falls-on-nhs-trusts-not-suppliers)
 
 #### From a genomic network to a diagnostic network
 
@@ -219,35 +220,19 @@ This also points to something bigger. NPEx already connects pathology labs, and 
 
 So perhaps the real goal isn't a genomic network at all, but a diagnostic network: one gauge for pathology and genomic orders and results, with networks like NPEx forming key routes on it. Imaging follows the same pattern of orders out and reports back, and so do clinical referrals, so the same line can carry them too. That's also how many of us are already organised, in regional diagnostic services that bring pathology and genomics together.
 
-> **In this handbook:** [Chapter 10, Part 1: where diagnostic testing fits in a cancer pathway](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/10-CancerPathwaysAndStandards.md#part-1-where-diagnostic-testing-fits-in-a-cancer-pathway) · [Chapter 12, 4.2: diagnostic standards along the pathway](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md#42-diagnostic-standards-along-the-pathway)
-
-#### The Channel Tunnel
-
-Genomic data also crosses borders, in both directions. We already receive test orders from abroad, including from Norway, and some of our genomic data is processed by a partner lab in Germany. So the network needs a Channel Tunnel.
-
-Think of it as two services through the tunnel. An order from a Norwegian hospital comes in through the North West hub to the Manchester lab, just like an order from a local trust. Data from the Manchester lab goes out to the partner lab in Germany. If the gauge is the same on both sides, neither journey needs a changeover at the border.
-
-![Through the Channel Tunnel](channel_tunnel_extension.svg)
-
-The tunnel worked partly because British and French railways already used the same gauge. Agreeing the basics in advance made the hard engineering possible.
-
-We've started small. We code specimen types using SNOMED CT value sets in both HL7 v2 and FHIR. That gives us a route to European standards, including the European Health Data Space (EHDS), which came into force in March 2025. The UK isn't bound by the EHDS, but suppliers sell into both markets and genomic work already crosses borders, so aligning early costs little.
-
-> **In this handbook:** [Chapter 12, 3.5: national data models and EU standards](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md#35-national-data-models-and-eu-standards) · [Chapter 10: the shared report layer](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/10-CancerPathwaysAndStandards.md#shared-report-layer-laboratory-discharge-and-imaging-reports)
-
 #### A Northern Powerhouse Rail for genomics
 
 The government has committed to Northern Powerhouse Rail, a programme to improve east–west rail links across the North of England, with Manchester and Leeds at its heart.
 
-I think a genomic version is achievable. Start with the Manchester–Leeds link, where tests already flow between the two big labs. Then extend it across the North and nationally, and through the tunnel to Europe.
-
-This needs to fit alongside NHS England's national work, but it isn't the same thing, so it's worth being clear about the difference.
+I think a genomic version is achievable. Start with the Manchester–Leeds link, where tests already flow between the two big labs. Then extend it across the North and nationally, and through a tunnel to Europe.
 
 #### The Transpennine Link (HS3)
 
 The first piece of that line is now built. Northern Powerhouse Rail's planned Manchester–Leeds line is sometimes called HS3. Ours links the North West hub in Manchester with the North East and Yorkshire hub at Leeds.
 
-![The Transpennine Link (HS3)](transpennine_link_hs3.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="transpennine_link_hs3.svg" alt="The Transpennine Link (HS3)"/>
+<br clear="all"/>
+<p class="figureTitle">The Transpennine Link (HS3)</p>
 
 Each region keeps its own network, its own stations and its own signalling. The link is a line between the two junctions. A test request from a North West hospital for a Leeds laboratory crosses it to Leeds and is delivered there like any local request, and the result comes back the same way. It works in the other direction too: Leeds sends us samples for whole genome sequencing and leukaemia monitoring, and gets its results back over the same line.
 
@@ -255,7 +240,23 @@ Nothing changes gauge on the way. Both hubs run the same agreed standard, so the
 
 Adding the next region, or a link to NHS England's national service, is the same job again: one more line between junctions, and a change to each hub's routing table.
 
-> **In this handbook:** [Diagnostic Integration Patterns: the Messaging Bridge pattern](exchange.html#8-messaging-bridge-joining-two-integration-engines)
+> **See also:** [Diagnostic Integration Patterns: the Messaging Bridge pattern](exchange.html#8-messaging-bridge-joining-two-integration-engines)
+
+#### The Channel Tunnel
+
+Genomic data also crosses borders, in both directions. We already receive test orders from abroad, including from Norway, and some of our genomic data is processed by a partner lab in Germany. So the network needs a Channel Tunnel.
+
+Think of it as two services through the tunnel. An order from a Norwegian hospital comes in through the North West hub to the Manchester lab, just like an order from a local trust. Data from the Manchester lab goes out to the partner lab in Germany. If the gauge is the same on both sides, neither journey needs a changeover at the border.
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="channel_tunnel_extension.svg" alt="Through the Channel Tunnel"/>
+<br clear="all"/>
+<p class="figureTitle">Through the Channel Tunnel</p>
+
+The tunnel worked partly because British and French railways already used the same gauge. Agreeing the basics in advance made the hard engineering possible.
+
+We've started small. We code specimen types using SNOMED CT value sets in both HL7 v2 and FHIR. That gives us a route to European standards, including the European Health Data Space (EHDS), which came into force in March 2025. The UK isn't bound by the EHDS, but suppliers sell into both markets and genomic work already crosses borders, so aligning early costs little.
+
+The northern line and the tunnel need to fit alongside NHS England's national work, but they aren't the same thing, so it's worth being clear about the difference.
 
 #### Depots and yards: where the UGR fits
 
@@ -271,13 +272,15 @@ It also answers a question that comes up again and again in discussions about th
 
 So the running line carries the original traffic, and the yards receive copies. Build the line, and you get both.
 
-![Running lines and yards](running_lines_and_yards.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="running_lines_and_yards.svg" alt="Running lines and yards"/>
+<br clear="all"/>
+<p class="figureTitle">Running lines and yards</p>
 
 *The network carries orders from the hospital to the lab's LIMS, and reports back into the hospital's systems: that return journey is the write-back. Copies of reports run into yards such as the UGR and regional shared care records, which feed the Single Patient Record.*
 
 Regional workflow networks like this sit outside the scope of the UGR and the Single Patient Record. Someone else has to build them.
 
-> **In this handbook:** [Chapter 8: from running line to depot](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/08-SharedCareRecordsAndSPR.md#from-running-line-to-depot) · [Chapter 2: the Unified Genomic Record](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/02-OrderingProcess.md#unified-genomic-record-ugr) · [Diagnostic Integration Patterns: the Single Patient Record (UGR)](exchange.html#single-patient-record-ugr) · [Chapter 12, 4.6: sharing reports as documents](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md#46-sharing-reports-as-documents)
+> **See also:** [Diagnostic Integration Patterns: the Single Patient Record (UGR)](exchange.html#single-patient-record-ugr)
 
 #### Emergency nationalisation of the network: COVID-19
 
@@ -293,7 +296,9 @@ The railways have a precedent too. When war broke out in 1914, the government to
 
 The pandemic proved it can be done in the NHS. The question is whether we can do it without needing a crisis.
 
-![Emergency nationalisation: COVID-19 test results](covid_results_network.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="covid_results_network.svg" alt="Emergency nationalisation: COVID-19 test results"/>
+<br clear="all"/>
+<p class="figureTitle">Emergency nationalisation: COVID-19 test results</p>
 
 *During the pandemic, results from NHS and commercial labs travelled over one shared network into a national record, and back out to patients through a FHIR API.*
 
@@ -325,7 +330,9 @@ That barcode then went through the Channel Tunnel. It followed the EU Digital CO
 
 The barcode also got round the vaccine code break of gauge. The European certificate carries the vaccine type and the product given as separate items, much as the HL7 Europe profile does. The UK Core codes were mapped to that once, when the barcode was made, so the difference never had to cross the border: Europe only ever saw its own gauge.
 
-![Through the tunnel: the NHS COVID Pass](covid_pass_tunnel.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="covid_pass_tunnel.svg" alt="Through the tunnel: the NHS COVID Pass"/>
+<br clear="all"/>
+<p class="figureTitle">Through the tunnel: the NHS COVID Pass</p>
 
 *Test results arrive from the labs as HL7 v2/v3 over NPEx, and vaccinations as CSV over MESH into existing analytic databases. Both come back out through national FHIR APIs and combine into one signed QR code. Built to the EU Digital COVID Certificate format, with UK Core codes mapped to EU codes when it's made, it's read across Europe without a changeover at the border.*
 
@@ -346,8 +353,6 @@ So here's my question to NHS genomic and pathology labs, hospital trusts, region
 It doesn't need to be grand. A group of NHS organisations that agree how they use the standards they already have, write it down, and then ask their suppliers and network providers to build to it together.
 
 The track is mostly laid. We just need to agree the gauge.
-
-> **In this handbook:** [Chapter 12: recommendations to NHS England](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md#recommendations) · [Chapter 10: start small](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/10-CancerPathwaysAndStandards.md#start-small)
 
 ---
 
@@ -388,7 +393,7 @@ The track is mostly laid. We just need to agree the gauge.
 | From one railway to a national network | From a genomic network to a diagnostic network (pathology and genomics) |
 | Running lines | The network: lab orders and reports moving between providers while work is in progress |
 | Depots and yards | Data repositories: the UGR (part of the Single Patient Record) and regional shared care records such as IHE XDS |
-| Clearing House clerks working from copies of the records, never handling the trains | Data engineering: central registers (NDRS, FDP, OMOP) that take copies from the clinical repositories, separate from the software engineering that runs the network and the depots ([Chapter 9](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/09-MonitoringNetworkPerformance.md#where-operational-ends-and-analytics-begins)) |
+| Clearing House clerks working from copies of the records, never handling the trains | Data engineering: central registers (NDRS, FDP, OMOP) that take copies from the clinical repositories, separate from the software engineering that runs the network and the depots |
 | The specification a wagon is built to | A data contract: FHIR profiles, HL7 v2 conformance profiles, openEHR archetypes |
 | Return journey on the running line | Write-back: reports from the lab's LIMS into the hospital's systems (not supported by the Single Patient Record) |
 | Railways run as one system in wartime (Railway Executive Committee, 1914) | COVID-19 results flowing from many labs over NPEx to a national record and back to patients via FHIR (NHS COVID Pass); COVID-19 vaccinations as CSV over MESH, modelled on UK Core, into a national record and out through a FHIR API |

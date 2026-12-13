@@ -1,7 +1,6 @@
 <div class="alert alert-info" role="alert">
-This page is published from
-<a href="https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/07-RegionalIntegrationEngine.md">Chapter 7: The Regional Integration Engine</a>
-of the Diagnostics Interoperability Handbook, which also gives the business case. Edit the handbook, not this page.
+This page is published from Chapter 7: The Regional Integration Engine of the Diagnostics Interoperability Handbook, which also gives the business case.
+Edit the handbook, not this page.
 </div>
 
 Diagnostic Integration Patterns are the patterns the NW Genomics Regional Integration Engine (RIE) is
@@ -24,7 +23,9 @@ Pattern 9, REST API, is the FHIR RESTful API, the main way FHIR is used for inte
 The [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html)
 converts each system's format into the regional standard, and back again.
 
-![Message Translator](rie-translator.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-translator.svg" alt="Message Translator"/>
+<br clear="all"/>
+<p class="figureTitle">Message Translator</p>
 
 | From | To | Example |
 |---|---|---|
@@ -45,7 +46,9 @@ The [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/mess
 decides where each order or report goes. It uses rules such as the recipient organisation, the
 test and the report type.
 
-![Dynamic Router](rie-router.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-router.svg" alt="Dynamic Router"/>
+<br clear="all"/>
+<p class="figureTitle">Dynamic Router</p>
 
 A FHIR or HL7 v2 message can be routed to the right LIMS (for example the Primary LIMS for variant testing,
 or a Secondary LIMS for pharmacogenomics), or to the right NHS Trust TIE or EPR. Adding a new Trust or
@@ -59,7 +62,9 @@ The [Messaging Gateway](https://www.enterpriseintegrationpatterns.com/patterns/m
 hides the details of each external system's API. Inside the RIE, everything is a FHIR Message.
 The gateway does the rest.
 
-![Messaging Gateway](rie-gateway.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-gateway.svg" alt="Messaging Gateway"/>
+<br clear="all"/>
+<p class="figureTitle">Messaging Gateway</p>
 
 - **NHS England GOMS**: FHIR RESTful transactions and `Task` polling, secured with OAuth2. This is
   how the RIE will connect to the Genomic Order Management Service.
@@ -79,11 +84,12 @@ order. Because the result arrives separately and is joined to the report later, 
 [Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html):
 two messages about the same order become one report.
 
-![Content Enricher](rie-enricher.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-enricher.svg" alt="Content Enricher"/>
+<br clear="all"/>
+<p class="figureTitle">Content Enricher</p>
 
 **Every message that passes a switch leaves a copy in the yard.** The RIE appears on the network
-twice, as the Order Switch and the Results Switch (see the
-[network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map)). Each switch's
+twice, as the Order Switch and the Results Switch. Each switch's
 [Message Dispatcher](#6-message-dispatcher-one-message-many-systems) writes a copy of every message passing
 it into the FHIR Repository: orders, sub-orders and work orders from the
 Order Switch, and reports and results from the Results Switch. The FHIR Repository is the rail
@@ -91,11 +97,9 @@ yard beside the line. Wagons from earlier trains wait in its sidings.
 
 **The patient's genomic record is assembled during the pathway.** No single message carries the whole
 test request, so the repository builds it up as each message passes, correlated on the patient,
-order and specimen identifiers (the aggregate of
-[Chapter 2](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/02-OrderingProcess.md#assembling-the-aggregate-from-many-messages)). Enrichment reads
+order and specimen identifiers. Enrichment reads
 from that assembled genomic record: by the time the report arrives, the order, sub-orders, work orders,
-specimens and structured results for the same request are already there. See
-[Chapter 15: The Rail Yard](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/15-GenomicClinicalRepository.md) for the repository itself.
+specimens and structured results for the same request are already there. 
 
 **When a report passes the Results Switch, the RIE picks up wagons from the yard.** It looks in
 the FHIR Repository for structured results that belong to the same order, matching on the
@@ -183,7 +187,7 @@ add results that weren't part of the reviewed report. This keeps the rules simpl
 
 The recipient gets one report with both the attested narrative and the structured results, in
 HL7 v2 or FHIR. That is what the HTML + structured document train for shared care records and the
-Single Patient Record (UGR) needs ([Chapter 8](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/08-SharedCareRecordsAndSPR.md#marshalling-the-document-train)). Most LIMS
+Single Patient Record (UGR) needs. Most LIMS
 cannot produce this kind of report on their own, and none of them have to: the analyser and the
 LIMS each send what they already have.
 
@@ -195,13 +199,11 @@ repository** (the laboratory's EU Health Data API, for example Epic or Magentus 
 systems). It adds the report to the order as prior results before passing it on: to the
 genomics LIMS as HL7 v2, or to NHS England GOMS as a FHIR `ServiceRequest` and `Task` when the
 order goes to another Genomic Laboratory Hub. The same rules apply: match on identifiers, and if nothing is found, pass the
-order on as it arrived. See [Pathology to Genomics Reflex, option
-2](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/PathologyToGenomicsReflex.md#option-2-messaging-with-the-pathology-report-looked-up-enrichment).
+order on as it arrived. 
 
-![Content Enricher: order enriched with the pathology report](rie-enricher-order.svg)
-
-For a less technical version, see
-[Chapter 15: The Rail Yard](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/15-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-enricher-order.svg" alt="Content Enricher: order enriched with the pathology report"/>
+<br clear="all"/>
+<p class="figureTitle">Content Enricher: order enriched with the pathology report</p>
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: Depots and yards: where the UGR fits](DiagnosticRailNetwork.html#depots-and-yards-where-the-ugr-fits)
 
@@ -213,9 +215,11 @@ EPR or LIMS.
 
 > **Note: this is not the FDP Canonical Data Model.** The canonical data model here is not the NHS
 > England Federated Data Platform (FDP) Canonical Data Model. It is an NHS superset of that model for
-> diagnostics. See [NHS FDP Canonical Data Model](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/FDPCanonicalDataModel.md).
+> diagnostics. 
 
-![Canonical Data Model](rie-canonical.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-canonical.svg" alt="Canonical Data Model"/>
+<br clear="all"/>
+<p class="figureTitle">Canonical Data Model</p>
 
 The RIE's canonical model is the [NW Genomics FHIR Implementation Guide](https://nw-gmsa.github.io/).
 It defines each requirement once, as a FHIR profile, and applies it to HL7 v2, FHIR and IHE XDS.
@@ -240,7 +244,9 @@ A [Message Dispatcher](https://www.enterpriseintegrationpatterns.com/patterns/me
 consumes messages from one channel and hands each to the performer that processes it. It is the
 simplest way to join separate systems, and every Trust integration engine (TIE) already works this way.
 
-![Message Dispatcher](rie-dispatcher.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-dispatcher.svg" alt="Message Dispatcher"/>
+<br clear="all"/>
+<p class="figureTitle">Message Dispatcher</p>
 
 For example, a TIE takes a laboratory report (`ORU_R01`) and files it in two systems: the EPR, which
 records the structured result, and the electronic document management system (EDMS), which keeps the
@@ -260,14 +266,18 @@ The North West RIE uses the same pattern at regional scale. NHS Trusts send labo
 order to a FHIR performer, which files it in the FHIR Repository, and to a LIMS performer, which places it
 in the laboratory LIMS.
 
-![Message Dispatcher: the NW RIE filing a Trust order in the FHIR Repository and the LIMS](rie-dispatcher-nw.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-dispatcher-nw.svg" alt="Message Dispatcher: the NW RIE filing a Trust order in the FHIR Repository and the LIMS"/>
+<br clear="all"/>
+<p class="figureTitle">Message Dispatcher: the NW RIE filing a Trust order in the FHIR Repository and the LIMS</p>
 
 Reports flow back the same way. The laboratory LIMS sends each report (`ORU_R01`) to one inbound channel
 on the RIE. The Report Message Dispatcher hands it to three performers: one returns it to the requesting
 NHS Trust's TIE, which files it in the EPR and the EDMS; one files it in the FHIR Repository; and one
 publishes it as a document to the regional shared care records.
 
-![Message Dispatcher: the NW RIE filing a LIMS report with the Trust, the FHIR Repository and the shared care records](rie-dispatcher-nw-report.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-dispatcher-nw-report.svg" alt="Message Dispatcher: the NW RIE filing a LIMS report with the Trust, the FHIR Repository and the shared care records"/>
+<br clear="all"/>
+<p class="figureTitle">Message Dispatcher: the NW RIE filing a LIMS report with the Trust, the FHIR Repository and the shared care records</p>
 
 #### 7. System of Systems: systems built from systems
 
@@ -275,11 +285,13 @@ A [System of Systems](https://en.wikipedia.org/wiki/System_of_systems) is a set 
 work on their own, often owned and run by different organisations, joined so that together they
 deliver something none of them can deliver alone. Integration engines build systems this way.
 
-![System of Systems: systems built from systems](rie-system-of-systems.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-system-of-systems.svg" alt="System of Systems: systems built from systems"/>
+<br clear="all"/>
+<p class="figureTitle">System of Systems: systems built from systems</p>
 
 The diagram joins the three
 [Message Dispatcher](#6-message-dispatcher-one-message-many-systems) diagrams. It uses the same layout as the
-[North West network map](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map): orders go out on the right and reports come back
+North West network map: orders go out on the right and reports come back
 on the left.
 
 - **A Trust integration engine (TIE).** A TIE takes a laboratory report and files it in the EPR and in
@@ -295,7 +307,7 @@ on the left.
 
 Each of these is a system of its own, and the Trust is a system of systems itself. The RIE, connecting
 them through its two dispatchers, is a system of systems too: the
-[North West Diagnostic Network](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#network-map). The network map draws the whole
+North West Diagnostic Network. The network map draws the whole
 network this way, with more Order Placers, more laboratories and more shared care records.
 
 The [Messaging Bridge](#8-messaging-bridge-joining-two-integration-engines) takes this a scale further,
@@ -310,7 +322,9 @@ message on one carries on as a message on the other. Neither engine sees inside 
 treats the other region as one more destination in its routing rules, and hands it the message in
 the canonical model.
 
-![Messaging Bridge: the NW and NE&Y RIEs](rie-bridge.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-bridge.svg" alt="Messaging Bridge: the NW and NE&Y RIEs"/>
+<br clear="all"/>
+<p class="figureTitle">Messaging Bridge: the NW and NE&Y RIEs</p>
 
 Inside each region, the links to NHS Trusts and to the GLH LIMS are HL7 v2. Each RIE has a
 [Message Translator](#1-message-translator-any-format-in-the-regional-standard-out) that converts
@@ -319,8 +333,7 @@ its data model is wider than HL7 v2's, leaving room to grow. At present, though,
 modelled in both HL7 v2 and FHIR are used, so a message converted from HL7 v2, sent over the bridge
 and converted back loses nothing.
 
-The first bridge joins the NW Genomics RIE and the NE&Y RIE at Leeds GLH (see the
-[Trans-Pennine example](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#trans-pennine-example-messaging-bridge)). Each engine has a channel
+The first bridge joins the NW Genomics RIE and the NE&Y RIE at Leeds GLH. Each engine has a channel
 to the bridge and a channel from it, one for each direction:
 
 - **What crosses it.** Orders and sub-orders (`LAB-1`, `LAB-35`) from either region for a laboratory
@@ -344,7 +357,7 @@ rules, rather than an interface for every Trust and laboratory in the other regi
 ##### A bigger system: the network of RIEs
 
 Joined by a bridge, the North West and North East and Yorkshire systems of systems form a bigger
-system: a [network spanning the North](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#trans-pennine-example-messaging-bridge). As more
+system: a network spanning the North. As more
 regions add an RIE and a bridge, it grows again.
 
 The systems need not all be RIEs. NHS England GOMS is a national system with its own workflow (FHIR
@@ -401,9 +414,6 @@ Because every engine uses the canonical model, forwarding needs no extra transla
 keeps control of its own connections, and no single national hub is needed. Adding a region means
 connecting one more engine and adding routing rules. Existing interfaces do not change.
 
-For a worked example, see the [Trans-Pennine Messaging Bridge](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory.md#trans-pennine-example-messaging-bridge),
-which joins the North West and NE&Y network maps.
-
 We believe these patterns are very similar to those used by the National Pathology Exchange
 (NPEx, Labgnostic). The RIE could provide the same capability for genomics, with the added
 advantage that the code is NHS owned. Organisations that prefer a supported commercial product
@@ -428,7 +438,9 @@ with its own address.
 At present we use the pattern to share persisted data, not to populate it. Orders and reports still reach
 each system by messaging (patterns 1 to 8). The REST API makes what has been stored available to others.
 
-![REST API: persisted data shared as resources](rie-rest-api.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-rest-api.svg" alt="REST API: persisted data shared as resources"/>
+<br clear="all"/>
+<p class="figureTitle">REST API: persisted data shared as resources</p>
 
 - **What we mean.** EPRs and LIMS adopting the
   [HL7 Europe Health Data API](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/) and the European
@@ -446,7 +458,9 @@ each system by messaging (patterns 1 to 8). The REST API makes what has been sto
 same RESTful approach, following [IHE MHD](https://profiles.ihe.net/ITI/MHD/) and the EU Health Document
 API. The consumer works in two steps:
 
-![REST API for documents: DocumentReference and the document](rie-rest-api-documents.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-rest-api-documents.svg" alt="REST API for documents: DocumentReference and the document"/>
+<br clear="all"/>
+<p class="figureTitle">REST API for documents: DocumentReference and the document</p>
 
 1. It searches a Document Registry for the patient's `DocumentReference`s (IHE Find Document References
    [ITI-67]). The registry can be national, the National Record Locator (NRL), or regional, such as an
@@ -473,12 +487,13 @@ network, and each system along the way keeps its own copy. Event Messages are th
 and reports are held where every system can read them, the Order Placer and the Order Filler only need to
 tell each other what has happened.
 
-![Event Message: the Order Placer and Order Filler notify each other of events](rie-event-message.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-event-message.svg" alt="Event Message: the Order Placer and Order Filler notify each other of events"/>
+<br clear="all"/>
+<p class="figureTitle">Event Message: the Order Placer and Order Filler notify each other of events</p>
 
 > **Note: the prerequisite is a shared record.** Orders and reports are held once, where both parties
 > can read them: in the regional shared care records, in the NHS England Single Patient Record (UGR and
-> PDM) or in the regional FHIR Repository. See
-> [Chapter 8](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/08-SharedCareRecordsAndSPR.md#diagnostic-reports-for-single-patient-record).
+> PDM) or in the regional FHIR Repository. 
 
 - **Events, not documents.** The Order Placer writes the order to the shared record and sends **Order
   Created**. The Order Filler reads the order and replies **Order Accepted** or **Order Rejected**. When
@@ -515,22 +530,23 @@ FHIR `AuditEvent`, following [IHE Basic Audit Log Patterns (BALP)](https://profi
 and sends it to the Audit Record Repository with IHE Record Audit Event [ITI-20]. The original exchange
 carries on to its destination unchanged.
 
-![Wire Tap: every message exchange and API query recorded in the Audit Record Repository](rie-wiretap-audit.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-wiretap-audit.svg" alt="Wire Tap: every message exchange and API query recorded in the Audit Record Repository"/>
+<br clear="all"/>
+<p class="figureTitle">Wire Tap: every message exchange and API query recorded in the Audit Record Repository</p>
 
 | What is tapped | Where | What the audit record says |
 |---|---|---|
 | Message exchanges: orders, reports, status updates and events (HL7 v2 and FHIR Messages) | The Order Switch and Results Switch, the [Messaging Bridge](#8-messaging-bridge-joining-two-integration-engines) and the [Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api) (for example to NHS England GOMS) | Who sent it, who received it, when, the message type (for example `OML_O21`, `ORU_R01`) and the patient it concerns |
-| API queries: FHIR RESTful reads and searches | The RIE's FHIR server and the regional FHIR APIs in front of the FHIR Repository ([Chapter 15](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/15-GenomicClinicalRepository.md)) | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
+| API queries: FHIR RESTful reads and searches | The RIE's FHIR server and the regional FHIR APIs in front of the FHIR Repository | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
 {:.grid}
 
 Audit consumers, such as information governance, search the repository with IHE Retrieve ATNA Audit
 Event [ITI-81] (`GET /AuditEvent`). They can answer the questions that matter for accountability: who sent
-which patient's order or report, to whom, and when; and who looked at which patient's data. See
-[Chapter 14: Audit logging](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/14-SecurityConsiderations.md#audit-logging).
+which patient's order or report, to whom, and when; and who looked at which patient's data. 
 
 The clinical content itself reaches the
 [FHIR Repository](#4-message-enrichment-narrative-and-structured-results-in-one-report) and the
-[shared care records](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md) through the
+shared care records through the
 [Message Dispatcher](#6-message-dispatcher-one-message-many-systems). The Wire Tap records only that the
 exchange happened.
 
@@ -556,7 +572,9 @@ to a distributed model (dWGS). The Requesting Genomic Laboratory (RGL) sends the
 digital manifest to the Sequencing Genomic Laboratory (SGL), which may be in another region. For NE&Y
 patients, Leeds GLH is the RGL and NW Genomics is the SGL.
 
-![dWGS use case](rie-uc-dwgs.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-dwgs.svg" alt="dWGS use case"/>
+<br clear="all"/>
+<p class="figureTitle">dWGS use case</p>
 
 1. Leeds GLH sends the digital manifest, a CSV file defined by the NHS England RGL to SGL SOP v1.0, to the
    NW RIE.
@@ -568,8 +586,7 @@ patients, Leeds GLH is the RGL and NW Genomics is the SGL.
    `OML^O21`, then to the `ORM^O01` that the NW Genomics LIMS takes. Here it is the Secondary LIMS,
    doing work sub-contracted by Leeds.
 
-Leeds doesn't need an interface to the NW Genomics LIMS, and that LIMS doesn't need to read the national manifest. See
-[dWGS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md) for the field mapping and the proposed design.
+Leeds doesn't need an interface to the NW Genomics LIMS, and that LIMS doesn't need to read the national manifest. 
 
 Ideally, the first Translator would run in the NE&Y region, in the NE&Y RIE at Leeds GLH. This could
 also be a micro RIE, like the [integration adaptor](#integration-adaptor-a-micro-rie). The sub-order would
@@ -577,7 +594,9 @@ then cross the [Messaging Bridge](#8-messaging-bridge-joining-two-integration-en
 the canonical model, and each region would translate only its own formats. The diagram above shows the
 NW RIE doing both translations; the one below shows the first translation in the NE&Y region.
 
-![dWGS with the first Translator in the NE&Y region](rie-uc-dwgs-ney.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-dwgs-ney.svg" alt="dWGS with the first Translator in the NE&Y region"/>
+<br clear="all"/>
+<p class="figureTitle">dWGS with the first Translator in the NE&Y region</p>
 
 #### GOMS: national order entry
 
@@ -593,7 +612,9 @@ whose EPR can't place orders (they have no order comms) can choose to enter thei
 instead. The RIE picks up the North West's orders from there. This is planned; there is no integration
 with GOMS yet.
 
-![GOMS use case](rie-uc-goms.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-goms.svg" alt="GOMS use case"/>
+<br clear="all"/>
+<p class="figureTitle">GOMS use case</p>
 
 1. Trusts with order comms send each order (`LAB-1`) from the EPR, through their TIE, to the Order
    Switch.
@@ -607,16 +628,16 @@ with GOMS yet.
 
 To the Primary LIMS, an order from GOMS looks the same as one from a Trust EPR, so adding GOMS needs no change to
 the LIMS. Polling could later be replaced by NHS England's
-[MNS Genomic Order Event](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/MNSGenomicOrderEvent.md), an
+MNS Genomic Order Event, an
 [Event Message](#10-event-message-notify-dont-send-the-document). At present, orders taken from GOMS are
-for the proband only. See [GOMS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/GenomicOrderManagementService.md) for the detail.
+for the proband only. 
 
 #### Single Patient Record (UGR)
 
 Logically, the NHS England Single Patient Record (UGR), the Unified Genomic Record, is another shared
 care record system. The RIE
 sends it reports in the same way it sends them to the regional
-[shared care records](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md). This is planned; there is no integration with the Single Patient Record (UGR) yet. Both phases start the same way:
+shared care records. This is planned; there is no integration with the Single Patient Record (UGR) yet. Both phases start the same way:
 
 1. The NW Genomics LIMS (the Primary LIMS and the Secondary LIMS) send each final report (`ORU_R01`) to the RIE.
    Its [Message Dispatcher](#6-message-dispatcher-one-message-many-systems) sends the report to the
@@ -627,7 +648,9 @@ sends it reports in the same way it sends them to the regional
 
 **Phase 1: the PDF.**
 
-![Single Patient Record (UGR) phase 1: the PDF](rie-uc-ugr-phase1.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-ugr-phase1.svg" alt="Single Patient Record (UGR) phase 1: the PDF"/>
+<br clear="all"/>
+<p class="figureTitle">Single Patient Record (UGR) phase 1: the PDF</p>
 
 3. A [Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api) sends the PDF to the
    Single Patient Record (UGR), using NHS England's custom FHIR interaction (a `DiagnosticReport` with the PDF attached).
@@ -636,7 +659,9 @@ sends it reports in the same way it sends them to the regional
 
 **Phase 2: a FHIR Document.**
 
-![Single Patient Record (UGR) phase 2: the FHIR Document](rie-uc-ugr-phase2.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-ugr-phase2.svg" alt="Single Patient Record (UGR) phase 2: the FHIR Document"/>
+<br clear="all"/>
+<p class="figureTitle">Single Patient Record (UGR) phase 2: the FHIR Document</p>
 
 3. From the same filter, a
    [Content Enricher](#4-message-enrichment-narrative-and-structured-results-in-one-report) adds the
@@ -647,7 +672,7 @@ sends it reports in the same way it sends them to the regional
 
 Because the report is the one the regional shared care records already get, the Single Patient Record (UGR) adds a filter, an
 enricher and a gateway to the RIE, not a new feed from each LIMS. Widening either phase to more report
-types means changing the filter. See [ctDNA UGR](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) and [UGR Delivery](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/UGRDelivery.md).
+types means changing the filter. 
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: Depots and yards: where the UGR fits](DiagnosticRailNetwork.html#depots-and-yards-where-the-ugr-fits)
 
@@ -660,7 +685,9 @@ shared record that Event Messages need. MNS adds the notification. Used together
 notification and the receiver **pulls** the event and the data from GOMS or the Single Patient Record (UGR). Nothing large crosses the network until someone
 needs it.
 
-![MNS use case](rie-uc-mns.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-mns.svg" alt="MNS use case"/>
+<br clear="all"/>
+<p class="figureTitle">MNS use case</p>
 
 An event reaches the receiver in two interactions. MNS is a lightweight notification service: its
 notification says only that something has changed, and where. The event itself is a FHIR `Task`, such
@@ -684,9 +711,7 @@ NW Genomics will follow a similar pattern for orders:
 
 This replaces polling: today the RIE has to keep asking GOMS for new `Task`s (see
 [GOMS](#goms-national-order-entry)). MNS's Genomic Order Event, in private beta, is published by GOMS
-and carries only a reference to the changed resource, so every notification is followed by a pull. See
-[MNS Genomic Order Event](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/MNSGenomicOrderEvent.md) for a review, and for why the RIE is likely to need
-more general event notification as well.
+and carries only a reference to the changed resource, so every notification is followed by a pull. 
 
 #### Integration adaptor: a micro RIE
 
@@ -695,7 +720,9 @@ systems can't: it translates the Trust's HL7 v2 to and from FHIR, and it handles
 [MNS](#mns-push-the-notification-pull-the-data) pattern, taking the notification and pulling the event
 and the data. The Trust's EPR, EDMS and TIE carry on with HL7 v2.
 
-![Integration adaptor use case](rie-uc-trust.svg)
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-trust.svg" alt="Integration adaptor use case"/>
+<br clear="all"/>
+<p class="figureTitle">Integration adaptor use case</p>
 
 1. The Trust's TIE converts its local HL7 v2 to and from NW standard HL7 v2. The Trust team does this
    with skills it already has.
@@ -730,11 +757,3 @@ on Apache Camel in a Docker container.
 The RIE gives North West Genomics, and potentially other GMSAs and NHS Trusts, one NHS owned,
 standards based route for genomic orders and reports. It already works with today's HL7 v2
 systems, and it is ready for NHS England's national genomic services.
-
-### Further reading
-
-- [Regional Integration Engine (RIE)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/overview.md)
-- [Genomic Order Management Service](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/GenomicOrderManagementService.md)
-- [dWGS](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/dWGS.md) and [BCR-ABL1 Monitoring (Cepheid)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/BCRABLMonitoring.md)
-- [Regional Shared Care Records](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/RegionalSharedCareRecords.md)
-- [Data Security and Validation](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/DataSecurity.md)
