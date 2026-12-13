@@ -8,18 +8,39 @@ built from. Most are [Enterprise Integration Patterns](https://www.enterpriseint
 applied to diagnostic orders and reports; each is shown with the NW Genomics systems that use it. The
 use cases that follow show how they combine for NHS England integration.
 
-### How it works: fifteen proven patterns
+### How it works: sixteen proven patterns
 
 The RIE is built from established
 [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/), the common
 language integration architects use worldwide. The diagrams follow the same notation. Grey boxes
 are systems, pipes are message channels, yellow boxes are patterns, and the small token on each
-pipe shows the message format. Most are Enterprise Integration Patterns. Pattern 7, System of
+pipe shows the message format. Most are Enterprise Integration Patterns. Pattern 8, System of
 Systems, comes from systems engineering and describes how systems are built from other systems.
-Pattern 9, REST API, is the FHIR RESTful API, the main way FHIR is used for integration. Patterns 14
-and 15, API Gateway and API Composition, are patterns for APIs.
+Pattern 10, REST API, is the FHIR RESTful API, the main way FHIR is used for integration. Patterns 15
+and 16, API Gateway and API Composition, are patterns for APIs.
 
-#### 1. Message Translator: any format in, the regional standard out
+#### 1. Message Channel: the pipe between two systems
+
+A [Message Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html)
+connects one system to another. The sender puts a message on the channel and the receiver takes it off.
+Neither needs to know how the other works, only the channel and the message format.
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-channel.svg" alt="Message Channel: the pipe between two systems"/>
+<br clear="all"/>
+<p class="figureTitle">Message Channel: the pipe between two systems</p>
+
+NHS England's
+[Message Exchange for Social Care and Health (MESH)](https://digital.nhs.uk/developer/api-catalogue/message-exchange-for-social-care-and-health-api)
+is an example. Each organisation has a mailbox; MESH stores each message and forwards it to the
+recipient's mailbox, and the recipient collects it when it is ready.
+
+A channel on its own only carries messages from one system to another. Most of the patterns that follow
+need an integration engine on the channel: a Trust integration engine (TIE), or the RIE. A Regional
+Integration Engine is often implemented using the same middleware solutions used to deliver a TIE. The
+NW Genomics RIE, for example, runs on InterSystems Health Connect, which many NHS Trusts already use as
+their TIE.
+
+#### 2. Message Translator: any format in, the regional standard out
 
 The [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html)
 converts each system's format into the regional standard, and back again.
@@ -41,7 +62,7 @@ best.
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: Steam, diesel and electric](DiagnosticRailNetwork.html#steam-diesel-and-electric)
 
-#### 2. Dynamic Router: one inbound channel, many destinations
+#### 3. Dynamic Router: one inbound channel, many destinations
 
 The [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html)
 decides where each order or report goes. It uses rules such as the recipient organisation, the
@@ -57,7 +78,7 @@ laboratory means adding a routing rule. Existing interfaces do not change.
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: Which station takes which train](DiagnosticRailNetwork.html#which-station-takes-which-train)
 
-#### 3. Messaging Gateway: one way to reach every external API
+#### 4. Messaging Gateway: one way to reach every external API
 
 The [Messaging Gateway](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingGateway.html)
 hides the details of each external system's API. Inside the RIE, everything is a FHIR Message.
@@ -76,7 +97,7 @@ The gateway does the rest.
 Because the gateway is separate, the RIE can switch a partner from direct FHIR Messaging to GOMS
 by changing a setting. The rest of the RIE does not change.
 
-#### 4. Message enrichment: narrative and structured results in one report
+#### 5. Message enrichment: narrative and structured results in one report
 
 The [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html)
 adds data the sender didn't include, looked up from somewhere else. In the RIE, that somewhere
@@ -91,7 +112,7 @@ two messages about the same order become one report.
 
 **Every message that passes a switch leaves a copy in the yard.** The RIE appears on the network
 twice, as the Order Switch and the Results Switch. Each switch's
-[Message Dispatcher](#6-message-dispatcher-one-message-many-systems) writes a copy of every message passing
+[Message Dispatcher](#7-message-dispatcher-one-message-many-systems) writes a copy of every message passing
 it into the FHIR Repository: orders, sub-orders and work orders from the
 Order Switch, and reports and results from the Results Switch. The FHIR Repository is the rail
 yard beside the line. Wagons from earlier trains wait in its sidings.
@@ -208,7 +229,7 @@ order on as it arrived.
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: Depots and yards: where the UGR fits](DiagnosticRailNetwork.html#depots-and-yards-where-the-ugr-fits)
 
-#### 5. Canonical Data Model: the reason the other patterns stay simple
+#### 6. Canonical Data Model: the reason the other patterns stay simple
 
 The [Canonical Data Model](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html)
 is one shared data model that every system translates to and from. It does not belong to any one
@@ -239,7 +260,7 @@ M Trusts, this needs **N + M** translations rather than **N × M** point-to-poin
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: Steam, diesel and electric](DiagnosticRailNetwork.html#steam-diesel-and-electric)
 
-#### 6. Message Dispatcher: one message, many systems
+#### 7. Message Dispatcher: one message, many systems
 
 A [Message Dispatcher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html)
 consumes messages from one channel and hands each to the performer that processes it. It is the
@@ -260,8 +281,8 @@ TIE pairs the dispatcher with a
 [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html).
 
 Joined this way, the EPR, the EDMS and the TIE form a small
-[system of systems](#7-system-of-systems-systems-built-from-systems). The RIE builds on the same idea.
-A [Publish-Subscribe Channel](#11-publish-subscribe-channel-every-subscriber-gets-the-event), such as
+[system of systems](#8-system-of-systems-systems-built-from-systems). The RIE builds on the same idea.
+A [Publish-Subscribe Channel](#12-publish-subscribe-channel-every-subscriber-gets-the-event), such as
 FHIR Subscription, can enhance it: recipients subscribe to what they need, rather than being listed in
 the dispatcher.
 
@@ -283,7 +304,7 @@ publishes it as a document to the regional shared care records.
 <br clear="all"/>
 <p class="figureTitle">Message Dispatcher: the NW RIE filing a LIMS report with the Trust, the FHIR Repository and the shared care records</p>
 
-#### 7. System of Systems: systems built from systems
+#### 8. System of Systems: systems built from systems
 
 A [System of Systems](https://en.wikipedia.org/wiki/System_of_systems) is a set of systems that each
 work on their own, often owned and run by different organisations, joined so that together they
@@ -294,7 +315,7 @@ deliver something none of them can deliver alone. Integration engines build syst
 <p class="figureTitle">System of Systems: systems built from systems</p>
 
 The diagram joins the three
-[Message Dispatcher](#6-message-dispatcher-one-message-many-systems) diagrams. It uses the same layout as the
+[Message Dispatcher](#7-message-dispatcher-one-message-many-systems) diagrams. It uses the same layout as the
 North West network map: orders go out on the right and reports come back
 on the left.
 
@@ -303,7 +324,7 @@ on the left.
   Message Dispatcher, they form a small system of systems: the NHS Trust.
 - **The Order Switch.** The Trust's TIE sends each order (`OML_O21`) to the RIE's Order Message
   Dispatcher, which places it in the laboratory LIMS and files a copy in the FHIR Repository. A
-  [Dynamic Router](#2-dynamic-router-one-inbound-channel-many-destinations) picks the LIMS that does the
+  [Dynamic Router](#3-dynamic-router-one-inbound-channel-many-destinations) picks the LIMS that does the
   test (the Primary LIMS or a Secondary LIMS). On the network map this is the **Order Switch**.
 - **The Results Switch.** The LIMS sends each report (`ORU_R01`) to the RIE's Report Message Dispatcher,
   which returns it to the Trust's TIE, files it in the FHIR Repository and publishes it to the shared care
@@ -314,12 +335,12 @@ them through its two dispatchers, is a system of systems too: the
 North West Diagnostic Network. The network map draws the whole
 network this way, with more Order Placers, more laboratories and more shared care records.
 
-The [Messaging Bridge](#8-messaging-bridge-joining-two-integration-engines) takes this a scale further,
+The [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) takes this a scale further,
 joining one system of systems to another.
 
-#### 8. Messaging Bridge: joining two integration engines
+#### 9. Messaging Bridge: joining two integration engines
 
-The Messaging Bridge is how one [system of systems](#7-system-of-systems-systems-built-from-systems) joins another. The link between two RIEs is a
+The Messaging Bridge is how one [system of systems](#8-system-of-systems-systems-built-from-systems) joins another. The link between two RIEs is a
 [Messaging Bridge](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingBridge.html):
 it connects two separate messaging systems, each with its own channels and routing, so that a
 message on one carries on as a message on the other. Neither engine sees inside the other. Each
@@ -331,7 +352,7 @@ the canonical model.
 <p class="figureTitle">Messaging Bridge: the NW and NE&Y RIEs</p>
 
 Inside each region, the links to NHS Trusts and to the GLH LIMS are HL7 v2. Each RIE has a
-[Message Translator](#1-message-translator-any-format-in-the-regional-standard-out) that converts
+[Message Translator](#2-message-translator-any-format-in-the-regional-standard-out) that converts
 HL7 v2 to and from FHIR, so only the bridge itself carries FHIR. We chose FHIR for the bridge because
 its data model is wider than HL7 v2's, leaving room to grow. At present, though, only data items
 modelled in both HL7 v2 and FHIR are used, so a message converted from HL7 v2, sent over the bridge
@@ -367,7 +388,7 @@ regions add an RIE and a bridge, it grows again.
 The systems need not all be RIEs. NHS England GOMS is a national system with its own workflow (FHIR
 RESTful `Task`s), used by North Thames GLH and the NHS Trusts that order through it. Each RIE joins
 it in the same way as it joins another RIE: through a bridge, here the RIE's
-[Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api) to GOMS. To the routing
+[Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) to GOMS. To the routing
 rules, GOMS is one more system that can be reached over a bridge.
 
 The usual characteristics of a System of Systems (Maier) apply to the network of RIEs:
@@ -399,7 +420,7 @@ Messaging Bridge, including the link to a national system such as NHS England GO
 | Local network | A region, for example the North West or NE&Y |
 | Router | An RIE instance |
 | Routing table | The RIE's Dynamic Router rules |
-| Router to router link | RIE to RIE: a [Messaging Bridge](#8-messaging-bridge-joining-two-integration-engines) |
+| Router to router link | RIE to RIE: a [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) |
 | Link to another network | NHS England GOMS, joined by a Messaging Bridge (the RIE's Messaging Gateway) |
 | Common protocol | The canonical data model (NW Genomics FHIR IG) |
 {:.grid}
@@ -431,7 +452,7 @@ may see this differently.
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: What's already on our network](DiagnosticRailNetwork.html#whats-already-on-our-network) · [Diagnostic 'Rail' Network: The Transpennine Link (HS3)](DiagnosticRailNetwork.html#the-transpennine-link-hs3)
 
-#### 9. REST API: share persisted data as resources
+#### 10. REST API: share persisted data as resources
 
 The [FHIR RESTful API](https://hl7.org/fhir/R4/http.html) is the main use of FHIR as an integration
 pattern. In messaging, the sender pushes each message to its recipients. With a REST API, the data stays
@@ -440,7 +461,7 @@ based: each report, result and specimen is a resource (`DiagnosticReport`, `Obse
 with its own address.
 
 At present we use the pattern to share persisted data, not to populate it. Orders and reports still reach
-each system by messaging (patterns 1 to 8). The REST API makes what has been stored available to others.
+each system by messaging (patterns 1 to 9). The REST API makes what has been stored available to others.
 
 <img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-rest-api.svg" alt="REST API: persisted data shared as resources"/>
 <br clear="all"/>
@@ -449,14 +470,14 @@ each system by messaging (patterns 1 to 8). The REST API makes what has been sto
 - **What we mean.** EPRs and LIMS adopting the
   [HL7 Europe Health Data API](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/) and the European
   Health Data Space (EHDS) data model. Any consumer, such as another EPR, a shared care record, decision
-  support or the RIE's [Content Enricher](#4-message-enrichment-narrative-and-structured-results-in-one-report),
+  support or the RIE's [Content Enricher](#5-message-enrichment-narrative-and-structured-results-in-one-report),
   then reads the data in the same way, whoever the supplier is.
 - **The alternative.** Adopting the [US Core](https://hl7.org/fhir/us/core/) APIs and their data model,
   instead of the EU standards. Some EPR suppliers already provide APIs of this kind.
 - **Where NW Genomics is.** The NW LIMS don't have a FHIR API. The RIE populates a FHIR Repository from
   their messages, and the FHIR Repository provides the API for them. It follows the EU Health Data and
   Document API. Our FHIR resources, and our HL7 v2 segments, use EU Core and the EU Laboratory Report as
-  the core of our [Canonical Data Model](#5-canonical-data-model-the-reason-the-other-patterns-stay-simple).
+  the core of our [Canonical Data Model](#6-canonical-data-model-the-reason-the-other-patterns-stay-simple).
 
 **Documents are resources too.** Reports shared as documents, such as PDFs and FHIR Documents, use the
 same RESTful approach, following [IHE MHD](https://profiles.ihe.net/ITI/MHD/) and the EU Health Document
@@ -475,11 +496,11 @@ API. The consumer works in two steps:
 So one API covers both structured data and documents, and the consumer doesn't need a different
 interface for each kind of report.
 
-[Event Messages](#10-event-message-notify-dont-send-the-document) build on this pattern: an event says
+[Event Messages](#11-event-message-notify-dont-send-the-document) build on this pattern: an event says
 what has changed, and the REST API is where the receiver reads it. The [GOMS](#goms-national-order-entry)
 and [Single Patient Record (UGR)](#single-patient-record-ugr) use cases share their orders and reports in the same way.
 
-#### 10. Event Message: notify, don't send the document
+#### 11. Event Message: notify, don't send the document
 
 An [Event Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventMessage.html) gives "reliable, asynchronous event notification
 between applications". A [Document Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DocumentMessage.html) is different: it
@@ -501,7 +522,7 @@ HL7 v2 ADT messaging is already event messaging in this form. An `ADT^A01` (admi
 naming the trigger event, plus the `PID` and `PV1` segments: the patient and the encounter. Events like
 these carry their own resource, so they don't need a shared record.
 
-**Replacing document messages with events.** Patterns 1 to 8 move documents. The order (`OML_O21`) and
+**Replacing document messages with events.** Patterns 1 to 9 move documents. The order (`OML_O21`) and
 the report (`ORU_R01`) travel across the network, and each system along the way keeps its own copy.
 Replacing these document messages with events is the next step. Once orders and reports are held where
 every system can read them, the Order Placer and the Order Filler only need to tell each other what has
@@ -527,11 +548,11 @@ happened.
   subscribes to its order and is told of each change
   ([Subscribe-Notify](https://www.enterpriseintegrationpatterns.com/patterns/conversation/SubscribeNotify.html)). It doesn't have to keep asking
   ([Polling](https://www.enterpriseintegrationpatterns.com/patterns/conversation/Polling.html)), which is what NHS England GOMS needs today (Task polling,
-  see the [Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api)).
+  see the [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api)).
 - **The RIE's part.** The RIE routes events with the same
-  [Dynamic Router](#2-dynamic-router-one-inbound-channel-many-destinations), and a
-  [Message Dispatcher](#6-message-dispatcher-one-message-many-systems) can tell several parties at once.
-  Events are small, so a [Messaging Bridge](#8-messaging-bridge-joining-two-integration-engines) carries
+  [Dynamic Router](#3-dynamic-router-one-inbound-channel-many-destinations), and a
+  [Message Dispatcher](#7-message-dispatcher-one-message-many-systems) can tell several parties at once.
+  Events are small, so a [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) carries
   them just as easily. The network already sends one event: the order status update (`O51`) across the
   bridge.
 
@@ -539,7 +560,7 @@ Because the order and the report are held in one place, there are no copies to d
 report is amended. A new party, such as another shared care record, reads the record instead of needing a
 feed of its own, and the network carries only what has changed.
 
-#### 11. Publish-Subscribe Channel: every subscriber gets the event
+#### 12. Publish-Subscribe Channel: every subscriber gets the event
 
 A [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html) delivers each event to every receiver that has asked for it. The
 publisher sends the event once and doesn't need to know who the subscribers are.
@@ -551,7 +572,7 @@ publisher sends the event once and doesn't need to know who the subscribers are.
 [FHIR Subscription](https://hl7.org/fhir/uv/subscriptions-backport/) is an example. A subscriber
 registers its interest with a FHIR server, as a topic or as search criteria, and is notified when a
 matching resource changes. It can enhance the
-[Message Dispatcher](#6-message-dispatcher-one-message-many-systems): instead of the RIE holding a fixed
+[Message Dispatcher](#7-message-dispatcher-one-message-many-systems): instead of the RIE holding a fixed
 list of recipients, each system subscribes to the events it needs, and adding a recipient is a new
 subscription, not a change to the dispatcher.
 
@@ -559,7 +580,7 @@ NHS England's Multicast Notification Service is a national Publish-Subscribe Cha
 [MNS use case](#mns-push-the-notification-pull-the-data) describes how to adopt it with NHS England's
 FHIR APIs, such as PDS, to form Domain Events.
 
-#### 12. Wire Tap: an audit record of every exchange
+#### 13. Wire Tap: an audit record of every exchange
 
 A [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html) inspects the
 messages on a channel without changing them. It is a simple
@@ -578,7 +599,7 @@ carries on to its destination unchanged.
 
 | What is tapped | Where | What the audit record says |
 |---|---|---|
-| Message exchanges: orders, reports, status updates and events (HL7 v2 and FHIR Messages) | The Order Switch and Results Switch, the [Messaging Bridge](#8-messaging-bridge-joining-two-integration-engines) and the [Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api) (for example to NHS England GOMS) | Who sent it, who received it, when, the message type (for example `OML_O21`, `ORU_R01`) and the patient it concerns |
+| Message exchanges: orders, reports, status updates and events (HL7 v2 and FHIR Messages) | The Order Switch and Results Switch, the [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) and the [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) (for example to NHS England GOMS) | Who sent it, who received it, when, the message type (for example `OML_O21`, `ORU_R01`) and the patient it concerns |
 | API queries: FHIR RESTful reads and searches | The RIE's FHIR server and the regional FHIR APIs in front of the FHIR Repository | Which client (and user, where known) asked, when, what was asked for, and the patient it concerns |
 {:.grid}
 
@@ -587,13 +608,13 @@ Event [ITI-81] (`GET /AuditEvent`). They can answer the questions that matter fo
 which patient's order or report, to whom, and when; and who looked at which patient's data. 
 
 The clinical content itself reaches the
-[FHIR Repository](#4-message-enrichment-narrative-and-structured-results-in-one-report) and the
+[FHIR Repository](#5-message-enrichment-narrative-and-structured-results-in-one-report) and the
 shared care records through the
-[Message Dispatcher](#6-message-dispatcher-one-message-many-systems). The Wire Tap records only that the
+[Message Dispatcher](#7-message-dispatcher-one-message-many-systems). The Wire Tap records only that the
 exchange happened.
 
 **Beyond the RIE.** At present only the RIE taps its exchanges this way. The same approach could extend to
-the other systems in the [system of systems](#7-system-of-systems-systems-built-from-systems):
+the other systems in the [system of systems](#8-system-of-systems-systems-built-from-systems):
 
 - **NHS Trust TIEs** could tap the orders and reports they exchange with the RIE, and with their own EPR and
   EDMS.
@@ -605,7 +626,7 @@ If each system records to the same Audit Record Repository, or to repositories t
 together, one patient's order or report could be followed from end to end: from the Trust, through the
 RIE, to the laboratory and the shared care record.
 
-#### 13. Message Filter: only what each recipient should receive
+#### 14. Message Filter: only what each recipient should receive
 
 A [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html) passes on only the messages a recipient should receive, and drops the rest.
 It doesn't change the messages it passes.
@@ -641,7 +662,7 @@ access token.
 Because filter rules decide who sees a patient's results, they should be agreed with the clinical
 safety and information governance leads, and changed with the same care.
 
-#### 14. API Gateway: one front door for the APIs behind it
+#### 15. API Gateway: one front door for the APIs behind it
 
 An [API Gateway](https://microservices.io/patterns/apigateway.html) is the single entry point for the
 APIs behind it. It does the work every API would otherwise repeat, before passing each request to the
@@ -650,21 +671,21 @@ API that serves it:
 - **Authentication:** who is calling, for example OAuth2, IHE IUA or signed JWT.
 - **Rate limiting:** how often each client may call.
 - **Access restrictions:** what the caller may see, often with a
-  [Message Filter](#13-message-filter-only-what-each-recipient-should-receive) applying role-based access.
-- **Audit:** a [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) recording each request.
+  [Message Filter](#14-message-filter-only-what-each-recipient-should-receive) applying role-based access.
+- **Audit:** a [Wire Tap](#13-wire-tap-an-audit-record-of-every-exchange) recording each request.
 
 <img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-api-gateway.svg" alt="API Gateway: one front door for the APIs behind it"/>
 <br clear="all"/>
 <p class="figureTitle">API Gateway: one front door for the APIs behind it</p>
 
 It is the API counterpart of the
-[Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api): the Messaging Gateway is
+[Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api): the Messaging Gateway is
 how the RIE reaches other systems' APIs, and the API Gateway is how other systems reach ours. Examples in
 this guide are the gateway in front of the [National Imaging Registry](#radiology-national-imaging-registry),
 and the NE&Y API Gateway, a FHIR facade that restricts access to the Genomic Archive and Communication
 System (GACS). 
 
-#### 15. API Composition: one call, many systems, one result
+#### 16. API Composition: one call, many systems, one result
 
 [API Composition](https://microservices.io/patterns/data/api-composition.html) turns one API call into
 calls to several systems, and aggregates their results into one result. It is the API form of the
@@ -700,9 +721,9 @@ patients, Leeds GLH is the RGL and NW Genomics is the SGL.
 
 1. Leeds GLH sends the digital manifest, a CSV file defined by the NHS England RGL to SGL SOP v1.0, to the
    NW RIE.
-2. A [Message Translator](#1-message-translator-any-format-in-the-regional-standard-out) converts each
+2. A [Message Translator](#2-message-translator-any-format-in-the-regional-standard-out) converts each
    row into the canonical order, a FHIR Message `O21`.
-3. A [Dynamic Router](#2-dynamic-router-one-inbound-channel-many-destinations) sends it to the SGL as a
+3. A [Dynamic Router](#3-dynamic-router-one-inbound-channel-many-destinations) sends it to the SGL as a
    sub-order (`LAB-35`).
 4. A second Message Translator converts it to HL7 v2 for the SGL's LIMS: first to the NW canonical
    `OML^O21`, then to the `ORM^O01` that the NW Genomics LIMS takes. Here it is the Secondary LIMS,
@@ -712,7 +733,7 @@ Leeds doesn't need an interface to the NW Genomics LIMS, and that LIMS doesn't n
 
 Ideally, the first Translator would run in the NE&Y region, in the NE&Y RIE at Leeds GLH. This could
 also be a micro RIE, like the [integration adaptor](#integration-adaptor-a-micro-rie). The sub-order would
-then cross the [Messaging Bridge](#8-messaging-bridge-joining-two-integration-engines) as a FHIR Message,
+then cross the [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) as a FHIR Message,
 the canonical model, and each region would translate only its own formats. The diagram above shows the
 NW RIE doing both translations; the one below shows the first translation in the NE&Y region.
 
@@ -741,7 +762,7 @@ with GOMS yet.
 1. Trusts with order comms send each order (`LAB-1`) from the EPR, through their TIE, to the Order
    Switch.
 2. For orders entered in GOMS, the RIE's
-   [Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api) polls GOMS for new
+   [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) polls GOMS for new
    `Task`s (`GET /Task`), retrieves each order and converts it to HL7 v2. From then on it is handled like
    any other order.
 3. The Order Switch sends every order to the Primary LIMS.
@@ -751,7 +772,7 @@ with GOMS yet.
 To the Primary LIMS, an order from GOMS looks the same as one from a Trust EPR, so adding GOMS needs no change to
 the LIMS. Polling could later be replaced by NHS England's
 MNS Genomic Order Event, an
-[Event Message](#10-event-message-notify-dont-send-the-document). At present, orders taken from GOMS are
+[Event Message](#11-event-message-notify-dont-send-the-document). At present, orders taken from GOMS are
 for the proband only. 
 
 #### Single Patient Record (UGR)
@@ -762,7 +783,7 @@ sends it reports in the same way it sends them to the regional
 shared care records. This is planned; there is no integration with the Single Patient Record (UGR) yet. Both phases start the same way:
 
 1. The NW Genomics LIMS (the Primary LIMS and the Secondary LIMS) send each final report (`ORU_R01`) to the RIE.
-   Its [Message Dispatcher](#6-message-dispatcher-one-message-many-systems) sends the report to the
+   Its [Message Dispatcher](#7-message-dispatcher-one-message-many-systems) sends the report to the
    regional shared care records, as a document (a `DocumentReference` with the PDF, the content of an
    IHE ITI-105), and to the Single Patient Record (UGR) route.
 2. A [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html) passes on only the report types the Single Patient Record (UGR) takes: ctDNA reports at
@@ -774,7 +795,7 @@ shared care records. This is planned; there is no integration with the Single Pa
 <br clear="all"/>
 <p class="figureTitle">Single Patient Record (UGR) phase 1: the PDF</p>
 
-3. A [Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api) sends the PDF to the
+3. A [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api) sends the PDF to the
    Single Patient Record (UGR), using NHS England's custom FHIR interaction (a `DiagnosticReport` with the PDF attached).
 4. The Single Patient Record (UGR), through an interaction like ITI-105, registers a pointer to the report with the National
    Record Locator (NRL) and stores a copy of the PDF in a national document repository.
@@ -786,7 +807,7 @@ shared care records. This is planned; there is no integration with the Single Pa
 <p class="figureTitle">Single Patient Record (UGR) phase 2: the FHIR Document</p>
 
 3. From the same filter, a
-   [Content Enricher](#4-message-enrichment-narrative-and-structured-results-in-one-report) adds the
+   [Content Enricher](#5-message-enrichment-narrative-and-structured-results-in-one-report) adds the
    structured results held in the FHIR Repository, such as reportable variants, and builds a FHIR
    Document.
 4. A Messaging Gateway sends the FHIR Document to the Single Patient Record (UGR), again by a custom FHIR interaction.
@@ -801,7 +822,7 @@ types means changing the filter.
 #### MNS: push the notification, pull the data
 
 The NHS England Multicast Notification Service (MNS) builds on
-[Event Message](#10-event-message-notify-dont-send-the-document). GOMS and the Single Patient Record (UGR), the two use cases
+[Event Message](#11-event-message-notify-dont-send-the-document). GOMS and the Single Patient Record (UGR), the two use cases
 above, share orders and reports as data and documents, through FHIR RESTful APIs. They provide the
 shared record that Event Messages need. MNS adds the notification. Used together, MNS **pushes** a
 notification and the receiver **pulls** the event and the data from GOMS or the Single Patient Record (UGR). Nothing large crosses the network until someone
@@ -839,7 +860,7 @@ The same approach works with NHS England's other FHIR APIs. MNS also publishes p
 Personal Demographics Service (PDS), for example a change of GP or a death. The receiver retrieves the
 `Patient` from the PDS FHIR API and, with the event metadata, forms a Domain Event: `MessageHeader` +
 `Patient`, the same shape as an IHE PAM patient event (see
-[Event Message](#10-event-message-notify-dont-send-the-document)).
+[Event Message](#11-event-message-notify-dont-send-the-document)).
 
 #### NHS England Pathology API
 
@@ -861,7 +882,7 @@ what goes to it.
 
 > **Note: who is the "laboratory middleware"?** NHS England's diagram shows reports being sent by a
 > "laboratory middleware system". In our terms that role is a
-> [Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api): the component that
+> [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api): the component that
 > reaches an external API. In practice, for an NHS Trust or a regional diagnostic service, it is usually
 > the order comms software, which created the order and gets the report back from the LIMS. The actual
 > laboratory middleware is the RIE described in this chapter, which sits between the LIMS and every other
@@ -899,15 +920,15 @@ lets authorised systems view a patient's imaging history, including examinations
 imaging studies, for direct care. It is federated: one query to NIR is forwarded to the imaging networks,
 and the results come back as one list.
 
-This is the [REST API](#9-rest-api-share-persisted-data-as-resources) pattern applied to imaging. At
+This is the [REST API](#10-rest-api-share-persisted-data-as-resources) pattern applied to imaging. At
 present NIR's client interactions are XML based, and we use their REST equivalents. So an
 [integration adaptor](#integration-adaptor-a-micro-rie) sits in front of NIR. Its API Gateway, like a
-[Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api), gives clients the EU Health Document and Data APIs over REST. Clients use the same API as for any other
+[Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api), gives clients the EU Health Document and Data APIs over REST. Clients use the same API as for any other
 document or data source, and don't need to know how the gateway reaches NIR. Behind the gateway, it calls
 NIR's IHE interactions: Cross Gateway Query [ITI-38], Cross Gateway Retrieve [ITI-39] and Cross Gateway
 Retrieve Imaging Document Set [RAD-75].
 
-In the same adaptor, a [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) records each query in the Audit Record
+In the same adaptor, a [Wire Tap](#13-wire-tap-an-audit-record-of-every-exchange) records each query in the Audit Record
 Repository, so we can say who looked at which patient's imaging. NIR audits the same queries on its
 own side.
 
@@ -925,8 +946,8 @@ using IHE document sharing on both sides:
   Retrieve Imaging Document Set [RAD-75] for images.
 - **Genomic reports** come from the RIE, through its IHE MHD API, the EU Health Document API: Find
   Document References [ITI-67] and Retrieve Document [ITI-68]. The reports are held in the FHIR
-  Repository (see [REST API](#9-rest-api-share-persisted-data-as-resources)).
-  A [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) records each access as an IHE BALP
+  Repository (see [REST API](#10-rest-api-share-persisted-data-as-resources)).
+  A [Wire Tap](#13-wire-tap-an-audit-record-of-every-exchange) records each access as an IHE BALP
   `AuditEvent` in the Audit Record Repository, so we can say who looked at which patient's genomic
   report.
 

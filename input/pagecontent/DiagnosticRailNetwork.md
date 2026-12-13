@@ -107,7 +107,7 @@ That also means no one has to wait for the whole network to be electrified. A ho
 
 *A data train leaves a FHIR stretch, changes to an HL7 v2 locomotive at the integration engine and carries on with the same wagons. Where neither is available, CSV still hauls the load.*
 
-> **See also:** [Diagnostic Integration Patterns: the Message Translator](exchange.html#1-message-translator-any-format-in-the-regional-standard-out) · [Diagnostic Integration Patterns: the Canonical Data Model](exchange.html#5-canonical-data-model-the-reason-the-other-patterns-stay-simple)
+> **See also:** [Diagnostic Integration Patterns: the Message Translator](exchange.html#2-message-translator-any-format-in-the-regional-standard-out) · [Diagnostic Integration Patterns: the Canonical Data Model](exchange.html#6-canonical-data-model-the-reason-the-other-patterns-stay-simple)
 
 #### One line, or a network?
 
@@ -141,7 +141,7 @@ A directory doesn't just answer questions. It can do the routing too. A signal b
 
 That also makes changes easier. When a test moves to another lab, or a lab can't take work for a while, the directory is updated once, and new orders follow the new route without every hospital changing its systems.
 
-> **See also:** [Diagnostic Integration Patterns: the Dynamic Router](exchange.html#2-dynamic-router-one-inbound-channel-many-destinations)
+> **See also:** [Diagnostic Integration Patterns: the Dynamic Router](exchange.html#3-dynamic-router-one-inbound-channel-many-destinations)
 
 #### Tracking the wagons
 
@@ -194,7 +194,7 @@ We aren't starting from nothing. Some of the network is already in place.
 
 **The national ticket office.** NHS England's Genomic Order Management Service is an online system for ordering genomic tests, rather like booking a through ticket. It isn't connected to our network yet, but we've already shown that its orders can be converted into our HL7 v2 messages and passed to a lab. When it connects, the track should fit.
 
-> **See also:** [Diagnostic Integration Patterns: the Messaging Bridge between regional engines](exchange.html#8-messaging-bridge-joining-two-integration-engines)
+> **See also:** [Diagnostic Integration Patterns: the Messaging Bridge between regional engines](exchange.html#9-messaging-bridge-joining-two-integration-engines)
 
 #### Private owners, public rules
 
@@ -240,7 +240,7 @@ Nothing changes gauge on the way. Both hubs run the same agreed standard, so the
 
 Adding the next region, or a link to NHS England's national service, is the same job again: one more line between junctions, and a change to each hub's routing table.
 
-> **See also:** [Diagnostic Integration Patterns: the Messaging Bridge pattern](exchange.html#8-messaging-bridge-joining-two-integration-engines)
+> **See also:** [Diagnostic Integration Patterns: the Messaging Bridge pattern](exchange.html#9-messaging-bridge-joining-two-integration-engines)
 
 #### The Channel Tunnel
 
