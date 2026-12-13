@@ -134,25 +134,25 @@ pages:
     title: HL7 v2 Standards
     generation: markdown
   testing.md:
-    title: Testing
+    title: Appendix A - Environments and Testing
     generation: markdown
   testing-resources.md:
-    title: FHIR Validation
-    generation: markdown
-  support.md:
-    title: Support
+    title: Appendix B - FHIR Validation
     generation: markdown
   data-intro.md:
     title: Overview - Data Contracts
     generation: markdown
   DeveloperGuides.md:
-    title: Developer Guides
+    title: Appendix C - Developer Guides
     generation: markdown
   architecture.md:
     title: Architecture
     generation: markdown
   exchange.md:
-    title: Architecture - Diagnostic Integration Patterns
+    title: Diagnostic Integration Patterns
+    generation: markdown
+  DiagnosticRailNetwork.md:
+    title: "Diagnostic 'Rail' Network"
     generation: markdown
   diagnostic-core.md:
     title: Diagnostic Model Overview
@@ -366,13 +366,13 @@ menu:
     HL7 FHIR R4: artifacts.html
     HL7 v2.5.1: hl7v2.html
     IHE XDS.b/MHD: StructureDefinition-DocumentReference.html
-  Development:
-    Environments and Testing: testing.html
-    FHIR Validation: testing-resources.html
-    Support: support.html
-    Architecture: architecture.html
+  Diagnostic Interoperability Handbook:
+    Diagnostic 'Rail' Network: DiagnosticRailNetwork.html
     Diagnostic Integration Patterns: exchange.html
-    Developer Guides: DeveloperGuides.html
+    Appendix A - Environments and Testing: testing.html
+    Appendix B - FHIR Validation: testing-resources.html
+    Appendix C - Developer Guides: DeveloperGuides.html
+ #   Architecture: architecture.html (hidden for now, to be revisited)
 
 groups:
   -ex-example-order-status:

@@ -1,8 +1,7 @@
 <div class="alert alert-info" role="alert">
 This page is published from
 <a href="https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/07-RegionalIntegrationEngine.md">Chapter 7: The Regional Integration Engine</a>
-of the Diagnostics Interoperability Handbook, which also gives the business case. Edit the handbook,
-not this page.
+of the Diagnostics Interoperability Handbook, which also gives the business case. Edit the handbook, not this page.
 </div>
 
 Diagnostic Integration Patterns are the patterns the NW Genomics Regional Integration Engine (RIE) is
@@ -38,6 +37,8 @@ converts each system's format into the regional standard, and back again.
 Each laboratory system needs only one translator, written by the people who know that system
 best.
 
+> **Railway analogy:** [Diagnostic 'Rail' Network: Steam, diesel and electric](DiagnosticRailNetwork.html#steam-diesel-and-electric)
+
 #### 2. Dynamic Router: one inbound channel, many destinations
 
 The [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html)
@@ -49,6 +50,8 @@ test and the report type.
 A FHIR or HL7 v2 message can be routed to the right LIMS (for example the Primary LIMS for variant testing,
 or a Secondary LIMS for pharmacogenomics), or to the right NHS Trust TIE or EPR. Adding a new Trust or
 laboratory means adding a routing rule. Existing interfaces do not change.
+
+> **Railway analogy:** [Diagnostic 'Rail' Network: Which station takes which train](DiagnosticRailNetwork.html#which-station-takes-which-train)
 
 #### 3. Messaging Gateway: one way to reach every external API
 
@@ -200,6 +203,8 @@ order on as it arrived. See [Pathology to Genomics Reflex, option
 For a less technical version, see
 [Chapter 15: The Rail Yard](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/15-GenomicClinicalRepository.md#picking-up-wagons-message-enrichment).
 
+> **Railway analogy:** [Diagnostic 'Rail' Network: Depots and yards: where the UGR fits](DiagnosticRailNetwork.html#depots-and-yards-where-the-ugr-fits)
+
 #### 5. Canonical Data Model: the reason the other patterns stay simple
 
 The [Canonical Data Model](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html)
@@ -226,6 +231,8 @@ It conforms to:
 Local LIMS are converted to the canonical model by translators in the RIE. NHS Trust systems are
 converted by their existing TIEs, which their own teams already maintain. With N laboratories and
 M Trusts, this needs **N + M** translations rather than **N × M** point-to-point interfaces.
+
+> **Railway analogy:** [Diagnostic 'Rail' Network: Steam, diesel and electric](DiagnosticRailNetwork.html#steam-diesel-and-electric)
 
 #### 6. Message Dispatcher: one message, many systems
 
@@ -407,6 +414,8 @@ may see this differently.
 > and connect through a gateway to a canonical model) are very similar for pathology and
 > radiology, so we believe the RIE could potentially be used for both. If the RIE were a
 > commercial product, NPEx would be a potential competitor.
+
+> **Railway analogy:** [Diagnostic 'Rail' Network: What's already on our network](DiagnosticRailNetwork.html#whats-already-on-our-network) · [Diagnostic 'Rail' Network: The Transpennine Link (HS3)](DiagnosticRailNetwork.html#the-transpennine-link-hs3)
 
 #### 9. REST API: share persisted data as resources
 
@@ -639,6 +648,8 @@ sends it reports in the same way it sends them to the regional
 Because the report is the one the regional shared care records already get, the Single Patient Record (UGR) adds a filter, an
 enricher and a gateway to the RIE, not a new feed from each LIMS. Widening either phase to more report
 types means changing the filter. See [ctDNA UGR](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/ctDNAUGR.md) and [UGR Delivery](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/UGRDelivery.md).
+
+> **Railway analogy:** [Diagnostic 'Rail' Network: Depots and yards: where the UGR fits](DiagnosticRailNetwork.html#depots-and-yards-where-the-ugr-fits)
 
 #### MNS: push the notification, pull the data
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Helvetica, Arial, sans-serif">
+  <title>HL7 v2 differences as a break of gauge</title>
+  <rect width="960" height="420" fill="#ffffff"/>
+
+  <!-- Top: break of gauge -->
+  <text x="40" y="40" font-size="17" font-weight="bold" fill="#1d2b36">Today: a break of gauge</text>
+  <text x="40" y="62" font-size="12" fill="#55636e">Each organisation uses HL7 v2 slightly differently, so every message has to be "changed trains" at the boundary</text>
+
+  <!-- Narrow track left -->
+  <g stroke="#0072ce" stroke-width="5">
+    <line x1="40" y1="110" x2="380" y2="110"/><line x1="40" y1="140" x2="380" y2="140"/>
+  </g>
+  <g stroke="#9db7cc" stroke-width="4">
+    <line x1="60" y1="102" x2="60" y2="148"/><line x1="110" y1="102" x2="110" y2="148"/><line x1="160" y1="102" x2="160" y2="148"/>
+    <line x1="210" y1="102" x2="210" y2="148"/><line x1="260" y1="102" x2="260" y2="148"/><line x1="310" y1="102" x2="310" y2="148"/><line x1="360" y1="102" x2="360" y2="148"/>
+  </g>
+  <!-- Broad track right -->
+  <g stroke="#009639" stroke-width="5">
+    <line x1="580" y1="95" x2="920" y2="95"/><line x1="580" y1="155" x2="920" y2="155"/>
+  </g>
+  <g stroke="#a8cfb2" stroke-width="4">
+    <line x1="600" y1="87" x2="600" y2="163"/><line x1="650" y1="87" x2="650" y2="163"/><line x1="700" y1="87" x2="700" y2="163"/>
+    <line x1="750" y1="87" x2="750" y2="163"/><line x1="800" y1="87" x2="800" y2="163"/><line x1="850" y1="87" x2="850" y2="163"/><line x1="900" y1="87" x2="900" y2="163"/>
+  </g>
+  <!-- Changeover platform -->
+  <rect x="395" y="85" width="170" height="80" rx="8" fill="#fff4e5" stroke="#ed8b00" stroke-width="3"/>
+  <text x="480" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Changeover</text>
+  <text x="480" y="134" text-anchor="middle" font-size="11" fill="#1d2b36">bespoke mapping,</text>
+  <text x="480" y="150" text-anchor="middle" font-size="11" fill="#1d2b36">rework, delay</text>
+  <text x="210" y="180" text-anchor="middle" font-size="12" fill="#0072ce">Trust's HL7 v2 "gauge"</text>
+  <text x="750" y="185" text-anchor="middle" font-size="12" fill="#009639">Lab's HL7 v2 "gauge"</text>
+
+  <!-- Divider -->
+  <line x1="40" y1="215" x2="920" y2="215" stroke="#d8dde1" stroke-width="2"/>
+
+  <!-- Bottom: standard gauge -->
+  <text x="40" y="250" font-size="17" font-weight="bold" fill="#1d2b36">Goal: one agreed gauge</text>
+  <text x="40" y="272" font-size="12" fill="#55636e">A shared HL7 v2 profile, set by a body like the Railway Clearing House, lets messages run straight through</text>
+  <g stroke="#7c2855" stroke-width="5">
+    <line x1="40" y1="315" x2="920" y2="315"/><line x1="40" y1="345" x2="920" y2="345"/>
+  </g>
+  <g stroke="#c9a3b6" stroke-width="4">
+    <line x1="60" y1="307" x2="60" y2="353"/><line x1="140" y1="307" x2="140" y2="353"/><line x1="220" y1="307" x2="220" y2="353"/>
+    <line x1="300" y1="307" x2="300" y2="353"/><line x1="380" y1="307" x2="380" y2="353"/><line x1="460" y1="307" x2="460" y2="353"/>
+    <line x1="540" y1="307" x2="540" y2="353"/><line x1="620" y1="307" x2="620" y2="353"/><line x1="700" y1="307" x2="700" y2="353"/>
+    <line x1="780" y1="307" x2="780" y2="353"/><line x1="860" y1="307" x2="860" y2="353"/>
+  </g>
+  <g font-size="12" fill="#1d2b36" text-anchor="middle">
+    <text x="100" y="385">NHS Trust</text>
+    <text x="480" y="385">Regional hub (routes, doesn't translate)</text>
+    <text x="860" y="385">Lab</text>
+  </g>
+</svg>

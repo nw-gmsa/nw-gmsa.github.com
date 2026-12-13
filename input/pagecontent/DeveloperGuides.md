@@ -26,7 +26,7 @@ to StarLIMS Work Orders). Its design style follows [Enterprise Integration
 Patterns](https://www.enterpriseintegrationpatterns.com/patterns/messaging/)
 - message routing, transformation and a canonical data model, described in
 detail in [Overview - Regional Integration Engine (RIE)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/overview.md) and
-[Architecture - Diagnostic Integration Patterns](exchange.html). The
+[Diagnostic Integration Patterns](exchange.html). The
 workflows it supports are documented as business processes in **Analysis and
 Design (Volume 1)** - e.g. [Laboratory Testing Workflow (LTW)](LTW.html),
 [Inter-Laboratory Workflow (ILW)](ILW.html) - and as the technical

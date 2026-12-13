@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="Helvetica, Arial, sans-serif">
+<title>Which station takes which train: a directory service routes each order to the lab that accepts it</title>
+<rect width="960" height="640" fill="#fff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">Which station takes which train</text>
+<text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">The hub looks up each order in the directory and sets the route to the lab that accepts it (illustrative)</text>
+<path d="M110 150 C 230 150, 280 215, 380 235" fill="none" stroke="#1d2b36" stroke-width="8" stroke-linecap="round"/>
+<path d="M110 320 C 230 320, 280 255, 380 235" fill="none" stroke="#1d2b36" stroke-width="8" stroke-linecap="round"/>
+<path d="M380 235 C 520 235, 620 130, 850 130" fill="none" stroke="#00a499" stroke-width="10" stroke-linecap="round"/>
+<line x1="380" y1="235" x2="850" y2="235" stroke="#0072ce" stroke-width="10" stroke-linecap="round"/>
+<path d="M380 235 C 520 235, 620 340, 850 340" fill="none" stroke="#c9ccd0" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 8"/>
+<g transform="translate(173,157)">
+<rect x="0" y="4" width="50" height="22" rx="4" fill="#00a499" stroke="#1d2b36" stroke-width="2"/>
+<text x="25" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">R210</text>
+<rect x="54" y="0" width="44" height="26" rx="4" fill="#1d2b36"/>
+<rect x="80" y="4" width="12" height="9" rx="1" fill="#fff"/>
+<line x1="50" y1="15" x2="54" y2="15" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="12" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="38" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="66" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="88" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+</g>
+<g transform="translate(173,283)">
+<rect x="0" y="4" width="50" height="22" rx="4" fill="#0072ce" stroke="#1d2b36" stroke-width="2"/>
+<text x="25" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">R210</text>
+<rect x="54" y="0" width="44" height="26" rx="4" fill="#1d2b36"/>
+<rect x="80" y="4" width="12" height="9" rx="1" fill="#fff"/>
+<line x1="50" y1="15" x2="54" y2="15" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="12" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="38" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="66" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="88" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+</g>
+<g transform="translate(588,153)">
+<rect x="0" y="4" width="50" height="22" rx="4" fill="#00a499" stroke="#1d2b36" stroke-width="2"/>
+<text x="25" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">R210</text>
+<rect x="54" y="0" width="44" height="26" rx="4" fill="#1d2b36"/>
+<rect x="80" y="4" width="12" height="9" rx="1" fill="#fff"/>
+<line x1="50" y1="15" x2="54" y2="15" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="12" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="38" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="66" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="88" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+</g>
+<g transform="translate(588,220)">
+<rect x="0" y="4" width="50" height="22" rx="4" fill="#0072ce" stroke="#1d2b36" stroke-width="2"/>
+<text x="25" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">R210</text>
+<rect x="54" y="0" width="44" height="26" rx="4" fill="#1d2b36"/>
+<rect x="80" y="4" width="12" height="9" rx="1" fill="#fff"/>
+<line x1="50" y1="15" x2="54" y2="15" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="12" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="38" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="66" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+<circle cx="88" cy="29" r="4" fill="#fff" stroke="#1d2b36" stroke-width="2"/>
+</g>
+<circle cx="110" cy="150" r="15" fill="#fff" stroke="#1d2b36" stroke-width="5"/>
+<text x="110" y="104" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Hospital A</text>
+<text x="110" y="120" text-anchor="middle" font-size="11" fill="#55636e">Cheshire and Mersey</text>
+<circle cx="110" cy="320" r="15" fill="#fff" stroke="#1d2b36" stroke-width="5"/>
+<text x="110" y="360" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Hospital B</text>
+<text x="110" y="376" text-anchor="middle" font-size="11" fill="#55636e">Lancashire</text>
+<circle cx="850" cy="130" r="16" fill="#00a499" stroke="#1d2b36" stroke-width="3"/>
+<text x="850" y="104" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Liverpool · StarLIMS</text>
+<text x="850" y="162" text-anchor="middle" font-size="11" fill="#55636e">R210 from Cheshire and Mersey</text>
+<circle cx="850" cy="235" r="16" fill="#0072ce" stroke="#1d2b36" stroke-width="3"/>
+<text x="850" y="209" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Manchester · iGene</text>
+<text x="850" y="267" text-anchor="middle" font-size="11" fill="#55636e">R210 from the rest of the North West</text>
+<circle cx="850" cy="340" r="16" fill="#fff" stroke="#1d2b36" stroke-width="3"/>
+<text x="850" y="314" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Leeds GLH</text>
+<text x="850" y="372" text-anchor="middle" font-size="11" fill="#55636e">tests it runs for the whole North</text>
+<rect x="346" y="205" width="68" height="52" rx="3" fill="#fff" stroke="#1d2b36" stroke-width="4"/>
+<path d="M338 207 L380 177 L422 207 z" fill="#1d2b36"/>
+<rect x="356" y="215" width="12" height="14" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="374" y="215" width="12" height="14" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="392" y="215" width="12" height="14" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="380" y="247" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d2b36">HUB</text>
+<text x="380" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">North West hub</text>
+<text x="380" y="281" text-anchor="middle" font-size="11" fill="#55636e">the signal box sets the points</text>
+<line x1="380" y1="291" x2="380" y2="400" stroke="#55636e" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M374 392 L380 402 L386 392" fill="none" stroke="#55636e" stroke-width="2"/>
+<rect x="388" y="330" width="250" height="40" rx="4" fill="#fff"/>
+<text x="392" y="346" font-size="11" fill="#55636e">looks up the test code and the</text>
+<text x="392" y="361" font-size="11" fill="#55636e">requesting organisation</text>
+<rect x="60" y="408" width="840" height="206" rx="6" fill="#f7f1e1" stroke="#d8ccae" stroke-width="2"/>
+<text x="82" y="438" font-size="15" font-weight="bold" fill="#3b2f1e" font-family="Georgia, 'Times New Roman', serif" letter-spacing="1">HANDBOOK OF STATIONS</text>
+<text x="878" y="438" text-anchor="end" font-size="13" font-style="italic" fill="#3b2f1e" font-family="Georgia, 'Times New Roman', serif">or, today, a directory service</text>
+<line x1="80" y1="450" x2="880" y2="450" stroke="#3b2f1e" stroke-width="1.5"/>
+<text x="82" y="472" font-size="12" font-weight="bold" fill="#3b2f1e">Lab (lab system)</text>
+<text x="310" y="472" font-size="12" font-weight="bold" fill="#3b2f1e">Tests accepted</text>
+<text x="480" y="472" font-size="12" font-weight="bold" fill="#3b2f1e">Orders from</text>
+<text x="700" y="472" font-size="12" font-weight="bold" fill="#3b2f1e">How to reach it</text>
+<line x1="80" y1="482" x2="880" y2="482" stroke="#d8ccae" stroke-width="1"/>
+<circle cx="88" cy="502" r="6" fill="#00a499" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="100" y="506" font-size="12" fill="#3b2f1e">Liverpool · StarLIMS</text>
+<text x="310" y="506" font-size="12" fill="#3b2f1e">R210</text>
+<text x="480" y="506" font-size="12" fill="#3b2f1e">Cheshire and Mersey</text>
+<text x="700" y="506" font-size="12" fill="#3b2f1e">HL7 v2 via the hub</text>
+<line x1="80" y1="517" x2="880" y2="517" stroke="#d8ccae" stroke-width="1"/>
+<circle cx="88" cy="532" r="6" fill="#0072ce" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="100" y="536" font-size="12" fill="#3b2f1e">Manchester · iGene</text>
+<text x="310" y="536" font-size="12" fill="#3b2f1e">R210 and others</text>
+<text x="480" y="536" font-size="12" fill="#3b2f1e">North West</text>
+<text x="700" y="536" font-size="12" fill="#3b2f1e">HL7 v2 via the hub</text>
+<line x1="80" y1="547" x2="880" y2="547" stroke="#d8ccae" stroke-width="1"/>
+<circle cx="88" cy="562" r="6" fill="#fff" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="100" y="566" font-size="12" fill="#3b2f1e">Leeds GLH</text>
+<text x="310" y="566" font-size="12" fill="#3b2f1e">Tests it runs for the North</text>
+<text x="480" y="566" font-size="12" fill="#3b2f1e">Anywhere in the North</text>
+<text x="700" y="566" font-size="12" fill="#3b2f1e">HL7 v2 via the hub</text>
+<line x1="80" y1="577" x2="880" y2="577" stroke="#d8ccae" stroke-width="1"/>
+<text x="82" y="602" font-size="11" font-style="italic" fill="#55636e">Same test, different destination: the route depends on where the order comes from. Test assignments shown are examples.</text>
+</svg>
