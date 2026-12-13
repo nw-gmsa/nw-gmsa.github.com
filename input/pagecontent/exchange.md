@@ -713,6 +713,55 @@ This replaces polling: today the RIE has to keep asking GOMS for new `Task`s (se
 [GOMS](#goms-national-order-entry)). MNS's Genomic Order Event, in private beta, is published by GOMS
 and carries only a reference to the changed resource, so every notification is followed by a pull. 
 
+#### NHS England Pathology API
+
+NHS England's
+[Pathology and Laboratory Medicine Reporting FHIR API](https://digital.nhs.uk/developer/api-catalogue/pathology-laboratory-reporting)
+sends structured pathology test results to the general practice that requested the test. It will replace
+the Pathology Messaging EDIFACT API, and is in private beta, with onboarding by invite. It uses the same
+push and pull as [MNS](#mns-push-the-notification-pull-the-data): the results are stored in the Patient
+Data Manager (PDM), MNS tells the GP system, and the GP system pulls them.
+
+The API takes discrete results, not reports, and may only be for results to general practice. So, as
+for the [Single Patient Record (UGR)](#single-patient-record-ugr), a
+[Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html) decides
+what goes to it.
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-pathology-api.svg" alt="NHS England Pathology API use case"/>
+<br clear="all"/>
+<p class="figureTitle">NHS England Pathology API use case</p>
+
+> **Note: who is the "laboratory middleware"?** NHS England's diagram shows reports being sent by a
+> "laboratory middleware system". In our terms that role is a
+> [Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api): the component that
+> reaches an external API. In practice, for an NHS Trust or a regional diagnostic service, it is usually
+> the order comms software, which created the order and gets the report back from the LIMS. The actual
+> laboratory middleware is the RIE described in this chapter, which sits between the LIMS and every other
+> system. 
+
+Sending the results (the numbered steps):
+
+1. The LIMS sends its results (`ORU_R01`) to the RIE. A Message Filter passes on only discrete results
+   for tests requested by general practice. The Messaging Gateway converts them to a FHIR document
+   `Bundle`, one patient and one `DiagnosticReport` each, following the NHS England Pathology FHIR
+   Implementation Guide on UK Core, and sends it to the Pathology API.
+2. The Pathology API stores the results in PDM.
+3. It publishes a test report stored event to MNS.
+4. MNS delivers the event to the requesting practice's GP system.
+5. The GP system retrieves the results from PDM.
+
+The acknowledgement comes back (the lettered steps):
+
+- **a.** The GP system stores an acknowledgement in PDM, saying whether it processed the results.
+- **b.** PDM publishes an acknowledgement event to MNS.
+- **c.** MNS delivers the event to the RIE's Messaging Gateway.
+- **d and e.** The gateway retrieves the acknowledgement through the Pathology API, which reads it from
+  PDM.
+
+PDM is also where the [Single Patient Record (UGR)](#single-patient-record-ugr) keeps its phase 2 FHIR
+Documents, so the same national store serves both. For the RIE it is one more filter and gateway: the
+LIMS sends its results once, as it already does, and the gateway adds the NHS England interaction.
+
 #### Integration adaptor: a micro RIE
 
 The integration adaptor is a micro version of the RIE for NHS Trusts. It does two jobs the Trust's own
