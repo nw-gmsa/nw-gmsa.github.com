@@ -8,15 +8,16 @@ built from. Most are [Enterprise Integration Patterns](https://www.enterpriseint
 applied to diagnostic orders and reports; each is shown with the NW Genomics systems that use it. The
 use cases that follow show how they combine for NHS England integration.
 
-### How it works: twelve proven patterns
+### How it works: fifteen proven patterns
 
 The RIE is built from established
 [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/), the common
 language integration architects use worldwide. The diagrams follow the same notation. Grey boxes
 are systems, pipes are message channels, yellow boxes are patterns, and the small token on each
-pipe shows the message format. All but two are Enterprise Integration Patterns. Pattern 7, System
-of Systems, comes from systems engineering and describes how systems are built from other systems.
-Pattern 9, REST API, is the FHIR RESTful API, the main way FHIR is used for integration.
+pipe shows the message format. Most are Enterprise Integration Patterns. Pattern 7, System of
+Systems, comes from systems engineering and describes how systems are built from other systems.
+Pattern 9, REST API, is the FHIR RESTful API, the main way FHIR is used for integration. Patterns 14
+and 15, API Gateway and API Composition, are patterns for APIs.
 
 #### 1. Message Translator: any format in, the regional standard out
 
@@ -260,6 +261,9 @@ TIE pairs the dispatcher with a
 
 Joined this way, the EPR, the EDMS and the TIE form a small
 [system of systems](#7-system-of-systems-systems-built-from-systems). The RIE builds on the same idea.
+A [Publish-Subscribe Channel](#11-publish-subscribe-channel-every-subscriber-gets-the-event), such as
+FHIR Subscription, can enhance it: recipients subscribe to what they need, rather than being listed in
+the dispatcher.
 
 The North West RIE uses the same pattern at regional scale. NHS Trusts send laboratory orders
 (`OML_O21`) through their TIEs to one inbound channel on the RIE. The Order Message Dispatcher hands each
@@ -482,24 +486,42 @@ between applications". A [Document Message](https://www.enterpriseintegrationpat
 transfers a data structure. For an event, what matters is when it happens, not what it carries. Many
 events carry almost nothing, and their arrival alone tells the receiver to act.
 
-Patterns 1 to 8 move documents. The order (`OML_O21`) and the report (`ORU_R01`) travel across the
-network, and each system along the way keeps its own copy. Event Messages are the next step. Once orders
-and reports are held where every system can read them, the Order Placer and the Order Filler only need to
-tell each other what has happened.
+In microservices terms this is a [Domain Event](https://microservices.io/patterns/data/domain-event.html):
+something that has happened in the business domain, such as a patient being admitted or an order being
+created, published for other systems to react to.
+
+**What an event looks like here.** We view an Event or Domain Event as **event metadata**, the HL7 v2
+`MSH` segment or the FHIR `MessageHeader`, which names the event, its sender and its time, **plus the
+event resource** the event is about. For example:
+
+- `MessageHeader` + `Encounter`, for patient encounter events (IHE PEM);
+- `MessageHeader` + `Patient`, for patient identity events (IHE PAM and PIX).
+
+HL7 v2 ADT messaging is already event messaging in this form. An `ADT^A01` (admit a patient) is `MSH`,
+naming the trigger event, plus the `PID` and `PV1` segments: the patient and the encounter. Events like
+these carry their own resource, so they don't need a shared record.
+
+**Replacing document messages with events.** Patterns 1 to 8 move documents. The order (`OML_O21`) and
+the report (`ORU_R01`) travel across the network, and each system along the way keeps its own copy.
+Replacing these document messages with events is the next step. Once orders and reports are held where
+every system can read them, the Order Placer and the Order Filler only need to tell each other what has
+happened.
 
 <img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-event-message.svg" alt="Event Message: the Order Placer and Order Filler notify each other of events"/>
 <br clear="all"/>
 <p class="figureTitle">Event Message: the Order Placer and Order Filler notify each other of events</p>
 
-> **Note: the prerequisite is a shared record.** Orders and reports are held once, where both parties
-> can read them: in the regional shared care records, in the NHS England Single Patient Record (UGR and
-> PDM) or in the regional FHIR Repository. 
+> **Note: replacing document messages needs a shared record.** This prerequisite is for replacing
+> document messages, such as orders and reports, with events, not for events in general. Orders and
+> reports are held once, where both parties can read them: in the regional shared care records, in the
+> NHS England Single Patient Record (UGR and PDM) or in the regional FHIR Repository. 
 
 - **Events, not documents.** The Order Placer writes the order to the shared record and sends **Order
   Created**. The Order Filler reads the order and replies **Order Accepted** or **Order Rejected**. When
   it has written the report to the shared record, it sends **Order Completed**, and the Order Placer
-  reads the report from there. Each event names the order and its new state, not its contents. In FHIR
-  these states are the `Task.status` values `requested`, `accepted`, `rejected` and `completed`.
+  reads the report from there. Each event is a `MessageHeader` plus a `Task`, naming the order and its
+  new state, not its contents. The states are the `Task.status` values `requested`, `accepted`,
+  `rejected` and `completed`.
 - **A conversation.** The events about one order form a
   [conversation](https://www.enterpriseintegrationpatterns.com/patterns/conversation/index.html), "an exchange of related messages". The Order Placer
   subscribes to its order and is told of each change
@@ -517,7 +539,27 @@ Because the order and the report are held in one place, there are no copies to d
 report is amended. A new party, such as another shared care record, reads the record instead of needing a
 feed of its own, and the network carries only what has changed.
 
-#### 11. Wire Tap: an audit record of every exchange
+#### 11. Publish-Subscribe Channel: every subscriber gets the event
+
+A [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html) delivers each event to every receiver that has asked for it. The
+publisher sends the event once and doesn't need to know who the subscribers are.
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-publish-subscribe.svg" alt="Publish-Subscribe Channel: one event, every subscriber"/>
+<br clear="all"/>
+<p class="figureTitle">Publish-Subscribe Channel: one event, every subscriber</p>
+
+[FHIR Subscription](https://hl7.org/fhir/uv/subscriptions-backport/) is an example. A subscriber
+registers its interest with a FHIR server, as a topic or as search criteria, and is notified when a
+matching resource changes. It can enhance the
+[Message Dispatcher](#6-message-dispatcher-one-message-many-systems): instead of the RIE holding a fixed
+list of recipients, each system subscribes to the events it needs, and adding a recipient is a new
+subscription, not a change to the dispatcher.
+
+NHS England's Multicast Notification Service is a national Publish-Subscribe Channel. The
+[MNS use case](#mns-push-the-notification-pull-the-data) describes how to adopt it with NHS England's
+FHIR APIs, such as PDS, to form Domain Events.
+
+#### 12. Wire Tap: an audit record of every exchange
 
 A [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html) inspects the
 messages on a channel without changing them. It is a simple
@@ -563,7 +605,7 @@ If each system records to the same Audit Record Repository, or to repositories t
 together, one patient's order or report could be followed from end to end: from the Trust, through the
 RIE, to the laboratory and the shared care record.
 
-#### 12. Message Filter: only what each recipient should receive
+#### 13. Message Filter: only what each recipient should receive
 
 A [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html) passes on only the messages a recipient should receive, and drops the rest.
 It doesn't change the messages it passes.
@@ -598,6 +640,50 @@ access token.
 
 Because filter rules decide who sees a patient's results, they should be agreed with the clinical
 safety and information governance leads, and changed with the same care.
+
+#### 14. API Gateway: one front door for the APIs behind it
+
+An [API Gateway](https://microservices.io/patterns/apigateway.html) is the single entry point for the
+APIs behind it. It does the work every API would otherwise repeat, before passing each request to the
+API that serves it:
+
+- **Authentication:** who is calling, for example OAuth2, IHE IUA or signed JWT.
+- **Rate limiting:** how often each client may call.
+- **Access restrictions:** what the caller may see, often with a
+  [Message Filter](#13-message-filter-only-what-each-recipient-should-receive) applying role-based access.
+- **Audit:** a [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) recording each request.
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-api-gateway.svg" alt="API Gateway: one front door for the APIs behind it"/>
+<br clear="all"/>
+<p class="figureTitle">API Gateway: one front door for the APIs behind it</p>
+
+It is the API counterpart of the
+[Messaging Gateway](#3-messaging-gateway-one-way-to-reach-every-external-api): the Messaging Gateway is
+how the RIE reaches other systems' APIs, and the API Gateway is how other systems reach ours. Examples in
+this guide are the gateway in front of the [National Imaging Registry](#radiology-national-imaging-registry),
+and the NE&Y API Gateway, a FHIR facade that restricts access to the Genomic Archive and Communication
+System (GACS). 
+
+#### 15. API Composition: one call, many systems, one result
+
+[API Composition](https://microservices.io/patterns/data/api-composition.html) turns one API call into
+calls to several systems, and aggregates their results into one result. It is the API form of the
+[Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
+pattern.
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-api-composition.svg" alt="API Composition: one call, many systems, one result"/>
+<br clear="all"/>
+<p class="figureTitle">API Composition: one call, many systems, one result</p>
+
+The client makes one call and doesn't need to know which systems hold the data. Two examples:
+
+- **The [National Imaging Registry](#radiology-national-imaging-registry):** one query to NIR is
+  forwarded to each imaging network, and the results come back as one list.
+- **The Yorkshire and Humber Care Record (YHCR, Interweave):** data providers publish `DocumentReference`
+  metadata, and a regional FHIR Aggregator answers each query from all of them.
+
+The results are only as complete as the systems that answer: if one is slow or unavailable, the
+API either waits, or returns what it has and says so.
 
 ### Use cases
 
@@ -749,6 +835,12 @@ This replaces polling: today the RIE has to keep asking GOMS for new `Task`s (se
 [GOMS](#goms-national-order-entry)). MNS's Genomic Order Event, in private beta, is published by GOMS
 and carries only a reference to the changed resource, so every notification is followed by a pull. 
 
+The same approach works with NHS England's other FHIR APIs. MNS also publishes patient events from the
+Personal Demographics Service (PDS), for example a change of GP or a death. The receiver retrieves the
+`Patient` from the PDS FHIR API and, with the event metadata, forms a Domain Event: `MessageHeader` +
+`Patient`, the same shape as an IHE PAM patient event (see
+[Event Message](#10-event-message-notify-dont-send-the-document)).
+
 #### NHS England Pathology API
 
 NHS England's
@@ -815,7 +907,7 @@ document or data source, and don't need to know how the gateway reaches NIR. Beh
 NIR's IHE interactions: Cross Gateway Query [ITI-38], Cross Gateway Retrieve [ITI-39] and Cross Gateway
 Retrieve Imaging Document Set [RAD-75].
 
-In the same adaptor, a [Wire Tap](#11-wire-tap-an-audit-record-of-every-exchange) records each query in the Audit Record
+In the same adaptor, a [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) records each query in the Audit Record
 Repository, so we can say who looked at which patient's imaging. NIR audits the same queries on its
 own side.
 
@@ -834,7 +926,7 @@ using IHE document sharing on both sides:
 - **Genomic reports** come from the RIE, through its IHE MHD API, the EU Health Document API: Find
   Document References [ITI-67] and Retrieve Document [ITI-68]. The reports are held in the FHIR
   Repository (see [REST API](#9-rest-api-share-persisted-data-as-resources)).
-  A [Wire Tap](#11-wire-tap-an-audit-record-of-every-exchange) records each access as an IHE BALP
+  A [Wire Tap](#12-wire-tap-an-audit-record-of-every-exchange) records each access as an IHE BALP
   `AuditEvent` in the Audit Record Repository, so we can say who looked at which patient's genomic
   report.
 
@@ -884,6 +976,8 @@ on Apache Camel in a Docker container.
 | Placer and Filler kept in step without copying documents | Event Messages (Order Created, Accepted, Rejected, Completed), once orders and reports are held in a shared record |
 | Accountability: who sent, received or viewed which patient's data | Wire Tap on every message exchange and API query, recorded as IHE BALP `AuditEvent`s in the Audit Record Repository |
 | Each recipient gets only what it should (information governance, clinical safety) | Message Filter, for example only cancer reports for patients in the GMCR catchment |
+| One secure front door for many APIs | API Gateway: authentication, rate limiting, role-based access (Message Filter) and audit (Wire Tap) |
+| One query across many systems | API Composition, for example NIR across the imaging networks |
 | Low cost of adoption for Trusts | Runs on Health Connect, on site or in the cloud |
 {:.grid}
 
