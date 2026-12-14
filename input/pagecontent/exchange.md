@@ -1,5 +1,5 @@
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 7: The Regional Integration Engine of the Diagnostics Interoperability Handbook, which also gives the business case.
+This page is published from Chapter 4: Health (Diagnostics) Implementation Patterns of the Diagnostics Interoperability Handbook, which also gives the business case.
 Edit the handbook, not this page.
 </div>
 
@@ -511,14 +511,18 @@ In microservices terms this is a [Domain Event](https://microservices.io/pattern
 something that has happened in the business domain, such as a patient being admitted or an order being
 created, published for other systems to react to.
 
-**What an event looks like here.** We view an Event or Domain Event as **event metadata**, the HL7 v2
-`MSH` segment or the FHIR `MessageHeader`, which names the event, its sender and its time, **plus the
-event resource** the event is about. For example:
+**What an event looks like here.** A Domain Event is the **event resource**: the `Encounter`,
+`Patient` or `Task` the event is about. At rest in an API it is just that resource. When it is sent from
+one system to another it gains **event metadata**, the HL7 v2 `MSH` segment or the FHIR
+`MessageHeader`, which names the event, its sender and its time. For example:
 
 - `MessageHeader` + `Encounter`, for patient encounter events (IHE PEM);
 - `MessageHeader` + `Patient`, for patient identity events (IHE PAM and PIX).
 
-HL7 v2 ADT messaging is already event messaging in this form. An `ADT^A01` (admit a patient) is `MSH`,
+Between a system's own internal components the metadata may be dropped, and the event is simply
+written with `PUT`, `POST` or `PATCH`.
+
+HL7 v2 ADT messaging is already event messaging, in its sent form. An `ADT^A01` (admit a patient) is `MSH`,
 naming the trigger event, plus the `PID` and `PV1` segments: the patient and the encounter. Events like
 these carry their own resource, so they don't need a shared record.
 
@@ -540,8 +544,8 @@ happened.
 - **Events, not documents.** The Order Placer writes the order to the shared record and sends **Order
   Created**. The Order Filler reads the order and replies **Order Accepted** or **Order Rejected**. When
   it has written the report to the shared record, it sends **Order Completed**, and the Order Placer
-  reads the report from there. Each event is a `MessageHeader` plus a `Task`, naming the order and its
-  new state, not its contents. The states are the `Task.status` values `requested`, `accepted`,
+  reads the report from there. Each event is the `Task`, sent with a `MessageHeader`, naming the order
+  and its new state, not its contents. The states are the `Task.status` values `requested`, `accepted`,
   `rejected` and `completed`.
 - **A conversation.** The events about one order form a
   [conversation](https://www.enterpriseintegrationpatterns.com/patterns/conversation/index.html), "an exchange of related messages". The Order Placer
@@ -858,8 +862,8 @@ and carries only a reference to the changed resource, so every notification is f
 
 The same approach works with NHS England's other FHIR APIs. MNS also publishes patient events from the
 Personal Demographics Service (PDS), for example a change of GP or a death. The receiver retrieves the
-`Patient` from the PDS FHIR API and, with the event metadata, forms a Domain Event: `MessageHeader` +
-`Patient`, the same shape as an IHE PAM patient event (see
+`Patient` from the PDS FHIR API: the Domain Event is the `Patient`. Sent on to another system with the
+event metadata, it is `MessageHeader` + `Patient`, the same shape as an IHE PAM patient event (see
 [Event Message](#11-event-message-notify-dont-send-the-document)).
 
 #### NHS England Pathology API
