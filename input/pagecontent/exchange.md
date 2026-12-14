@@ -64,7 +64,8 @@ In Domain Driven Design terms a Message Translator is an
 [Anti-Corruption Layer](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer):
 a translating layer at the boundary between two systems, which stops one system's model leaking into
 the other's. Each LIMS keeps its own model, the network keeps the canonical model, and only the
-translator knows both. 
+translator knows both. See
+[Informatics and Implementation Models: a ubiquitous language problem](InformaticsModels.html#a-ubiquitous-language-problem).
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: Steam, diesel and electric](DiagnosticRailNetwork.html#steam-diesel-and-electric)
 

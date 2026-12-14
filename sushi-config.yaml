@@ -154,6 +154,9 @@ pages:
   DiagnosticRailNetwork.md:
     title: "Diagnostic 'Rail' Network"
     generation: markdown
+  InformaticsModels.md:
+    title: Informatics and Implementation Models
+    generation: markdown
   diagnostic-core.md:
     title: Diagnostic Model Overview
     generation: markdown
@@ -368,6 +371,7 @@ menu:
     IHE XDS.b/MHD: StructureDefinition-DocumentReference.html
   Diagnostic Interoperability Handbook:
     Diagnostic 'Rail' Network: DiagnosticRailNetwork.html
+    Informatics and Implementation Models: InformaticsModels.html
     Diagnostic Integration Patterns: exchange.html
     Appendix A - Environments and Testing: testing.html
     Appendix B - FHIR Validation: testing-resources.html
