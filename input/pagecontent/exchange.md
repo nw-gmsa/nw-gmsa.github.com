@@ -60,6 +60,12 @@ converts each system's format into the regional standard, and back again.
 Each laboratory system needs only one translator, written by the people who know that system
 best.
 
+In Domain Driven Design terms a Message Translator is an
+[Anti-Corruption Layer](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer):
+a translating layer at the boundary between two systems, which stops one system's model leaking into
+the other's. Each LIMS keeps its own model, the network keeps the canonical model, and only the
+translator knows both. 
+
 > **Railway analogy:** [Diagnostic 'Rail' Network: Steam, diesel and electric](DiagnosticRailNetwork.html#steam-diesel-and-electric)
 
 #### 3. Dynamic Router: one inbound channel, many destinations
@@ -968,6 +974,10 @@ The integration adaptor is a micro version of the RIE for NHS Trusts. It does tw
 systems can't: it translates the Trust's HL7 v2 to and from FHIR, and it handles the
 [MNS](#mns-push-the-notification-pull-the-data) pattern, taking the notification and pulling the event
 and the data. The Trust's EPR, EDMS and TIE carry on with HL7 v2.
+
+In Domain Driven Design terms the adaptor is the Trust's
+[Anti-Corruption Layer](#2-message-translator-any-format-in-the-regional-standard-out): the Trust's
+systems keep their own model, and the adaptor alone translates between it and the network's.
 
 <img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-trust.svg" alt="Integration adaptor use case"/>
 <br clear="all"/>
