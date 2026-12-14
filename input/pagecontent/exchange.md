@@ -1,5 +1,5 @@
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 4: Health (Diagnostics) Implementation Patterns of the Diagnostics Interoperability Handbook, which also gives the business case.
+This page is published from Chapter 5: Health (Diagnostics) Implementation Patterns of the Diagnostics Interoperability Handbook, which also gives the business case.
 Edit the handbook, not this page.
 </div>
 
