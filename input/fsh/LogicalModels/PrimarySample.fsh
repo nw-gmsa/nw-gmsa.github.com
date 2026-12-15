@@ -189,7 +189,7 @@ Title:          "HL7 v2 SPM (indicative)"
 
 Mapping:        PrimarySample-CancerPathologyReport
 Source:         PrimarySampleModel
-Target:         "https://fhir.nwgenomics.nhs.uk/CancerPathologyReport/StructureDefinition/PathologyReport"
+Target:         "https://kevinmayfield.github.io/CancerPathologyReport/en/StructureDefinition-PathologyReport.html"
 Id:             cancer-pathology-report
 Title:          "Cancer Pathology Report (COSD Pathology)"
 * collectedDate -> "specimen.collectionDate (pCR1010)"

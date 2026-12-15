@@ -41,6 +41,8 @@ The order and the report are described in more detail in:
 From a high-level perspective, the process is shown below:
 Where the `Order Placer` sends the **Laboratory Order** to the `Order Filler`, the lab performs the test and then sends the **Laboratory Report** back to the `Order Placer`. However, variations can exist such as the order is updated or the order is entered directly on the `Order Filler` system (these are currently out of scope).
 
+The same process is defined as a FHIR workflow definition: [PlanDefinition: Laboratory Order and Report (LAB-1 and LAB-3)](PlanDefinition-LaboratoryOrderAndReport.html).
+
 ```mermaid
 sequenceDiagram
     participant clinician as Order Placer<br/>Clinician (EHR)
