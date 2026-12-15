@@ -17,7 +17,8 @@
     </bpmn:laneSet>
     <bpmn:startEvent id="start"/>
     <bpmn:userTask id="complete-order-form" name="Complete the order entry form"><bpmn:documentation>The clinician selects and completes the order entry form; the form is pre-populated from the EPR.</bpmn:documentation></bpmn:userTask>
-    <bpmn:serviceTask id="send-order" name="Send the laboratory order (LAB-1)"><bpmn:documentation>The form data is extracted and the order is sent to the Order Filler as HL7 v2 OML_O21 or a FHIR Message O21.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:serviceTask id="send-order" name="Send the laboratory order (LAB-1)"><bpmn:documentation>The form data is extracted and the order is sent to the Order Filler as HL7 v2 OML_O21 or a FHIR Message O21.</bpmn:documentation><bpmn:dataOutputAssociation id="send-order_persists_0"><bpmn:targetRef>send-order_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="send-order_store_0" name="Order repository (Order Placer)"/>
     <bpmn:intermediateThrowEvent id="send-order_signal" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateThrowEvent>
     <bpmn:userTask id="collect-specimen" name="Collect the specimen"><bpmn:documentation>The clinician or nurse collects the specimen, labelled with the order.</bpmn:documentation></bpmn:userTask>
     <bpmn:intermediateThrowEvent id="collect-specimen_signal" name="S39 Specimen collected"><bpmn:signalEventDefinition signalRef="Signal_S39_Specimen_collected"/></bpmn:intermediateThrowEvent>
@@ -28,7 +29,8 @@
     <bpmn:dataStoreReference id="accept-order_store_0" name="Order repository (Order Filler)"/>
     <bpmn:intermediateThrowEvent id="accept-order_signal" name="Acknowledgement"><bpmn:messageEventDefinition messageRef="Message_Acknowledgement"/></bpmn:intermediateThrowEvent>
     <bpmn:serviceTask id="perform-test" name="Perform the test"><bpmn:documentation>The laboratory receives the specimen and performs the test.</bpmn:documentation></bpmn:serviceTask>
-    <bpmn:userTask id="write-report" name="Write the report"><bpmn:documentation>The laboratory writes the report. A preliminary report may be sent before the final, attested report.</bpmn:documentation></bpmn:userTask>
+    <bpmn:userTask id="write-report" name="Write the report"><bpmn:documentation>The laboratory writes the report. A preliminary report may be sent before the final, attested report.</bpmn:documentation><bpmn:dataOutputAssociation id="write-report_persists_0"><bpmn:targetRef>write-report_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
+    <bpmn:dataStoreReference id="write-report_store_0" name="Report repository (Order Filler)"/>
     <bpmn:serviceTask id="lab-3" name="Laboratory Report (LAB-3)"><bpmn:documentation>The Order Filler sends the report to the Order Placer as HL7 v2 ORU_R01 or a FHIR Message R01, quoting the Order Placer Number.</bpmn:documentation></bpmn:serviceTask>
     <bpmn:intermediateThrowEvent id="lab-3_signal" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateCatchEvent id="close-loop_wait" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateCatchEvent>
@@ -63,6 +65,8 @@
     <bpmndi:BPMNShape id="complete-order-form_di" bpmnElement="complete-order-form"><dc:Bounds x="240" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="send-order_di" bpmnElement="send-order"><dc:Bounds x="460" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="send-order_signal_di" bpmnElement="send-order_signal"><dc:Bounds x="598" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="send-order_store_0_di" bpmnElement="send-order_store_0"><dc:Bounds x="500.0" y="119.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="send-order_persists_0_di" bpmnElement="send-order_persists_0"><di:waypoint x="525.0" y="105.0"/><di:waypoint x="525.0" y="119.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="collect-specimen_di" bpmnElement="collect-specimen"><dc:Bounds x="460" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="collect-specimen_signal_di" bpmnElement="collect-specimen_signal"><dc:Bounds x="598" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="ship-specimen_di" bpmnElement="ship-specimen"><dc:Bounds x="680" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
@@ -74,6 +78,8 @@
     <bpmndi:BPMNEdge id="accept-order_persists_0_di" bpmnElement="accept-order_persists_0"><di:waypoint x="965.0" y="405.0"/><di:waypoint x="965.0" y="419.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="perform-test_di" bpmnElement="perform-test"><dc:Bounds x="1120" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="write-report_di" bpmnElement="write-report"><dc:Bounds x="1340" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="write-report_store_0_di" bpmnElement="write-report_store_0"><dc:Bounds x="1380.0" y="419.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="write-report_persists_0_di" bpmnElement="write-report_persists_0"><di:waypoint x="1405.0" y="405.0"/><di:waypoint x="1405.0" y="419.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="lab-3_di" bpmnElement="lab-3"><dc:Bounds x="1560" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-3_signal_di" bpmnElement="lab-3_signal"><dc:Bounds x="1698" y="357.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="close-loop_di" bpmnElement="close-loop"><dc:Bounds x="1780" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>

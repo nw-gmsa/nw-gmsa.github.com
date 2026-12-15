@@ -15,20 +15,24 @@
       <bpmn:lane id="Lane_2" name="Subcontractor"><bpmn:flowNodeRef>subcontractor-test_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>subcontractor-test</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-36</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-36_signal</bpmn:flowNodeRef></bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="start"/>
-    <bpmn:serviceTask id="lab-1" name="Laboratory Order (LAB-1)"><bpmn:documentation>The Order Placer orders a test, such as a biopsy, from the first laboratory (for example pathology), which gives it its Filler Order Number.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:serviceTask id="lab-1" name="Laboratory Order (LAB-1)"><bpmn:documentation>The Order Placer orders a test, such as a biopsy, from the first laboratory (for example pathology), which gives it its Filler Order Number.</bpmn:documentation><bpmn:dataOutputAssociation id="lab-1_persists_0"><bpmn:targetRef>lab-1_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="lab-1_store_0" name="Order repository (Order Placer)"/>
     <bpmn:intermediateThrowEvent id="lab-1_signal" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateCatchEvent id="requestor-test_wait" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateCatchEvent>
     <bpmn:serviceTask id="requestor-test" name="Perform the test"><bpmn:documentation>The first laboratory performs its test. The result needs following up, for example with a genomic panel.</bpmn:documentation><bpmn:dataOutputAssociation id="requestor-test_persists_0"><bpmn:targetRef>requestor-test_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
     <bpmn:dataStoreReference id="requestor-test_store_0" name="Order repository (Requestor)"/>
-    <bpmn:serviceTask id="lab-3-first" name="Laboratory Report (LAB-3)"><bpmn:documentation>The first laboratory reports its own result to the Order Placer.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:serviceTask id="lab-3-first" name="Laboratory Report (LAB-3)"><bpmn:documentation>The first laboratory reports its own result to the Order Placer.</bpmn:documentation><bpmn:dataOutputAssociation id="lab-3-first_persists_0"><bpmn:targetRef>lab-3-first_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="lab-3-first_store_0" name="Report repository (Requestor)"/>
     <bpmn:intermediateThrowEvent id="lab-3-first_signal" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:serviceTask id="lab-35" name="Reflex order (LAB-35)"><bpmn:documentation>The first laboratory, now acting as Order Placer, sends the reflex order to the second laboratory: a
 ServiceRequest with intent reflex-order, based on the original order (ServiceRequest.basedOn) and
-quoting the first laboratory&#x27;s Filler Order Number. The specimen is shipped with it.</bpmn:documentation></bpmn:serviceTask>
+quoting the first laboratory&#x27;s Filler Order Number. The specimen is shipped with it.</bpmn:documentation><bpmn:dataOutputAssociation id="lab-35_persists_0"><bpmn:targetRef>lab-35_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="lab-35_store_0" name="Order repository (Requestor)"/>
     <bpmn:intermediateThrowEvent id="lab-35_signal" name="Reflex order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Reflex_order_message_O21"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateCatchEvent id="subcontractor-test_wait" name="Reflex order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Reflex_order_message_O21"/></bpmn:intermediateCatchEvent>
-    <bpmn:serviceTask id="subcontractor-test" name="Perform the reflex test and write the report"><bpmn:dataOutputAssociation id="subcontractor-test_persists_0"><bpmn:targetRef>subcontractor-test_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:serviceTask id="subcontractor-test" name="Perform the reflex test and write the report"><bpmn:dataOutputAssociation id="subcontractor-test_persists_0"><bpmn:targetRef>subcontractor-test_store_0</bpmn:targetRef></bpmn:dataOutputAssociation><bpmn:dataOutputAssociation id="subcontractor-test_persists_1"><bpmn:targetRef>subcontractor-test_store_1</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
     <bpmn:dataStoreReference id="subcontractor-test_store_0" name="Order repository (Subcontractor)"/>
+    <bpmn:dataStoreReference id="subcontractor-test_store_1" name="Report repository (Subcontractor)"/>
     <bpmn:serviceTask id="lab-36" name="Reflex report (LAB-36)"><bpmn:documentation>The second laboratory returns its report to the first laboratory, quoting the first laboratory&#x27;s Filler Order Number.</bpmn:documentation></bpmn:serviceTask>
     <bpmn:intermediateThrowEvent id="lab-36_signal" name="Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateCatchEvent id="lab-3-reflex_wait" name="Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Report_message_R01"/></bpmn:intermediateCatchEvent>
@@ -66,18 +70,26 @@ quoting the first laboratory&#x27;s Filler Order Number. The specimen is shipped
     <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-1_di" bpmnElement="lab-1"><dc:Bounds x="240" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-1_signal_di" bpmnElement="lab-1_signal"><dc:Bounds x="378" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-1_store_0_di" bpmnElement="lab-1_store_0"><dc:Bounds x="280.0" y="119.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="lab-1_persists_0_di" bpmnElement="lab-1_persists_0"><di:waypoint x="305.0" y="105.0"/><di:waypoint x="305.0" y="119.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="requestor-test_di" bpmnElement="requestor-test"><dc:Bounds x="460" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="requestor-test_wait_di" bpmnElement="requestor-test_wait"><dc:Bounds x="416" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="requestor-test_store_0_di" bpmnElement="requestor-test_store_0"><dc:Bounds x="500.0" y="269.0" width="50" height="50"/></bpmndi:BPMNShape>
     <bpmndi:BPMNEdge id="requestor-test_persists_0_di" bpmnElement="requestor-test_persists_0"><di:waypoint x="525.0" y="255.0"/><di:waypoint x="525.0" y="269.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="lab-3-first_di" bpmnElement="lab-3-first"><dc:Bounds x="680" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-3-first_signal_di" bpmnElement="lab-3-first_signal"><dc:Bounds x="818" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-3-first_store_0_di" bpmnElement="lab-3-first_store_0"><dc:Bounds x="720.0" y="269.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="lab-3-first_persists_0_di" bpmnElement="lab-3-first_persists_0"><di:waypoint x="745.0" y="255.0"/><di:waypoint x="745.0" y="269.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="lab-35_di" bpmnElement="lab-35"><dc:Bounds x="900" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-35_signal_di" bpmnElement="lab-35_signal"><dc:Bounds x="1038" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-35_store_0_di" bpmnElement="lab-35_store_0"><dc:Bounds x="940.0" y="269.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="lab-35_persists_0_di" bpmnElement="lab-35_persists_0"><di:waypoint x="965.0" y="255.0"/><di:waypoint x="965.0" y="269.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="subcontractor-test_di" bpmnElement="subcontractor-test"><dc:Bounds x="1120" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="subcontractor-test_wait_di" bpmnElement="subcontractor-test_wait"><dc:Bounds x="1076" y="357.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="subcontractor-test_store_0_di" bpmnElement="subcontractor-test_store_0"><dc:Bounds x="1160.0" y="419.0" width="50" height="50"/></bpmndi:BPMNShape>
     <bpmndi:BPMNEdge id="subcontractor-test_persists_0_di" bpmnElement="subcontractor-test_persists_0"><di:waypoint x="1185.0" y="405.0"/><di:waypoint x="1185.0" y="419.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="subcontractor-test_store_1_di" bpmnElement="subcontractor-test_store_1"><dc:Bounds x="1160.0" y="419.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="subcontractor-test_persists_1_di" bpmnElement="subcontractor-test_persists_1"><di:waypoint x="1185.0" y="405.0"/><di:waypoint x="1185.0" y="419.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="lab-36_di" bpmnElement="lab-36"><dc:Bounds x="1340" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-36_signal_di" bpmnElement="lab-36_signal"><dc:Bounds x="1478" y="357.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-3-reflex_di" bpmnElement="lab-3-reflex"><dc:Bounds x="1560" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>

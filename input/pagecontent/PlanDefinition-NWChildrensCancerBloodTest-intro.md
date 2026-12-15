@@ -27,7 +27,8 @@ laboratory order or R01 report), hollow where an action waits for one. **Signals
 are BPMN signal events, drawn as a triangle: filled where an action emits one (its HL7 Table 0003 code in
 `action.code`, such as S39, and the resource it changes in `action.output`), hollow where an action waits
 for one. What an action waits for is a `named-event` `action.trigger`: a message by its MessageDefinition
-label, or a signal. A **data store** (a cylinder) shows where a received order (LAB-1, LAB-35) or report
-(LAB-3, LAB-36) is persisted: the receiving action writes it to its own Order or Report repository, recorded
-as `action.output` ServiceRequest or DiagnosticReport. Download [PlanDefinition-NWChildrensCancerBloodTest.bpmn](PlanDefinition-NWChildrensCancerBloodTest.bpmn)
+label, or a signal. A **data store** (a cylinder) shows where an order or report is persisted. Both ends keep a copy in
+their own repository: the sender and the receiver of an order (LAB-1, LAB-35), and the laboratory that
+creates a report and its receiver (LAB-3, LAB-36). This is recorded as `action.output` ServiceRequest (the
+Order) or DiagnosticReport (the Report). Download [PlanDefinition-NWChildrensCancerBloodTest.bpmn](PlanDefinition-NWChildrensCancerBloodTest.bpmn)
 to open it in a BPMN tool, such as bpmn.io or Camunda Modeler.

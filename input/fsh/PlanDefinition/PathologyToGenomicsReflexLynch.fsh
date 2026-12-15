@@ -132,9 +132,10 @@ test: a new order, not a reflex. Today the step from pathology to genomics is la
 // Signals and messages (Chapter 9). A signal an action emits is its HL7 Table 0003 specimen event
 // (action.code), with the resource it changes (action.output). A message an action sends is the
 // MessageDefinition it depends on. A named-event trigger is what an action waits for: a signal, or a
-// message named by its MessageDefinition label. The action receiving an order (LAB-1, LAB-35) or a
-// report (LAB-3, LAB-36) persists it to its own repository: action.output ServiceRequest (the Order) or
-// DiagnosticReport (the Report)
+// message named by its MessageDefinition label. Both ends keep a copy in their own repository: the
+// sender and the receiver of an order (LAB-1, LAB-35) persist the Order, and the laboratory that
+// creates a report persists it, as does the receiver of a report (LAB-3, LAB-36). This is
+// action.output ServiceRequest (the Order) or DiagnosticReport (the Report)
 * action[1].trigger[+].type = #named-event
 * action[1].trigger[=].name = "Laboratory Order message (O21)"
 * action[1].output[+].type = #ServiceRequest
@@ -153,3 +154,7 @@ test: a new order, not a reflex. Today the step from pathology to genomics is la
 * action[9].trigger[+].type = #named-event
 * action[9].trigger[=].name = "Laboratory Report message (R01)"
 * action[9].output[+].type = #DiagnosticReport
+* action[0].output[+].type = #ServiceRequest
+* action[2].output[+].type = #DiagnosticReport
+* action[4].output[+].type = #ServiceRequest
+* action[7].output[+].type = #DiagnosticReport

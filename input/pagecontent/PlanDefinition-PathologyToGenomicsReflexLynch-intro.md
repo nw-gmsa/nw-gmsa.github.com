@@ -34,7 +34,9 @@ envelope: filled where an action sends a message (the MessageDefinition it depen
 laboratory order or R01 report), hollow where an action waits for one. **Signals**, the specimen events,
 are BPMN signal events, drawn as a triangle: filled where an action emits one (its HL7 Table 0003 code in
 `action.code`, such as S41, and the resource it changes in `action.output`), hollow where an action waits
-for one. A **data store** (a cylinder) shows where a received order or report is persisted, recorded as
-`action.output` ServiceRequest or DiagnosticReport. Download
+for one. A **data store** (a cylinder) shows where an order or report is persisted. Both ends keep a copy in
+their own repository: the sender and the receiver of an order (LAB-1, LAB-35), and the laboratory that
+creates a report and its receiver (LAB-3, LAB-36). This is recorded as `action.output` ServiceRequest (the
+Order) or DiagnosticReport (the Report). Download
 [PlanDefinition-PathologyToGenomicsReflexLynch.bpmn](PlanDefinition-PathologyToGenomicsReflexLynch.bpmn)
 to open it in a BPMN tool, such as bpmn.io or Camunda Modeler.

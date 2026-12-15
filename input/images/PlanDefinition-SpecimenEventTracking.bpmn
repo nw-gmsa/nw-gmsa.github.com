@@ -19,7 +19,8 @@
       <bpmn:lane id="Lane_4" name="Specimen Event Tracker"><bpmn:flowNodeRef>track-specimen_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>track-specimen</bpmn:flowNodeRef><bpmn:flowNodeRef>end</bpmn:flowNodeRef></bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="start"/>
-    <bpmn:serviceTask id="create-request" name="Create the test request (LAB-1)"><bpmn:documentation>The Order Placer creates the test request. It may be sent electronically ahead of the specimen, or printed and sent with it.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:serviceTask id="create-request" name="Create the test request (LAB-1)"><bpmn:documentation>The Order Placer creates the test request. It may be sent electronically ahead of the specimen, or printed and sent with it.</bpmn:documentation><bpmn:dataOutputAssociation id="create-request_persists_0"><bpmn:targetRef>create-request_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="create-request_store_0" name="Order repository (Order Placer)"/>
     <bpmn:intermediateThrowEvent id="create-request_signal" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateThrowEvent>
     <bpmn:userTask id="collect-specimen" name="Collect the specimen (S39)"><bpmn:documentation>The specimen is collected into a labelled container (a GS1 GIAI per specimen carrier). Specimen event S39, specimen collection successful (S40 if unsuccessful), sent on LAB-40.</bpmn:documentation></bpmn:userTask>
     <bpmn:intermediateThrowEvent id="collect-specimen_signal" name="S39 Specimen collected"><bpmn:signalEventDefinition signalRef="Signal_S39_Specimen_collected"/></bpmn:intermediateThrowEvent>
@@ -58,6 +59,8 @@
     <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="create-request_di" bpmnElement="create-request"><dc:Bounds x="240" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="create-request_signal_di" bpmnElement="create-request_signal"><dc:Bounds x="378" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="create-request_store_0_di" bpmnElement="create-request_store_0"><dc:Bounds x="280.0" y="119.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="create-request_persists_0_di" bpmnElement="create-request_persists_0"><di:waypoint x="305.0" y="105.0"/><di:waypoint x="305.0" y="119.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="collect-specimen_di" bpmnElement="collect-specimen"><dc:Bounds x="460" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="collect-specimen_signal_di" bpmnElement="collect-specimen_signal"><dc:Bounds x="598" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="ship-specimen_di" bpmnElement="ship-specimen"><dc:Bounds x="680" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>

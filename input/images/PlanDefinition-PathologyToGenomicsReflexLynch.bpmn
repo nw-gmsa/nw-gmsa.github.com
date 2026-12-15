@@ -16,24 +16,28 @@
       <bpmn:lane id="Lane_2" name="Genomics"><bpmn:flowNodeRef>genomic-test_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>genomic-test</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-36</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-36_signal</bpmn:flowNodeRef></bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="start"/>
-    <bpmn:serviceTask id="lab-1" name="Order pathology (LAB-1)"><bpmn:documentation>The clinician orders pathology on a biopsy or resection, and the specimen is sent to pathology.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:serviceTask id="lab-1" name="Order pathology (LAB-1)"><bpmn:documentation>The clinician orders pathology on a biopsy or resection, and the specimen is sent to pathology.</bpmn:documentation><bpmn:dataOutputAssociation id="lab-1_persists_0"><bpmn:targetRef>lab-1_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="lab-1_store_0" name="Order repository (Clinician)"/>
     <bpmn:intermediateThrowEvent id="lab-1_signal" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateCatchEvent id="pathology-test_wait" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateCatchEvent>
     <bpmn:userTask id="pathology-test" name="Confirm cancer; MMR IHC / MSI"><bpmn:documentation>Pathology confirms colorectal cancer and screens the tumour for mismatch repair deficiency, by immunohistochemistry (IHC) for the MMR proteins or microsatellite instability (MSI) testing.</bpmn:documentation><bpmn:dataOutputAssociation id="pathology-test_persists_0"><bpmn:targetRef>pathology-test_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
     <bpmn:dataStoreReference id="pathology-test_store_0" name="Order repository (Pathology)"/>
-    <bpmn:serviceTask id="lab-3-pathology" name="Send the pathology report (LAB-3)"></bpmn:serviceTask>
+    <bpmn:serviceTask id="lab-3-pathology" name="Send the pathology report (LAB-3)"><bpmn:dataOutputAssociation id="lab-3-pathology_persists_0"><bpmn:targetRef>lab-3-pathology_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="lab-3-pathology_store_0" name="Report repository (Pathology)"/>
     <bpmn:intermediateThrowEvent id="lab-3-pathology_signal" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateCatchEvent id="pathology-report-received_wait" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateCatchEvent>
     <bpmn:serviceTask id="pathology-report-received" name="Pathology report received"><bpmn:documentation>The clinician&#x27;s EPR files the pathology report against the original order.</bpmn:documentation><bpmn:dataOutputAssociation id="pathology-report-received_persists_0"><bpmn:targetRef>pathology-report-received_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
     <bpmn:dataStoreReference id="pathology-report-received_store_0" name="Report repository (Clinician)"/>
-    <bpmn:serviceTask id="lab-35" name="Reflex order: BRAF / MLH1 methylation (LAB-35)"><bpmn:documentation>If the tumour is MMR deficient, pathology, as Requestor, sends a reflex order to genomics, with the pathology report as a prior result so genomics can identify the original order placer.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:serviceTask id="lab-35" name="Reflex order: BRAF / MLH1 methylation (LAB-35)"><bpmn:documentation>If the tumour is MMR deficient, pathology, as Requestor, sends a reflex order to genomics, with the pathology report as a prior result so genomics can identify the original order placer.</bpmn:documentation><bpmn:dataOutputAssociation id="lab-35_persists_0"><bpmn:targetRef>lab-35_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="lab-35_store_0" name="Order repository (Pathology)"/>
     <bpmn:intermediateThrowEvent id="lab-35_signal" name="Reflex order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Reflex_order_message_O21"/></bpmn:intermediateThrowEvent>
     <bpmn:userTask id="send-block" name="Send the tumour block (S41)"><bpmn:documentation>The tumour block is sent from pathology to genomics: no new specimen is collected.</bpmn:documentation></bpmn:userTask>
     <bpmn:intermediateThrowEvent id="send-block_signal" name="S41 Specimen departed"><bpmn:signalEventDefinition signalRef="Signal_S41_Specimen_departed"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateCatchEvent id="genomic-test_wait" name="Reflex order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Reflex_order_message_O21"/></bpmn:intermediateCatchEvent>
     <bpmn:userTask id="genomic-test" name="BRAF / MLH1 methylation"><bpmn:documentation>Genomics tests the tumour block: BRAF in MLH1-deficient cancers, and MLH1 promoter hypermethylation in BRAF-negative cancers, to separate inherited Lynch syndrome from a change found only in the tumour.</bpmn:documentation><bpmn:dataOutputAssociation id="genomic-test_persists_0"><bpmn:targetRef>genomic-test_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
     <bpmn:dataStoreReference id="genomic-test_store_0" name="Order repository (Genomics)"/>
-    <bpmn:serviceTask id="lab-36" name="Genomic report (LAB-36)"></bpmn:serviceTask>
+    <bpmn:serviceTask id="lab-36" name="Genomic report (LAB-36)"><bpmn:dataOutputAssociation id="lab-36_persists_0"><bpmn:targetRef>lab-36_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="lab-36_store_0" name="Report repository (Genomics)"/>
     <bpmn:intermediateThrowEvent id="lab-36_signal" name="Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateCatchEvent id="lab-3-genomic_wait" name="Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Report_message_R01"/></bpmn:intermediateCatchEvent>
     <bpmn:serviceTask id="lab-3-genomic" name="Send the genomic report (LAB-3)"><bpmn:documentation>Pathology passes the genomic report on to the clinician. Whether genomics should also report to the clinician directly is an open question.</bpmn:documentation><bpmn:dataOutputAssociation id="lab-3-genomic_persists_0"><bpmn:targetRef>lab-3-genomic_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
@@ -77,18 +81,24 @@
     <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-1_di" bpmnElement="lab-1"><dc:Bounds x="240" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-1_signal_di" bpmnElement="lab-1_signal"><dc:Bounds x="378" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-1_store_0_di" bpmnElement="lab-1_store_0"><dc:Bounds x="280.0" y="119.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="lab-1_persists_0_di" bpmnElement="lab-1_persists_0"><di:waypoint x="305.0" y="105.0"/><di:waypoint x="305.0" y="119.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="pathology-test_di" bpmnElement="pathology-test"><dc:Bounds x="460" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="pathology-test_wait_di" bpmnElement="pathology-test_wait"><dc:Bounds x="416" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="pathology-test_store_0_di" bpmnElement="pathology-test_store_0"><dc:Bounds x="500.0" y="269.0" width="50" height="50"/></bpmndi:BPMNShape>
     <bpmndi:BPMNEdge id="pathology-test_persists_0_di" bpmnElement="pathology-test_persists_0"><di:waypoint x="525.0" y="255.0"/><di:waypoint x="525.0" y="269.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="lab-3-pathology_di" bpmnElement="lab-3-pathology"><dc:Bounds x="680" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-3-pathology_signal_di" bpmnElement="lab-3-pathology_signal"><dc:Bounds x="818" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-3-pathology_store_0_di" bpmnElement="lab-3-pathology_store_0"><dc:Bounds x="720.0" y="269.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="lab-3-pathology_persists_0_di" bpmnElement="lab-3-pathology_persists_0"><di:waypoint x="745.0" y="255.0"/><di:waypoint x="745.0" y="269.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="pathology-report-received_di" bpmnElement="pathology-report-received"><dc:Bounds x="900" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="pathology-report-received_wait_di" bpmnElement="pathology-report-received_wait"><dc:Bounds x="856" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="pathology-report-received_store_0_di" bpmnElement="pathology-report-received_store_0"><dc:Bounds x="940.0" y="119.0" width="50" height="50"/></bpmndi:BPMNShape>
     <bpmndi:BPMNEdge id="pathology-report-received_persists_0_di" bpmnElement="pathology-report-received_persists_0"><di:waypoint x="965.0" y="105.0"/><di:waypoint x="965.0" y="119.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="lab-35_di" bpmnElement="lab-35"><dc:Bounds x="900" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-35_signal_di" bpmnElement="lab-35_signal"><dc:Bounds x="1038" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-35_store_0_di" bpmnElement="lab-35_store_0"><dc:Bounds x="940.0" y="269.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="lab-35_persists_0_di" bpmnElement="lab-35_persists_0"><di:waypoint x="965.0" y="255.0"/><di:waypoint x="965.0" y="269.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="send-block_di" bpmnElement="send-block"><dc:Bounds x="1120" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="send-block_signal_di" bpmnElement="send-block_signal"><dc:Bounds x="1258" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="genomic-test_di" bpmnElement="genomic-test"><dc:Bounds x="1340" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
@@ -97,6 +107,8 @@
     <bpmndi:BPMNEdge id="genomic-test_persists_0_di" bpmnElement="genomic-test_persists_0"><di:waypoint x="1405.0" y="405.0"/><di:waypoint x="1405.0" y="419.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="lab-36_di" bpmnElement="lab-36"><dc:Bounds x="1560" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-36_signal_di" bpmnElement="lab-36_signal"><dc:Bounds x="1698" y="357.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-36_store_0_di" bpmnElement="lab-36_store_0"><dc:Bounds x="1600.0" y="419.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="lab-36_persists_0_di" bpmnElement="lab-36_persists_0"><di:waypoint x="1625.0" y="405.0"/><di:waypoint x="1625.0" y="419.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNShape id="lab-3-genomic_di" bpmnElement="lab-3-genomic"><dc:Bounds x="1780" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-3-genomic_wait_di" bpmnElement="lab-3-genomic_wait"><dc:Bounds x="1736" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="lab-3-genomic_signal_di" bpmnElement="lab-3-genomic_signal"><dc:Bounds x="1918" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>

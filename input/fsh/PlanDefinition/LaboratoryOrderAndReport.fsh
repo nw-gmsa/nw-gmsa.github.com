@@ -119,9 +119,10 @@ of scope.
 // Signals and messages (Chapter 9). A signal an action emits is its HL7 Table 0003 specimen event
 // (action.code), with the resource it changes (action.output). A message an action sends is the
 // MessageDefinition it depends on. A named-event trigger is what an action waits for: a signal, or a
-// message named by its MessageDefinition label. The action receiving an order (LAB-1, LAB-35) or a
-// report (LAB-3, LAB-36) persists it to its own repository: action.output ServiceRequest (the Order) or
-// DiagnosticReport (the Report)
+// message named by its MessageDefinition label. Both ends keep a copy in their own repository: the
+// sender and the receiver of an order (LAB-1, LAB-35) persist the Order, and the laboratory that
+// creates a report persists it, as does the receiver of a report (LAB-3, LAB-36). This is
+// action.output ServiceRequest (the Order) or DiagnosticReport (the Report)
 * action[0].action[2].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#S39
 * action[0].action[2].code[=].text = "Specimen collected"
 * action[0].action[2].output[+].type = #Specimen
@@ -134,3 +135,5 @@ of scope.
 * action[5].trigger[=].name = "Laboratory Report message (R01)"
 * action[1].output[+].type = #ServiceRequest
 * action[5].output[+].type = #DiagnosticReport
+* action[0].action[1].output[+].type = #ServiceRequest
+* action[3].output[+].type = #DiagnosticReport
