@@ -194,7 +194,7 @@ We aren't starting from nothing. Some of the network is already in place.
 
 **The national ticket office.** NHS England's Genomic Order Management Service is an online system for ordering genomic tests, rather like booking a through ticket. It isn't connected to our network yet, but we've already shown that its orders can be converted into our HL7 v2 messages and passed to a lab. When it connects, the track should fit.
 
-> **See also:** [Diagnostic Integration Patterns: the Messaging Bridge between regional engines](exchange.html#9-messaging-bridge-joining-two-integration-engines)
+> **See also:** [Diagnostic Integration Patterns: the Messaging Bridge between regional engines](exchange.html#9-messaging-bridge-joining-two-integration-engines) · [Diagnostic Integration Patterns: GOMS, national order entry](exchange.html#goms-national-order-entry)
 
 #### Private owners, public rules
 
@@ -280,7 +280,7 @@ So the running line carries the original traffic, and the yards receive copies. 
 
 Regional workflow networks like this sit outside the scope of the UGR and the Single Patient Record. Someone else has to build them.
 
-> **See also:** [Diagnostic Integration Patterns: the Single Patient Record (UGR)](exchange.html#single-patient-record-ugr)
+> **See also:** [Diagnostic Integration Patterns: the Single Patient Record (UGR)](exchange.html#single-patient-record-ugr) · [Diagnostic Integration Patterns: the Single Patient Record (UGR)](exchange.html#single-patient-record-ugr)
 
 #### Emergency nationalisation of the network: COVID-19
 

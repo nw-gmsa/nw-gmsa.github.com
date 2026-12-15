@@ -372,6 +372,29 @@ systems, to repositories of compositions, to open host services on the read side
 these terms are from Evans' original book: domain events were added to DDD later, and CQRS and Event
 Sourcing grew up alongside it. They are widely treated as part of the DDD toolkit.
 
+#### A delivery path
+
+Looking back, the work fell into three stages, each building on the one
+before and none needing the Trusts to change first:
+
+1. **Align the model with the EU Laboratory Report, plus workflow.** From the early stages the canonical model followed HL7 Europe Core and the EU Laboratory Report for its semantics. What we added was the workflow modelling those models leave out: the IHE LTW loops and the identifiers that close them. That model was carried in HL7 v2, because that is what the Trusts and laboratories already used.
+2. **Populate a FHIR repository, and gain the EU Health Data API.** Wiretapping the HL7 v2 flows into an off-the-shelf FHIR repository assembled the aggregate ([the general pattern](exchange.html#the-general-pattern)), and its FHIR RESTful API brought us into line with the Euridice EU Health Data API without changing any endpoint. The EU Laboratory Report then becomes an output of that aggregate.
+3. **Use the API to move to FHIR Workflow, and eventually replace HL7 v2.** Once orders and reports are available through the API, FHIR Workflow can be introduced alongside HL7 v2, one Trust or one interaction at a time, using the options in
+*FHIR Workflow alongside IHE LTW* (Diagnostics Interoperability Handbook). As more Order Placers and Order Fillers move over, HL7 v2 can be retired interaction by interaction rather than in a single switch-over.
+
+```mermaid
+flowchart LR
+    S1["1. Canonical model<br/>EU Laboratory Report<br/>+ IHE LTW workflow<br/>(carried in HL7 v2)"]
+    S2["2. FHIR repository<br/>aggregate<br/>EU Health Data API"]
+    S3["3. FHIR Workflow<br/>alongside HL7 v2,<br/>then replacing it"]
+    S1 --> S2 --> S3
+```
+
+At each stage the canonical model and the identifiers stay the same; what
+changes is how the data is carried and who maintains the `Task`. That is why
+the order matters. Starting with the workflow and a model aligned to the EU
+semantics meant the later stages could follow without remodelling.
+
 #### Messaging model
 
 <img style="float:none;display:block;max-width:100%;padding:3px;" src="informatics-messaging-model.svg" alt="Messaging model: command and document messages"/>
