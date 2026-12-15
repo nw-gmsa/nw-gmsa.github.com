@@ -98,6 +98,9 @@ across collecting, shipping, receiving and accepting a specimen. This would be t
 natural specification to formalise the manual steps above, were this process ever
 automated - not adopted here.
 
+The process, with the SET event for each step, is defined as a FHIR workflow definition:
+[PlanDefinition: Specimen Transportation and Management (IHE SET)](PlanDefinition-SpecimenEventTracking.html).
+
 ### Barcoding (GS1 UK Healthcare)
 
 [GS1 UK Healthcare](https://www.gs1uk.org/industries/healthcare) publishes UK
