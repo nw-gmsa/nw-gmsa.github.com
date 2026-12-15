@@ -137,7 +137,7 @@ Health standards already work this way:
 - **IHE** splits health into domains, each with its own technical framework: IT Infrastructure (ITI),
   Pathology and Laboratory Medicine (PaLM), Radiology (RAD), Patient Care Coordination (PCC) and others.
   Within PaLM, each loop of the
-  Laboratory Testing Workflow is a bounded context of its own.
+  [Laboratory Testing Workflow](ProcessModels.html#bounded-contexts) is a bounded context of its own.
 - **HL7 v2** follows the same splits, in chapters: patient administration (ADT), orders, observation
   reporting, master files, and medical records and documents (MDM).
 - **Compositions** tend to follow them too: a laboratory report, an imaging report and a discharge summary
@@ -157,7 +157,8 @@ each with its own models and standards:
 
 Laboratory informatics, bioinformatics and imaging informatics belong together as **diagnostic
 informatics**. They share a common data model, for orders, specimens, results and reports, and a common
-process model: orders go out and reports come back. Clinical informatics sends the orders and receives the reports, and
+process model: orders go out and reports come back (see [Process Models](ProcessModels.html) and
+the Diagnostics Interoperability Handbook). Clinical informatics sends the orders and receives the reports, and
 health data science works from copies.
 
 <img style="float:none;display:block;max-width:100%;padding:3px;" src="informatics-groupings.svg" alt="Health informatics groupings as bounded contexts"/>
@@ -233,7 +234,7 @@ fills a section.
 
 ##### Assembling the aggregate from many messages
 
-Because of the bounded context split, no single message carries the whole
+Because of the [bounded context split](ProcessModels.html#bounded-contexts), no single message carries the whole
 picture. We **assemble the aggregate from several HL7 v2 messages**, each
 adding its part. The identifiers (NHS Number, Medical Record Number, Account
 Number, Placer and Filler Order Numbers) hold the pieces together.
@@ -335,7 +336,7 @@ The [terminology diagram](#a-ubiquitous-language-problem) gives the full set of 
 | The canonical data model, built on EU Core and the EU Laboratory Report | One definition per data item, applied to HL7 v2 and FHIR | the Diagnostics Interoperability Handbook, [Diagnostic Integration Patterns, pattern 6](exchange.html#6-canonical-data-model-the-reason-the-other-patterns-stay-simple) |
 | FHIR profiles and HL7 v2 conformance profiles | The data contract between systems | *the data contract* (Diagnostics Interoperability Handbook) |
 | FHIR Questionnaires | The order entry form, `$populate` and `$extract` | the Diagnostics Interoperability Handbook |
-| Messages, events and APIs (IHE LTW, FHIR Messaging, the EU Health Data API) | How the data moves | the Diagnostics Interoperability Handbook, [Diagnostic Integration Patterns](exchange.html) |
+| Messages, events and APIs (IHE LTW, FHIR Messaging, the EU Health Data API) | How the data moves | [Process Models](ProcessModels.html), the Diagnostics Interoperability Handbook, [Diagnostic Integration Patterns](exchange.html) |
 {:.grid}
 
 ### 5. From document messaging to Domain Events and Resource APIs
@@ -377,7 +378,7 @@ Sourcing grew up alongside it. They are widely treated as part of the DDD toolki
 Looking back, the work fell into three stages, each building on the one
 before and none needing the Trusts to change first:
 
-1. **Align the model with the EU Laboratory Report, plus workflow.** From the early stages the canonical model followed HL7 Europe Core and the EU Laboratory Report for its semantics. What we added was the workflow modelling those models leave out: the IHE LTW loops and the identifiers that close them. That model was carried in HL7 v2, because that is what the Trusts and laboratories already used.
+1. **Align the model with the EU Laboratory Report, plus workflow.** From the early stages the canonical model followed HL7 Europe Core and the EU Laboratory Report for its semantics. What we added was the workflow modelling those models leave out: the IHE LTW loops and the identifiers that close them ([above](ProcessModels.html#several-closed-related-loops)). That model was carried in HL7 v2, because that is what the Trusts and laboratories already used.
 2. **Populate a FHIR repository, and gain the EU Health Data API.** Wiretapping the HL7 v2 flows into an off-the-shelf FHIR repository assembled the aggregate ([the general pattern](exchange.html#the-general-pattern)), and its FHIR RESTful API brought us into line with the Euridice EU Health Data API without changing any endpoint. The EU Laboratory Report then becomes an output of that aggregate.
 3. **Use the API to move to FHIR Workflow, and eventually replace HL7 v2.** Once orders and reports are available through the API, FHIR Workflow can be introduced alongside HL7 v2, one Trust or one interaction at a time, using the options in
 *FHIR Workflow alongside IHE LTW* (Diagnostics Interoperability Handbook). As more Order Placers and Order Fillers move over, HL7 v2 can be retired interaction by interaction rather than in a single switch-over.

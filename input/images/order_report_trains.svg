@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="Helvetica, Arial, sans-serif">
+<title>The order goes out, the report comes back: an order message train carries the Patient and Service Request wagons; the report message train brings back Diagnostic Report, Observation, Service Request and Patient wagons, quoting the same Order Placer Number</title>
+<rect width="960" height="640" fill="#fff"/>
+<text x="480.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">The order goes out, the report comes back</text>
+<text x="480.0" y="60" text-anchor="middle" font-size="13" fill="#55636e">The report train carries the same identifiers as the order train, so the hospital can match one to the other</text>
+<rect x="24" y="128" width="128" height="350" rx="6" fill="#eef1f4" stroke="#1d2b36" stroke-width="3"/>
+<path d="M16 130 L88.0 96 L160 130 z" fill="#1d2b36"/>
+<text x="88.0" y="158" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">Hospital</text>
+<text x="88.0" y="176" text-anchor="middle" font-size="11" fill="#55636e">Order Placer</text>
+<text x="88.0" y="191" text-anchor="middle" font-size="11" fill="#55636e">EPR</text>
+<rect x="808" y="128" width="128" height="350" rx="6" fill="#eef1f4" stroke="#1d2b36" stroke-width="3"/>
+<path d="M800 130 L872.0 96 L944 130 z" fill="#1d2b36"/>
+<text x="872.0" y="158" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b36">Laboratory</text>
+<text x="872.0" y="176" text-anchor="middle" font-size="11" fill="#55636e">Order Filler</text>
+<text x="872.0" y="191" text-anchor="middle" font-size="11" fill="#55636e">LIMS</text>
+<line x1="152" y1="268" x2="808" y2="268" stroke="#7c2855" stroke-width="4"/>
+<line x1="152" y1="280" x2="808" y2="280" stroke="#7c2855" stroke-width="4"/>
+<line x1="162" y1="264" x2="162" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="192" y1="264" x2="192" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="222" y1="264" x2="222" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="252" y1="264" x2="252" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="282" y1="264" x2="282" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="312" y1="264" x2="312" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="342" y1="264" x2="342" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="372" y1="264" x2="372" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="402" y1="264" x2="402" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="432" y1="264" x2="432" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="462" y1="264" x2="462" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="492" y1="264" x2="492" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="522" y1="264" x2="522" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="552" y1="264" x2="552" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="582" y1="264" x2="582" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="612" y1="264" x2="612" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="642" y1="264" x2="642" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="672" y1="264" x2="672" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="702" y1="264" x2="702" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="732" y1="264" x2="732" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="762" y1="264" x2="762" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="792" y1="264" x2="792" y2="284" stroke="#c9a3b6" stroke-width="3"/>
+<rect x="170" y="128" width="188.79999999999998" height="24" rx="12" fill="#1d2b36"/>
+<text x="264.4" y="144.5" text-anchor="middle" font-size="11" font-weight="bold" letter-spacing="1.5" fill="#fff">ORDER MESSAGE TRAIN</text>
+<rect x="156" y="176" width="124" height="72" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="218.0" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Patient</text>
+<text x="218.0" y="218" text-anchor="middle" font-size="10.5" fill="#55636e">NHS Number</text>
+<text x="218.0" y="234" text-anchor="middle" font-size="10.5" fill="#55636e">MRN</text>
+<circle cx="172" cy="256" r="9" fill="#1d2b36"/>
+<circle cx="264" cy="256" r="9" fill="#1d2b36"/>
+<line x1="280" y1="236" x2="288" y2="236" stroke="#1d2b36" stroke-width="3"/>
+<rect x="288" y="176" width="124" height="72" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="350.0" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Service Request</text>
+<text x="350.0" y="218" text-anchor="middle" font-size="10.5" fill="#55636e">Test code</text>
+<rect x="294" y="222" width="112" height="16" rx="3" fill="#dcebf9" stroke="#0072ce" stroke-width="1.5"/>
+<text x="350.0" y="234" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0072ce">Order Placer Number</text>
+<circle cx="304" cy="256" r="9" fill="#1d2b36"/>
+<circle cx="396" cy="256" r="9" fill="#1d2b36"/>
+<line x1="412" y1="236" x2="420" y2="236" stroke="#1d2b36" stroke-width="3"/>
+<rect x="420" y="180" width="124" height="68" rx="7" fill="#ed8b00"/>
+<rect x="516" y="189" width="18" height="15" rx="2" fill="#ffffff" opacity="0.8"/>
+<text x="482.0" y="222" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Order</text>
+<text x="482.0" y="238" text-anchor="middle" font-size="10" fill="#fff">OML_O21 or FHIR</text>
+<circle cx="442" cy="172" r="5" fill="#b8bec4"/>
+<circle cx="435" cy="160" r="7" fill="#b8bec4"/>
+<circle cx="427" cy="146" r="9" fill="#b8bec4"/>
+<circle cx="436" cy="256" r="9" fill="#1d2b36"/>
+<circle cx="528" cy="256" r="9" fill="#1d2b36"/>
+<text x="660" y="312" text-anchor="middle" font-size="12" fill="#55636e">Out: the hospital asks for a test</text>
+<path d="M750 308 l30 0" stroke="#1d2b36" stroke-width="2.5"/>
+<path d="M776.0 302 l8 6 l-8 6" fill="#1d2b36"/>
+<line x1="152" y1="448" x2="808" y2="448" stroke="#7c2855" stroke-width="4"/>
+<line x1="152" y1="460" x2="808" y2="460" stroke="#7c2855" stroke-width="4"/>
+<line x1="162" y1="444" x2="162" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="192" y1="444" x2="192" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="222" y1="444" x2="222" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="252" y1="444" x2="252" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="282" y1="444" x2="282" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="312" y1="444" x2="312" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="342" y1="444" x2="342" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="372" y1="444" x2="372" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="402" y1="444" x2="402" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="432" y1="444" x2="432" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="462" y1="444" x2="462" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="492" y1="444" x2="492" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="522" y1="444" x2="522" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="552" y1="444" x2="552" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="582" y1="444" x2="582" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="612" y1="444" x2="612" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="642" y1="444" x2="642" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="672" y1="444" x2="672" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="702" y1="444" x2="702" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="732" y1="444" x2="732" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="762" y1="444" x2="762" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<line x1="792" y1="444" x2="792" y2="464" stroke="#c9a3b6" stroke-width="3"/>
+<rect x="156" y="360" width="124" height="68" rx="7" fill="#ed8b00"/>
+<rect x="166" y="369" width="18" height="15" rx="2" fill="#ffffff" opacity="0.8"/>
+<text x="218.0" y="402" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Report</text>
+<text x="218.0" y="418" text-anchor="middle" font-size="10" fill="#fff">ORU_R01 or FHIR</text>
+<circle cx="258" cy="352" r="5" fill="#b8bec4"/>
+<circle cx="265" cy="340" r="7" fill="#b8bec4"/>
+<circle cx="273" cy="326" r="9" fill="#b8bec4"/>
+<circle cx="172" cy="436" r="9" fill="#1d2b36"/>
+<circle cx="264" cy="436" r="9" fill="#1d2b36"/>
+<line x1="280" y1="416" x2="288" y2="416" stroke="#1d2b36" stroke-width="3"/>
+<rect x="288" y="356" width="124" height="72" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="350.0" y="378" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Diagnostic Report</text>
+<rect x="294" y="386" width="112" height="16" rx="3" fill="#dcebf9" stroke="#0072ce" stroke-width="1.5"/>
+<text x="350.0" y="398" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0072ce">Order Placer Number</text>
+<text x="350.0" y="414" text-anchor="middle" font-size="10.5" fill="#55636e">Status: final</text>
+<circle cx="304" cy="436" r="9" fill="#1d2b36"/>
+<circle cx="396" cy="436" r="9" fill="#1d2b36"/>
+<line x1="412" y1="416" x2="420" y2="416" stroke="#1d2b36" stroke-width="3"/>
+<rect x="420" y="356" width="124" height="72" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="482.0" y="378" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Observation</text>
+<text x="482.0" y="398" text-anchor="middle" font-size="10.5" fill="#55636e">Results</text>
+<text x="482.0" y="414" text-anchor="middle" font-size="10.5" fill="#55636e">LOINC, SNOMED CT</text>
+<circle cx="436" cy="436" r="9" fill="#1d2b36"/>
+<circle cx="528" cy="436" r="9" fill="#1d2b36"/>
+<line x1="544" y1="416" x2="552" y2="416" stroke="#1d2b36" stroke-width="3"/>
+<rect x="552" y="356" width="124" height="72" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="614.0" y="378" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Service Request</text>
+<text x="614.0" y="398" text-anchor="middle" font-size="10.5" fill="#55636e">Test code</text>
+<text x="614.0" y="414" text-anchor="middle" font-size="10.5" fill="#55636e">Order Placer Number</text>
+<circle cx="568" cy="436" r="9" fill="#1d2b36"/>
+<circle cx="660" cy="436" r="9" fill="#1d2b36"/>
+<line x1="676" y1="416" x2="684" y2="416" stroke="#1d2b36" stroke-width="3"/>
+<rect x="684" y="356" width="124" height="72" rx="4" fill="#f3e9ee" stroke="#7c2855" stroke-width="2.5"/>
+<text x="746.0" y="378" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Patient</text>
+<text x="746.0" y="398" text-anchor="middle" font-size="10.5" fill="#55636e">NHS Number</text>
+<text x="746.0" y="414" text-anchor="middle" font-size="10.5" fill="#55636e">MRN</text>
+<circle cx="700" cy="436" r="9" fill="#1d2b36"/>
+<circle cx="792" cy="436" r="9" fill="#1d2b36"/>
+<rect x="170" y="478" width="198.0" height="24" rx="12" fill="#1d2b36"/>
+<text x="269.0" y="494.5" text-anchor="middle" font-size="11" font-weight="bold" letter-spacing="1.5" fill="#fff">REPORT MESSAGE TRAIN</text>
+<text x="640" y="494" text-anchor="middle" font-size="12" fill="#55636e">Back: the laboratory reports</text>
+<path d="M548 490 l-30 0" stroke="#1d2b36" stroke-width="2.5"/>
+<path d="M522.0 484 l-8 6 l8 6" fill="#1d2b36"/>
+<line x1="350.0" y1="248" x2="350.0" y2="352" stroke="#0072ce" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path d="M344.0 344 L350.0 354 L356.0 344" fill="none" stroke="#0072ce" stroke-width="2.5"/>
+<rect x="364.0" y="310.0" width="184" height="22" rx="11" fill="#fff" stroke="#0072ce" stroke-width="1.5"/>
+<text x="456.0" y="325.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">same Order Placer Number</text>
+<rect x="40" y="540" width="880" height="70" rx="8" fill="#f3e9ee" stroke="#7c2855" stroke-width="2"/>
+<text x="480.0" y="566" text-anchor="middle" font-size="14" font-weight="bold" fill="#7c2855">The closed loop: the report quotes the order</text>
+<text x="480.0" y="586" text-anchor="middle" font-size="12" fill="#1d2b36">Same Patient wagon (NHS Number and MRN), same Order Placer Number: the report is filed against the right patient and the order is closed.</text>
+<text x="480.0" y="603" text-anchor="middle" font-size="12" fill="#1d2b36">Without the Order Placer Number the report is unsolicited, and has to be matched by hand.</text>
+</svg>

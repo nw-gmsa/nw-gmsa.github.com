@@ -42,6 +42,8 @@ Draw that out and you get a rail map: local lines from hospitals, junctions at t
 
 *NHS Trusts send orders along local lines to their regional hub. The hubs route them along the main line to the lab that runs the test.*
 
+> **See also:** [Process Models: NW Genomics, the regional service behind this network](ProcessModels.html#nw-genomics)
+
 #### The gauge problem
 
 Railways only work because everyone follows the same basic rules. In Britain, trains run on the left, and the rails are the same distance apart everywhere. That distance is the gauge. Without it, a train from one company can't run on another company's track.
@@ -55,6 +57,8 @@ Today we call it "bespoke mapping". Every time a message crosses from one organi
 <img style="float:none;display:block;max-width:100%;padding:3px;" src="hl7v2_break_of_gauge.svg" alt="HL7 v2 differences as a break of gauge"/>
 <br clear="all"/>
 <p class="figureTitle">HL7 v2 differences as a break of gauge</p>
+
+> **See also:** [Process Models: no national standard for diagnostics](ProcessModels.html#no-national-standard-for-diagnostics)
 
 #### How the railways fixed it
 
@@ -122,6 +126,8 @@ Health data has the same layer. HL7 v2 and FHIR define the message: what a train
 That's what IHE profiles do. IHE Laboratory Testing Workflow (LTW) defines the actors, the transactions between them and the identifiers that close each loop, for pathology and genomics. IHE Radiology's Scheduled Workflow (SWF.b) does the same for imaging. The two follow the same pattern, so one way of working covers all three.
 
 A single connection can get by without them. A network can't. And because IHE LTW is built on HL7 v2, and its model carries over into FHIR, adopting it doesn't mean choosing a locomotive. It's part of the gauge.
+
+> **See also:** [Process Models: a process model, mapped to IHE LTW](ProcessModels.html#a-process-model-mapped-to-ihe-ltw) · [Process Models: the interaction models already matched](ProcessModels.html#several-closed-related-loops)
 
 #### Which station takes which train
 

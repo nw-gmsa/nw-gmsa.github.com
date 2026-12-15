@@ -154,6 +154,9 @@ pages:
   DiagnosticRailNetwork.md:
     title: "Diagnostic 'Rail' Network"
     generation: markdown
+  ProcessModels.md:
+    title: Process Models
+    generation: markdown
   InformaticsModels.md:
     title: Informatics and Implementation Models
     generation: markdown
@@ -371,6 +374,7 @@ menu:
     IHE XDS.b/MHD: StructureDefinition-DocumentReference.html
   Diagnostic Interoperability Handbook:
     Diagnostic 'Rail' Network: DiagnosticRailNetwork.html
+    Process Models: ProcessModels.html
     Informatics and Implementation Models: InformaticsModels.html
     Diagnostic Integration Patterns: exchange.html
     Appendix A - Environments and Testing: testing.html
