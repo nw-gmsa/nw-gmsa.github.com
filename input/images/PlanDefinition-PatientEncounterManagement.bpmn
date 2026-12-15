@@ -53,52 +53,52 @@
     <bpmn:sequenceFlow id="flow-end-2" sourceRef="social-care" targetRef="end"/>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_PatientEncounterManagement"><bpmndi:BPMNPlane id="Plane_PatientEncounterManagement" bpmnElement="Collaboration_PatientEncounterManagement">
-    <bpmndi:BPMNShape id="Participant_PatientEncounterManagement_di" bpmnElement="Participant_PatientEncounterManagement" isHorizontal="true"><dc:Bounds x="0" y="0" width="1180" height="640"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1150" height="160"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="160" width="1150" height="160"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="320" width="1150" height="160"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true"><dc:Bounds x="30" y="480" width="1150" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Participant_PatientEncounterManagement_di" bpmnElement="Participant_PatientEncounterManagement" isHorizontal="true"><dc:Bounds x="0" y="0" width="1323.5" height="640"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1293.5" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="160" width="1293.5" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="320" width="1293.5" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true"><dc:Bounds x="30" y="480" width="1293.5" height="160"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="admit_di" bpmnElement="admit"><dc:Bounds x="240" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="admit_throw_signal_di" bpmnElement="admit_throw_signal"><dc:Bounds x="378" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="admit_store_0_di" bpmnElement="admit_store_0"><dc:Bounds x="280.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
     <bpmndi:BPMNEdge id="admit_persists_0_di" bpmnElement="admit_persists_0"><di:waypoint x="305.0" y="110.0"/><di:waypoint x="305.0" y="124.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="transfer_di" bpmnElement="transfer"><dc:Bounds x="460" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="transfer_throw_signal_di" bpmnElement="transfer_throw_signal"><dc:Bounds x="598" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="transfer_store_0_di" bpmnElement="transfer_store_0"><dc:Bounds x="500.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="transfer_persists_0_di" bpmnElement="transfer_persists_0"><di:waypoint x="525.0" y="110.0"/><di:waypoint x="525.0" y="124.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="discharge_di" bpmnElement="discharge"><dc:Bounds x="680" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="discharge_throw_signal_di" bpmnElement="discharge_throw_signal"><dc:Bounds x="818" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="discharge_store_0_di" bpmnElement="discharge_store_0"><dc:Bounds x="720.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="discharge_persists_0_di" bpmnElement="discharge_persists_0"><di:waypoint x="745.0" y="110.0"/><di:waypoint x="745.0" y="124.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="hospital-systems_di" bpmnElement="hospital-systems"><dc:Bounds x="900" y="210.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="hospital-systems_wait_di" bpmnElement="hospital-systems_wait"><dc:Bounds x="856" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="hospital-systems_store_0_di" bpmnElement="hospital-systems_store_0"><dc:Bounds x="940.0" y="284.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="hospital-systems_persists_0_di" bpmnElement="hospital-systems_persists_0"><di:waypoint x="965.0" y="270.0"/><di:waypoint x="965.0" y="284.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="gp-system_di" bpmnElement="gp-system"><dc:Bounds x="900" y="370.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="gp-system_wait_di" bpmnElement="gp-system_wait"><dc:Bounds x="856" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="gp-system_store_0_di" bpmnElement="gp-system_store_0"><dc:Bounds x="940.0" y="444.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="gp-system_persists_0_di" bpmnElement="gp-system_persists_0"><di:waypoint x="965.0" y="430.0"/><di:waypoint x="965.0" y="444.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="social-care_di" bpmnElement="social-care"><dc:Bounds x="900" y="530.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="social-care_wait_di" bpmnElement="social-care_wait"><dc:Bounds x="856" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="social-care_store_0_di" bpmnElement="social-care_store_0"><dc:Bounds x="940.0" y="604.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="social-care_persists_0_di" bpmnElement="social-care_persists_0"><di:waypoint x="965.0" y="590.0"/><di:waypoint x="965.0" y="604.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="1112" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="transfer_di" bpmnElement="transfer"><dc:Bounds x="522.0" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="transfer_throw_signal_di" bpmnElement="transfer_throw_signal"><dc:Bounds x="660.0" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="transfer_store_0_di" bpmnElement="transfer_store_0"><dc:Bounds x="562.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="transfer_persists_0_di" bpmnElement="transfer_persists_0"><di:waypoint x="587.0" y="110.0"/><di:waypoint x="587.0" y="124.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="discharge_di" bpmnElement="discharge"><dc:Bounds x="789.0" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="discharge_throw_signal_di" bpmnElement="discharge_throw_signal"><dc:Bounds x="927.0" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="discharge_store_0_di" bpmnElement="discharge_store_0"><dc:Bounds x="829.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="discharge_persists_0_di" bpmnElement="discharge_persists_0"><di:waypoint x="854.0" y="110.0"/><di:waypoint x="854.0" y="124.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="hospital-systems_di" bpmnElement="hospital-systems"><dc:Bounds x="1097.5" y="210.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="hospital-systems_wait_di" bpmnElement="hospital-systems_wait"><dc:Bounds x="1053.5" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="hospital-systems_store_0_di" bpmnElement="hospital-systems_store_0"><dc:Bounds x="1137.5" y="284.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="hospital-systems_persists_0_di" bpmnElement="hospital-systems_persists_0"><di:waypoint x="1162.5" y="270.0"/><di:waypoint x="1162.5" y="284.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="gp-system_di" bpmnElement="gp-system"><dc:Bounds x="1097.5" y="370.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="gp-system_wait_di" bpmnElement="gp-system_wait"><dc:Bounds x="1053.5" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="gp-system_store_0_di" bpmnElement="gp-system_store_0"><dc:Bounds x="1137.5" y="444.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="gp-system_persists_0_di" bpmnElement="gp-system_persists_0"><di:waypoint x="1162.5" y="430.0"/><di:waypoint x="1162.5" y="444.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="social-care_di" bpmnElement="social-care"><dc:Bounds x="1097.5" y="530.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="social-care_wait_di" bpmnElement="social-care_wait"><dc:Bounds x="1053.5" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="social-care_store_0_di" bpmnElement="social-care_store_0"><dc:Bounds x="1137.5" y="604.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="social-care_persists_0_di" bpmnElement="social-care_persists_0"><di:waypoint x="1162.5" y="590.0"/><di:waypoint x="1162.5" y="604.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="1265.5" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="185" y="80.0"/><di:waypoint x="240" y="80.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNEdge id="flow-admit-throw-signal_di" bpmnElement="flow-admit-throw-signal"><di:waypoint x="370" y="80.0"/><di:waypoint x="396" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-transfer-throw-signal_di" bpmnElement="flow-transfer-throw-signal"><di:waypoint x="590" y="80.0"/><di:waypoint x="616" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-discharge-throw-signal_di" bpmnElement="flow-discharge-throw-signal"><di:waypoint x="810" y="80.0"/><di:waypoint x="836" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-hospital-systems-wait_di" bpmnElement="flow-hospital-systems-wait"><di:waypoint x="874" y="240.0"/><di:waypoint x="900" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-gp-system-wait_di" bpmnElement="flow-gp-system-wait"><di:waypoint x="874" y="400.0"/><di:waypoint x="900" y="400.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-social-care-wait_di" bpmnElement="flow-social-care-wait"><di:waypoint x="874" y="560.0"/><di:waypoint x="900" y="560.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="409" y="80.0"/><di:waypoint x="460" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="409" y="80.0"/><di:waypoint x="680" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="629" y="80.0"/><di:waypoint x="680" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="849" y="80.0"/><di:waypoint x="845" y="80.0"/><di:waypoint x="845" y="240.0"/><di:waypoint x="861" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="849" y="80.0"/><di:waypoint x="845" y="80.0"/><di:waypoint x="845" y="400.0"/><di:waypoint x="861" y="400.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="849" y="80.0"/><di:waypoint x="845" y="80.0"/><di:waypoint x="845" y="560.0"/><di:waypoint x="861" y="560.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="1030" y="240.0"/><di:waypoint x="1099" y="240.0"/><di:waypoint x="1099" y="560.0"/><di:waypoint x="1115" y="560.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-end-1_di" bpmnElement="flow-end-1"><di:waypoint x="1030" y="400.0"/><di:waypoint x="1099" y="400.0"/><di:waypoint x="1099" y="560.0"/><di:waypoint x="1115" y="560.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-end-2_di" bpmnElement="flow-end-2"><di:waypoint x="1030" y="560.0"/><di:waypoint x="1115" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-transfer-throw-signal_di" bpmnElement="flow-transfer-throw-signal"><di:waypoint x="652.0" y="80.0"/><di:waypoint x="678.0" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-discharge-throw-signal_di" bpmnElement="flow-discharge-throw-signal"><di:waypoint x="919.0" y="80.0"/><di:waypoint x="945.0" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-hospital-systems-wait_di" bpmnElement="flow-hospital-systems-wait"><di:waypoint x="1071.5" y="240.0"/><di:waypoint x="1097.5" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-gp-system-wait_di" bpmnElement="flow-gp-system-wait"><di:waypoint x="1071.5" y="400.0"/><di:waypoint x="1097.5" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-social-care-wait_di" bpmnElement="flow-social-care-wait"><di:waypoint x="1071.5" y="560.0"/><di:waypoint x="1097.5" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="409" y="80.0"/><di:waypoint x="522.0" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="409" y="80.0"/><di:waypoint x="789.0" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="691.0" y="80.0"/><di:waypoint x="789.0" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="958.0" y="80.0"/><di:waypoint x="1042.5" y="80.0"/><di:waypoint x="1042.5" y="240.0"/><di:waypoint x="1058.5" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="958.0" y="80.0"/><di:waypoint x="1042.5" y="80.0"/><di:waypoint x="1042.5" y="400.0"/><di:waypoint x="1058.5" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="958.0" y="80.0"/><di:waypoint x="1042.5" y="80.0"/><di:waypoint x="1042.5" y="560.0"/><di:waypoint x="1058.5" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="1227.5" y="240.0"/><di:waypoint x="1252.5" y="240.0"/><di:waypoint x="1252.5" y="560.0"/><di:waypoint x="1268.5" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-1_di" bpmnElement="flow-end-1"><di:waypoint x="1227.5" y="400.0"/><di:waypoint x="1252.5" y="400.0"/><di:waypoint x="1252.5" y="560.0"/><di:waypoint x="1268.5" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-2_di" bpmnElement="flow-end-2"><di:waypoint x="1227.5" y="560.0"/><di:waypoint x="1268.5" y="560.0"/></bpmndi:BPMNEdge>
   </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
 </bpmn:definitions>

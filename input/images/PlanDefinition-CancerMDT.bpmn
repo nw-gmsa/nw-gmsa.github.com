@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_CancerMDT" targetNamespace="https://fhir.nwgenomics.nhs.uk/PlanDefinition/CancerMDT">
+  <bpmn:signal id="Signal_O51_Task_created" name="O51 Task created"/>
   <bpmn:message id="Message_Imaging_Order_message_O19" name="Imaging Order message (O19)"/>
   <bpmn:message id="Message_Laboratory_Order_message_O21" name="Laboratory Order message (O21)"/>
-  <bpmn:signal id="Signal_O51_Task_created" name="O51 Task created"/>
-  <bpmn:message id="Message_Imaging_Report_message_R01" name="Imaging Report message (R01)"/>
   <bpmn:signal id="Signal_O51_Task_completed" name="O51 Task completed"/>
+  <bpmn:message id="Message_Imaging_Report_message_R01" name="Imaging Report message (R01)"/>
   <bpmn:message id="Message_Laboratory_Report_message_R01" name="Laboratory Report message (R01)"/>
   <bpmn:message id="Message_MDT_outcome_document_message_T02" name="MDT outcome document message (T02)"/>
   <bpmn:signal id="Signal_O51_Task_accepted" name="O51 Task accepted"/>
@@ -19,30 +19,30 @@
   <bpmn:process id="Process_CancerMDT" name="Cancer MDT: Imaging, Pathology and Genomic Reports Together (draft)" isExecutable="false">
     <bpmn:documentation>Generated from PlanDefinition/CancerMDT (https://fhir.nwgenomics.nhs.uk/PlanDefinition/CancerMDT).</bpmn:documentation>
     <bpmn:laneSet id="LaneSet_1">
-      <bpmn:lane id="Lane_0" name="Hospital"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>order-tests</bpmn:flowNodeRef><bpmn:flowNodeRef>order-tests_throw_message</bpmn:flowNodeRef><bpmn:flowNodeRef>order-tests_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>reports-received_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>reports-received</bpmn:flowNodeRef></bpmn:lane>
-      <bpmn:lane id="Lane_1" name="Radiology"><bpmn:flowNodeRef>imaging</bpmn:flowNodeRef><bpmn:flowNodeRef>imaging_throw_message</bpmn:flowNodeRef><bpmn:flowNodeRef>imaging_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-imaging-order_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-imaging-order</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-imaging-order_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-imaging-order_rejected</bpmn:flowNodeRef></bpmn:lane>
-      <bpmn:lane id="Lane_2" name="Pathology"><bpmn:flowNodeRef>pathology</bpmn:flowNodeRef><bpmn:flowNodeRef>pathology_throw_message</bpmn:flowNodeRef><bpmn:flowNodeRef>pathology_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-pathology-order_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-pathology-order</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-pathology-order_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-pathology-order_rejected</bpmn:flowNodeRef></bpmn:lane>
-      <bpmn:lane id="Lane_3" name="Genomics"><bpmn:flowNodeRef>genomics</bpmn:flowNodeRef><bpmn:flowNodeRef>genomics_throw_message</bpmn:flowNodeRef><bpmn:flowNodeRef>genomics_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-genomic-order_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-genomic-order</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-genomic-order_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-genomic-order_rejected</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_0" name="Hospital"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>order-tests</bpmn:flowNodeRef><bpmn:flowNodeRef>order-tests_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>order-tests_throw_message</bpmn:flowNodeRef><bpmn:flowNodeRef>reports-received_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>reports-received</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Radiology"><bpmn:flowNodeRef>imaging</bpmn:flowNodeRef><bpmn:flowNodeRef>imaging_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>imaging_throw_message</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-imaging-order_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-imaging-order</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-imaging-order_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-imaging-order_rejected</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Pathology"><bpmn:flowNodeRef>pathology</bpmn:flowNodeRef><bpmn:flowNodeRef>pathology_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>pathology_throw_message</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-pathology-order_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-pathology-order</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-pathology-order_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-pathology-order_rejected</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Genomics"><bpmn:flowNodeRef>genomics</bpmn:flowNodeRef><bpmn:flowNodeRef>genomics_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>genomics_throw_message</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-genomic-order_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-genomic-order</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-genomic-order_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-genomic-order_rejected</bpmn:flowNodeRef></bpmn:lane>
       <bpmn:lane id="Lane_4" name="MDT"><bpmn:flowNodeRef>prepare-case</bpmn:flowNodeRef><bpmn:flowNodeRef>discuss</bpmn:flowNodeRef><bpmn:flowNodeRef>record-outcome</bpmn:flowNodeRef><bpmn:flowNodeRef>send-outcome</bpmn:flowNodeRef><bpmn:flowNodeRef>send-outcome_throw_message</bpmn:flowNodeRef></bpmn:lane>
       <bpmn:lane id="Lane_5" name="GP and treating team"><bpmn:flowNodeRef>outcome-received_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>outcome-received</bpmn:flowNodeRef><bpmn:flowNodeRef>end</bpmn:flowNodeRef></bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="start"/>
     <bpmn:serviceTask id="order-tests" name="Order imaging, pathology and genomics"><bpmn:documentation>A suspected cancer: the hospital orders staging imaging (IHE Radiology RAD-2, HL7 v2 OMG_O19), pathology and genomic testing (IHE LTW LAB-1). Each order carries the same spell number.</bpmn:documentation><bpmn:dataOutputAssociation id="order-tests_persists_0"><bpmn:targetRef>order-tests_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
     <bpmn:dataStoreReference id="order-tests_store_0" dataStoreRef="DataStore_EPR" name="EPR: Order"/>
-    <bpmn:intermediateThrowEvent id="order-tests_throw_message" name="Imaging Order message (O19) / Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Imaging_Order_message_O19"/><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateThrowEvent id="order-tests_throw_signal" name="O51 Task created"><bpmn:signalEventDefinition signalRef="Signal_O51_Task_created"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="order-tests_throw_message" name="Imaging Order message (O19) / Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Imaging_Order_message_O19"/><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateThrowEvent>
     <bpmn:userTask id="imaging" name="Staging imaging and report"><bpmn:documentation>Radiology performs the staging imaging, such as CT, MRI or PET-CT, and a radiologist writes the imaging report.</bpmn:documentation><bpmn:dataOutputAssociation id="imaging_persists_0"><bpmn:targetRef>imaging_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
     <bpmn:dataStoreReference id="imaging_store_0" dataStoreRef="DataStore_RIS" name="RIS: Report"/>
-    <bpmn:intermediateThrowEvent id="imaging_throw_message" name="Imaging Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Imaging_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateThrowEvent id="imaging_throw_signal" name="O51 Task completed"><bpmn:signalEventDefinition signalRef="Signal_O51_Task_completed"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="imaging_throw_message" name="Imaging Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Imaging_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:userTask id="pathology" name="Histopathology and report"><bpmn:dataOutputAssociation id="pathology_persists_0"><bpmn:targetRef>pathology_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
     <bpmn:dataStoreReference id="pathology_store_0" dataStoreRef="DataStore_LIMS" name="LIMS: Report"/>
-    <bpmn:intermediateThrowEvent id="pathology_throw_message" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateThrowEvent id="pathology_throw_signal" name="O51 Task completed"><bpmn:signalEventDefinition signalRef="Signal_O51_Task_completed"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="pathology_throw_message" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:userTask id="genomics" name="Genomic test and report"><bpmn:documentation>Genomics performs the test and writes the report. For a reflex from pathology, the report comes back through pathology (LAB-36, then LAB-3).</bpmn:documentation><bpmn:dataOutputAssociation id="genomics_persists_0"><bpmn:targetRef>genomics_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
     <bpmn:dataStoreReference id="genomics_store_0" dataStoreRef="DataStore_LIMS" name="LIMS: Report"/>
-    <bpmn:intermediateThrowEvent id="genomics_throw_message" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateThrowEvent id="genomics_throw_signal" name="O51 Task completed"><bpmn:signalEventDefinition signalRef="Signal_O51_Task_completed"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="genomics_throw_message" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateThrowEvent>
     <bpmn:intermediateCatchEvent id="reports-received_wait" name="Imaging Report message (R01) / Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Imaging_Report_message_R01"/><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateCatchEvent>
     <bpmn:serviceTask id="reports-received" name="Reports received"><bpmn:documentation>The hospital EPR receives the imaging, pathology and genomic reports, each from its own closed loop, files each against its order, and persists it.</bpmn:documentation><bpmn:dataOutputAssociation id="reports-received_persists_0"><bpmn:targetRef>reports-received_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
     <bpmn:dataStoreReference id="reports-received_store_0" dataStoreRef="DataStore_EPR" name="EPR: Report"/>
@@ -72,14 +72,14 @@
     <bpmn:endEvent id="accept-genomic-order_rejected" name="O51 Task rejected"><bpmn:signalEventDefinition signalRef="Signal_O51_Task_rejected"/></bpmn:endEvent>
     <bpmn:endEvent id="end"/>
     <bpmn:sequenceFlow id="flow-start" sourceRef="start" targetRef="order-tests"/>
-    <bpmn:sequenceFlow id="flow-order-tests-throw-message" sourceRef="order-tests" targetRef="order-tests_throw_message"/>
-    <bpmn:sequenceFlow id="flow-order-tests-throw-signal" sourceRef="order-tests_throw_message" targetRef="order-tests_throw_signal"/>
-    <bpmn:sequenceFlow id="flow-imaging-throw-message" sourceRef="imaging" targetRef="imaging_throw_message"/>
-    <bpmn:sequenceFlow id="flow-imaging-throw-signal" sourceRef="imaging_throw_message" targetRef="imaging_throw_signal"/>
-    <bpmn:sequenceFlow id="flow-pathology-throw-message" sourceRef="pathology" targetRef="pathology_throw_message"/>
-    <bpmn:sequenceFlow id="flow-pathology-throw-signal" sourceRef="pathology_throw_message" targetRef="pathology_throw_signal"/>
-    <bpmn:sequenceFlow id="flow-genomics-throw-message" sourceRef="genomics" targetRef="genomics_throw_message"/>
-    <bpmn:sequenceFlow id="flow-genomics-throw-signal" sourceRef="genomics_throw_message" targetRef="genomics_throw_signal"/>
+    <bpmn:sequenceFlow id="flow-order-tests-throw-signal" sourceRef="order-tests" targetRef="order-tests_throw_signal"/>
+    <bpmn:sequenceFlow id="flow-order-tests-throw-message" sourceRef="order-tests_throw_signal" targetRef="order-tests_throw_message"/>
+    <bpmn:sequenceFlow id="flow-imaging-throw-signal" sourceRef="imaging" targetRef="imaging_throw_signal"/>
+    <bpmn:sequenceFlow id="flow-imaging-throw-message" sourceRef="imaging_throw_signal" targetRef="imaging_throw_message"/>
+    <bpmn:sequenceFlow id="flow-pathology-throw-signal" sourceRef="pathology" targetRef="pathology_throw_signal"/>
+    <bpmn:sequenceFlow id="flow-pathology-throw-message" sourceRef="pathology_throw_signal" targetRef="pathology_throw_message"/>
+    <bpmn:sequenceFlow id="flow-genomics-throw-signal" sourceRef="genomics" targetRef="genomics_throw_signal"/>
+    <bpmn:sequenceFlow id="flow-genomics-throw-message" sourceRef="genomics_throw_signal" targetRef="genomics_throw_message"/>
     <bpmn:sequenceFlow id="flow-reports-received-wait" sourceRef="reports-received_wait" targetRef="reports-received"/>
     <bpmn:sequenceFlow id="flow-send-outcome-throw-message" sourceRef="send-outcome" targetRef="send-outcome_throw_message"/>
     <bpmn:sequenceFlow id="flow-outcome-received-wait" sourceRef="outcome-received_wait" targetRef="outcome-received"/>
@@ -95,117 +95,117 @@
     <bpmn:sequenceFlow id="flow-0" sourceRef="accept-imaging-order_throw_signal" targetRef="imaging"/>
     <bpmn:sequenceFlow id="flow-1" sourceRef="accept-pathology-order_throw_signal" targetRef="pathology"/>
     <bpmn:sequenceFlow id="flow-2" sourceRef="accept-genomic-order_throw_signal" targetRef="genomics"/>
-    <bpmn:sequenceFlow id="flow-3" sourceRef="imaging_throw_signal" targetRef="reports-received_wait"/>
-    <bpmn:sequenceFlow id="flow-4" sourceRef="pathology_throw_signal" targetRef="reports-received_wait"/>
-    <bpmn:sequenceFlow id="flow-5" sourceRef="genomics_throw_signal" targetRef="reports-received_wait"/>
+    <bpmn:sequenceFlow id="flow-3" sourceRef="imaging_throw_message" targetRef="reports-received_wait"/>
+    <bpmn:sequenceFlow id="flow-4" sourceRef="pathology_throw_message" targetRef="reports-received_wait"/>
+    <bpmn:sequenceFlow id="flow-5" sourceRef="genomics_throw_message" targetRef="reports-received_wait"/>
     <bpmn:sequenceFlow id="flow-6" sourceRef="reports-received" targetRef="prepare-case"/>
     <bpmn:sequenceFlow id="flow-7" sourceRef="prepare-case" targetRef="discuss"/>
     <bpmn:sequenceFlow id="flow-8" sourceRef="discuss" targetRef="record-outcome"/>
     <bpmn:sequenceFlow id="flow-9" sourceRef="record-outcome" targetRef="send-outcome"/>
     <bpmn:sequenceFlow id="flow-10" sourceRef="send-outcome_throw_message" targetRef="outcome-received_wait"/>
-    <bpmn:sequenceFlow id="flow-11" sourceRef="order-tests_throw_signal" targetRef="accept-imaging-order_wait"/>
-    <bpmn:sequenceFlow id="flow-12" sourceRef="order-tests_throw_signal" targetRef="accept-pathology-order_wait"/>
-    <bpmn:sequenceFlow id="flow-13" sourceRef="order-tests_throw_signal" targetRef="accept-genomic-order_wait"/>
+    <bpmn:sequenceFlow id="flow-11" sourceRef="order-tests_throw_message" targetRef="accept-imaging-order_wait"/>
+    <bpmn:sequenceFlow id="flow-12" sourceRef="order-tests_throw_message" targetRef="accept-pathology-order_wait"/>
+    <bpmn:sequenceFlow id="flow-13" sourceRef="order-tests_throw_message" targetRef="accept-genomic-order_wait"/>
     <bpmn:sequenceFlow id="flow-end-0" sourceRef="outcome-received" targetRef="end"/>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_CancerMDT"><bpmndi:BPMNPlane id="Plane_CancerMDT" bpmnElement="Collaboration_CancerMDT">
-    <bpmndi:BPMNShape id="Participant_CancerMDT_di" bpmnElement="Participant_CancerMDT" isHorizontal="true"><dc:Bounds x="0" y="0" width="2280" height="960"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="2250" height="160"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="160" width="2250" height="160"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="320" width="2250" height="160"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true"><dc:Bounds x="30" y="480" width="2250" height="160"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true"><dc:Bounds x="30" y="640" width="2250" height="160"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_5_di" bpmnElement="Lane_5" isHorizontal="true"><dc:Bounds x="30" y="800" width="2250" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Participant_CancerMDT_di" bpmnElement="Participant_CancerMDT" isHorizontal="true"><dc:Bounds x="0" y="0" width="2425.5" height="960"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="2395.5" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="160" width="2395.5" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="320" width="2395.5" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true"><dc:Bounds x="30" y="480" width="2395.5" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true"><dc:Bounds x="30" y="640" width="2395.5" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_5_di" bpmnElement="Lane_5" isHorizontal="true"><dc:Bounds x="30" y="800" width="2395.5" height="160"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="order-tests_di" bpmnElement="order-tests"><dc:Bounds x="240" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="order-tests_throw_message_di" bpmnElement="order-tests_throw_message"><dc:Bounds x="378" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="order-tests_throw_signal_di" bpmnElement="order-tests_throw_signal"><dc:Bounds x="430" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="order-tests_throw_signal_di" bpmnElement="order-tests_throw_signal"><dc:Bounds x="378" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="order-tests_throw_message_di" bpmnElement="order-tests_throw_message"><dc:Bounds x="430" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="order-tests_store_0_di" bpmnElement="order-tests_store_0"><dc:Bounds x="280.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
     <bpmndi:BPMNEdge id="order-tests_persists_0_di" bpmnElement="order-tests_persists_0"><di:waypoint x="305.0" y="110.0"/><di:waypoint x="305.0" y="124.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="imaging_di" bpmnElement="imaging"><dc:Bounds x="680" y="210.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="imaging_throw_message_di" bpmnElement="imaging_throw_message"><dc:Bounds x="818" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="imaging_throw_signal_di" bpmnElement="imaging_throw_signal"><dc:Bounds x="870" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="imaging_store_0_di" bpmnElement="imaging_store_0"><dc:Bounds x="720.0" y="284.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="imaging_persists_0_di" bpmnElement="imaging_persists_0"><di:waypoint x="745.0" y="270.0"/><di:waypoint x="745.0" y="284.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="pathology_di" bpmnElement="pathology"><dc:Bounds x="680" y="370.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="pathology_throw_message_di" bpmnElement="pathology_throw_message"><dc:Bounds x="818" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="pathology_throw_signal_di" bpmnElement="pathology_throw_signal"><dc:Bounds x="870" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="pathology_store_0_di" bpmnElement="pathology_store_0"><dc:Bounds x="720.0" y="444.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="pathology_persists_0_di" bpmnElement="pathology_persists_0"><di:waypoint x="745.0" y="430.0"/><di:waypoint x="745.0" y="444.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="genomics_di" bpmnElement="genomics"><dc:Bounds x="680" y="530.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="genomics_throw_message_di" bpmnElement="genomics_throw_message"><dc:Bounds x="818" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="genomics_throw_signal_di" bpmnElement="genomics_throw_signal"><dc:Bounds x="870" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="genomics_store_0_di" bpmnElement="genomics_store_0"><dc:Bounds x="720.0" y="604.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="genomics_persists_0_di" bpmnElement="genomics_persists_0"><di:waypoint x="745.0" y="590.0"/><di:waypoint x="745.0" y="604.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="reports-received_di" bpmnElement="reports-received"><dc:Bounds x="900" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="reports-received_wait_di" bpmnElement="reports-received_wait"><dc:Bounds x="856" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="reports-received_store_0_di" bpmnElement="reports-received_store_0"><dc:Bounds x="940.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="reports-received_persists_0_di" bpmnElement="reports-received_persists_0"><di:waypoint x="965.0" y="110.0"/><di:waypoint x="965.0" y="124.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="prepare-case_di" bpmnElement="prepare-case"><dc:Bounds x="1120" y="690.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="discuss_di" bpmnElement="discuss"><dc:Bounds x="1340" y="690.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="record-outcome_di" bpmnElement="record-outcome"><dc:Bounds x="1560" y="690.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="record-outcome_store_0_di" bpmnElement="record-outcome_store_0"><dc:Bounds x="1600.0" y="764.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="record-outcome_persists_0_di" bpmnElement="record-outcome_persists_0"><di:waypoint x="1625.0" y="750.0"/><di:waypoint x="1625.0" y="764.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="send-outcome_di" bpmnElement="send-outcome"><dc:Bounds x="1780" y="690.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="send-outcome_throw_message_di" bpmnElement="send-outcome_throw_message"><dc:Bounds x="1918" y="702.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="outcome-received_di" bpmnElement="outcome-received"><dc:Bounds x="2000" y="850.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="outcome-received_wait_di" bpmnElement="outcome-received_wait"><dc:Bounds x="1956" y="862.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="outcome-received_store_0_di" bpmnElement="outcome-received_store_0"><dc:Bounds x="2040.0" y="924.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="outcome-received_persists_0_di" bpmnElement="outcome-received_persists_0"><di:waypoint x="2065.0" y="910.0"/><di:waypoint x="2065.0" y="924.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="accept-imaging-order_di" bpmnElement="accept-imaging-order" isMarkerVisible="true"><dc:Bounds x="460" y="218.0" width="44" height="44"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-imaging-order_wait_di" bpmnElement="accept-imaging-order_wait"><dc:Bounds x="416" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-imaging-order_throw_signal_di" bpmnElement="accept-imaging-order_throw_signal"><dc:Bounds x="512" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-imaging-order_rejected_di" bpmnElement="accept-imaging-order_rejected"><dc:Bounds x="464.0" y="162.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-imaging-order_store_0_di" bpmnElement="accept-imaging-order_store_0"><dc:Bounds x="409" y="290.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="accept-imaging-order_persists_0_di" bpmnElement="accept-imaging-order_persists_0"><di:waypoint x="434" y="258.0"/><di:waypoint x="434" y="290.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="accept-pathology-order_di" bpmnElement="accept-pathology-order" isMarkerVisible="true"><dc:Bounds x="460" y="378.0" width="44" height="44"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-pathology-order_wait_di" bpmnElement="accept-pathology-order_wait"><dc:Bounds x="416" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-pathology-order_throw_signal_di" bpmnElement="accept-pathology-order_throw_signal"><dc:Bounds x="512" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-pathology-order_rejected_di" bpmnElement="accept-pathology-order_rejected"><dc:Bounds x="464.0" y="322.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-pathology-order_store_0_di" bpmnElement="accept-pathology-order_store_0"><dc:Bounds x="409" y="450.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="accept-pathology-order_persists_0_di" bpmnElement="accept-pathology-order_persists_0"><di:waypoint x="434" y="418.0"/><di:waypoint x="434" y="450.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="accept-genomic-order_di" bpmnElement="accept-genomic-order" isMarkerVisible="true"><dc:Bounds x="460" y="538.0" width="44" height="44"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-genomic-order_wait_di" bpmnElement="accept-genomic-order_wait"><dc:Bounds x="416" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-genomic-order_throw_signal_di" bpmnElement="accept-genomic-order_throw_signal"><dc:Bounds x="512" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-genomic-order_rejected_di" bpmnElement="accept-genomic-order_rejected"><dc:Bounds x="464.0" y="482.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-genomic-order_store_0_di" bpmnElement="accept-genomic-order_store_0"><dc:Bounds x="409" y="610.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="accept-genomic-order_persists_0_di" bpmnElement="accept-genomic-order_persists_0"><di:waypoint x="434" y="578.0"/><di:waypoint x="434" y="610.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="2212" y="862.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="imaging_di" bpmnElement="imaging"><dc:Bounds x="779.0" y="210.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="imaging_throw_signal_di" bpmnElement="imaging_throw_signal"><dc:Bounds x="917.0" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="imaging_throw_message_di" bpmnElement="imaging_throw_message"><dc:Bounds x="969.0" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="imaging_store_0_di" bpmnElement="imaging_store_0"><dc:Bounds x="819.0" y="284.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="imaging_persists_0_di" bpmnElement="imaging_persists_0"><di:waypoint x="844.0" y="270.0"/><di:waypoint x="844.0" y="284.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="pathology_di" bpmnElement="pathology"><dc:Bounds x="779.0" y="370.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="pathology_throw_signal_di" bpmnElement="pathology_throw_signal"><dc:Bounds x="917.0" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="pathology_throw_message_di" bpmnElement="pathology_throw_message"><dc:Bounds x="969.0" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="pathology_store_0_di" bpmnElement="pathology_store_0"><dc:Bounds x="819.0" y="444.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="pathology_persists_0_di" bpmnElement="pathology_persists_0"><di:waypoint x="844.0" y="430.0"/><di:waypoint x="844.0" y="444.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="genomics_di" bpmnElement="genomics"><dc:Bounds x="779.0" y="530.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="genomics_throw_signal_di" bpmnElement="genomics_throw_signal"><dc:Bounds x="917.0" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="genomics_throw_message_di" bpmnElement="genomics_throw_message"><dc:Bounds x="969.0" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="genomics_store_0_di" bpmnElement="genomics_store_0"><dc:Bounds x="819.0" y="604.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="genomics_persists_0_di" bpmnElement="genomics_persists_0"><di:waypoint x="844.0" y="590.0"/><di:waypoint x="844.0" y="604.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="reports-received_di" bpmnElement="reports-received"><dc:Bounds x="1139.5" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="reports-received_wait_di" bpmnElement="reports-received_wait"><dc:Bounds x="1095.5" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="reports-received_store_0_di" bpmnElement="reports-received_store_0"><dc:Bounds x="1179.5" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="reports-received_persists_0_di" bpmnElement="reports-received_persists_0"><di:waypoint x="1204.5" y="110.0"/><di:waypoint x="1204.5" y="124.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="prepare-case_di" bpmnElement="prepare-case"><dc:Bounds x="1325.5" y="690.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="discuss_di" bpmnElement="discuss"><dc:Bounds x="1511.5" y="690.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="record-outcome_di" bpmnElement="record-outcome"><dc:Bounds x="1697.5" y="690.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="record-outcome_store_0_di" bpmnElement="record-outcome_store_0"><dc:Bounds x="1737.5" y="764.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="record-outcome_persists_0_di" bpmnElement="record-outcome_persists_0"><di:waypoint x="1762.5" y="750.0"/><di:waypoint x="1762.5" y="764.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="send-outcome_di" bpmnElement="send-outcome"><dc:Bounds x="1883.5" y="690.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="send-outcome_throw_message_di" bpmnElement="send-outcome_throw_message"><dc:Bounds x="2021.5" y="702.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="outcome-received_di" bpmnElement="outcome-received"><dc:Bounds x="2199.5" y="850.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="outcome-received_wait_di" bpmnElement="outcome-received_wait"><dc:Bounds x="2155.5" y="862.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="outcome-received_store_0_di" bpmnElement="outcome-received_store_0"><dc:Bounds x="2239.5" y="924.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="outcome-received_persists_0_di" bpmnElement="outcome-received_persists_0"><di:waypoint x="2264.5" y="910.0"/><di:waypoint x="2264.5" y="924.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="accept-imaging-order_di" bpmnElement="accept-imaging-order" isMarkerVisible="true"><dc:Bounds x="598.0" y="218.0" width="44" height="44"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-imaging-order_wait_di" bpmnElement="accept-imaging-order_wait"><dc:Bounds x="554.0" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-imaging-order_throw_signal_di" bpmnElement="accept-imaging-order_throw_signal"><dc:Bounds x="650.0" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-imaging-order_rejected_di" bpmnElement="accept-imaging-order_rejected"><dc:Bounds x="602.0" y="162.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-imaging-order_store_0_di" bpmnElement="accept-imaging-order_store_0"><dc:Bounds x="547.0" y="290.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="accept-imaging-order_persists_0_di" bpmnElement="accept-imaging-order_persists_0"><di:waypoint x="572.0" y="258.0"/><di:waypoint x="572.0" y="290.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="accept-pathology-order_di" bpmnElement="accept-pathology-order" isMarkerVisible="true"><dc:Bounds x="598.0" y="378.0" width="44" height="44"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-pathology-order_wait_di" bpmnElement="accept-pathology-order_wait"><dc:Bounds x="554.0" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-pathology-order_throw_signal_di" bpmnElement="accept-pathology-order_throw_signal"><dc:Bounds x="650.0" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-pathology-order_rejected_di" bpmnElement="accept-pathology-order_rejected"><dc:Bounds x="602.0" y="322.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-pathology-order_store_0_di" bpmnElement="accept-pathology-order_store_0"><dc:Bounds x="547.0" y="450.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="accept-pathology-order_persists_0_di" bpmnElement="accept-pathology-order_persists_0"><di:waypoint x="572.0" y="418.0"/><di:waypoint x="572.0" y="450.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="accept-genomic-order_di" bpmnElement="accept-genomic-order" isMarkerVisible="true"><dc:Bounds x="598.0" y="538.0" width="44" height="44"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-genomic-order_wait_di" bpmnElement="accept-genomic-order_wait"><dc:Bounds x="554.0" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-genomic-order_throw_signal_di" bpmnElement="accept-genomic-order_throw_signal"><dc:Bounds x="650.0" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-genomic-order_rejected_di" bpmnElement="accept-genomic-order_rejected"><dc:Bounds x="602.0" y="482.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-genomic-order_store_0_di" bpmnElement="accept-genomic-order_store_0"><dc:Bounds x="547.0" y="610.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="accept-genomic-order_persists_0_di" bpmnElement="accept-genomic-order_persists_0"><di:waypoint x="572.0" y="578.0"/><di:waypoint x="572.0" y="610.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="2367.5" y="862.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="185" y="80.0"/><di:waypoint x="240" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-order-tests-throw-message_di" bpmnElement="flow-order-tests-throw-message"><di:waypoint x="370" y="80.0"/><di:waypoint x="396" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-order-tests-throw-signal_di" bpmnElement="flow-order-tests-throw-signal"><di:waypoint x="396" y="80.0"/><di:waypoint x="448" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-imaging-throw-message_di" bpmnElement="flow-imaging-throw-message"><di:waypoint x="810" y="240.0"/><di:waypoint x="836" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-imaging-throw-signal_di" bpmnElement="flow-imaging-throw-signal"><di:waypoint x="836" y="240.0"/><di:waypoint x="888" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-pathology-throw-message_di" bpmnElement="flow-pathology-throw-message"><di:waypoint x="810" y="400.0"/><di:waypoint x="836" y="400.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-pathology-throw-signal_di" bpmnElement="flow-pathology-throw-signal"><di:waypoint x="836" y="400.0"/><di:waypoint x="888" y="400.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-genomics-throw-message_di" bpmnElement="flow-genomics-throw-message"><di:waypoint x="810" y="560.0"/><di:waypoint x="836" y="560.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-genomics-throw-signal_di" bpmnElement="flow-genomics-throw-signal"><di:waypoint x="836" y="560.0"/><di:waypoint x="888" y="560.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-reports-received-wait_di" bpmnElement="flow-reports-received-wait"><di:waypoint x="874" y="80.0"/><di:waypoint x="900" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-send-outcome-throw-message_di" bpmnElement="flow-send-outcome-throw-message"><di:waypoint x="1910" y="720.0"/><di:waypoint x="1936" y="720.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-outcome-received-wait_di" bpmnElement="flow-outcome-received-wait"><di:waypoint x="1974" y="880.0"/><di:waypoint x="2000" y="880.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-accept-imaging-order-wait_di" bpmnElement="flow-accept-imaging-order-wait"><di:waypoint x="434" y="240.0"/><di:waypoint x="460" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-accept-imaging-order-throw-signal_di" bpmnElement="flow-accept-imaging-order-throw-signal"><di:waypoint x="504" y="240.0"/><di:waypoint x="530" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-accept-imaging-order-rejected_di" bpmnElement="flow-accept-imaging-order-rejected"><di:waypoint x="482.0" y="218.0"/><di:waypoint x="482.0" y="180.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-accept-pathology-order-wait_di" bpmnElement="flow-accept-pathology-order-wait"><di:waypoint x="434" y="400.0"/><di:waypoint x="460" y="400.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-accept-pathology-order-throw-signal_di" bpmnElement="flow-accept-pathology-order-throw-signal"><di:waypoint x="504" y="400.0"/><di:waypoint x="530" y="400.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-accept-pathology-order-rejected_di" bpmnElement="flow-accept-pathology-order-rejected"><di:waypoint x="482.0" y="378.0"/><di:waypoint x="482.0" y="340.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-accept-genomic-order-wait_di" bpmnElement="flow-accept-genomic-order-wait"><di:waypoint x="434" y="560.0"/><di:waypoint x="460" y="560.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-accept-genomic-order-throw-signal_di" bpmnElement="flow-accept-genomic-order-throw-signal"><di:waypoint x="504" y="560.0"/><di:waypoint x="530" y="560.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-accept-genomic-order-rejected_di" bpmnElement="flow-accept-genomic-order-rejected"><di:waypoint x="482.0" y="538.0"/><di:waypoint x="482.0" y="500.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="543" y="240.0"/><di:waypoint x="680" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="543" y="400.0"/><di:waypoint x="680" y="400.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="543" y="560.0"/><di:waypoint x="680" y="560.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="901" y="240.0"/><di:waypoint x="845" y="240.0"/><di:waypoint x="845" y="80.0"/><di:waypoint x="861" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="901" y="400.0"/><di:waypoint x="845" y="400.0"/><di:waypoint x="845" y="80.0"/><di:waypoint x="861" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="901" y="560.0"/><di:waypoint x="845" y="560.0"/><di:waypoint x="845" y="80.0"/><di:waypoint x="861" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-6_di" bpmnElement="flow-6"><di:waypoint x="1030" y="80.0"/><di:waypoint x="1104" y="80.0"/><di:waypoint x="1104" y="720.0"/><di:waypoint x="1120" y="720.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-7_di" bpmnElement="flow-7"><di:waypoint x="1250" y="720.0"/><di:waypoint x="1340" y="720.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-8_di" bpmnElement="flow-8"><di:waypoint x="1470" y="720.0"/><di:waypoint x="1560" y="720.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-9_di" bpmnElement="flow-9"><di:waypoint x="1690" y="720.0"/><di:waypoint x="1780" y="720.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-10_di" bpmnElement="flow-10"><di:waypoint x="1949" y="720.0"/><di:waypoint x="1945" y="720.0"/><di:waypoint x="1945" y="880.0"/><di:waypoint x="1961" y="880.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-11_di" bpmnElement="flow-11"><di:waypoint x="461" y="80.0"/><di:waypoint x="405" y="80.0"/><di:waypoint x="405" y="240.0"/><di:waypoint x="421" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-12_di" bpmnElement="flow-12"><di:waypoint x="461" y="80.0"/><di:waypoint x="405" y="80.0"/><di:waypoint x="405" y="400.0"/><di:waypoint x="421" y="400.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-13_di" bpmnElement="flow-13"><di:waypoint x="461" y="80.0"/><di:waypoint x="405" y="80.0"/><di:waypoint x="405" y="560.0"/><di:waypoint x="421" y="560.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="2130" y="880.0"/><di:waypoint x="2215" y="880.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-order-tests-throw-signal_di" bpmnElement="flow-order-tests-throw-signal"><di:waypoint x="370" y="80.0"/><di:waypoint x="396" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-order-tests-throw-message_di" bpmnElement="flow-order-tests-throw-message"><di:waypoint x="396" y="80.0"/><di:waypoint x="448" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-imaging-throw-signal_di" bpmnElement="flow-imaging-throw-signal"><di:waypoint x="909.0" y="240.0"/><di:waypoint x="935.0" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-imaging-throw-message_di" bpmnElement="flow-imaging-throw-message"><di:waypoint x="935.0" y="240.0"/><di:waypoint x="987.0" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-pathology-throw-signal_di" bpmnElement="flow-pathology-throw-signal"><di:waypoint x="909.0" y="400.0"/><di:waypoint x="935.0" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-pathology-throw-message_di" bpmnElement="flow-pathology-throw-message"><di:waypoint x="935.0" y="400.0"/><di:waypoint x="987.0" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-genomics-throw-signal_di" bpmnElement="flow-genomics-throw-signal"><di:waypoint x="909.0" y="560.0"/><di:waypoint x="935.0" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-genomics-throw-message_di" bpmnElement="flow-genomics-throw-message"><di:waypoint x="935.0" y="560.0"/><di:waypoint x="987.0" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-reports-received-wait_di" bpmnElement="flow-reports-received-wait"><di:waypoint x="1113.5" y="80.0"/><di:waypoint x="1139.5" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-send-outcome-throw-message_di" bpmnElement="flow-send-outcome-throw-message"><di:waypoint x="2013.5" y="720.0"/><di:waypoint x="2039.5" y="720.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-outcome-received-wait_di" bpmnElement="flow-outcome-received-wait"><di:waypoint x="2173.5" y="880.0"/><di:waypoint x="2199.5" y="880.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-accept-imaging-order-wait_di" bpmnElement="flow-accept-imaging-order-wait"><di:waypoint x="572.0" y="240.0"/><di:waypoint x="598.0" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-accept-imaging-order-throw-signal_di" bpmnElement="flow-accept-imaging-order-throw-signal"><di:waypoint x="642.0" y="240.0"/><di:waypoint x="668.0" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-accept-imaging-order-rejected_di" bpmnElement="flow-accept-imaging-order-rejected"><di:waypoint x="620.0" y="218.0"/><di:waypoint x="620.0" y="180.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-accept-pathology-order-wait_di" bpmnElement="flow-accept-pathology-order-wait"><di:waypoint x="572.0" y="400.0"/><di:waypoint x="598.0" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-accept-pathology-order-throw-signal_di" bpmnElement="flow-accept-pathology-order-throw-signal"><di:waypoint x="642.0" y="400.0"/><di:waypoint x="668.0" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-accept-pathology-order-rejected_di" bpmnElement="flow-accept-pathology-order-rejected"><di:waypoint x="620.0" y="378.0"/><di:waypoint x="620.0" y="340.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-accept-genomic-order-wait_di" bpmnElement="flow-accept-genomic-order-wait"><di:waypoint x="572.0" y="560.0"/><di:waypoint x="598.0" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-accept-genomic-order-throw-signal_di" bpmnElement="flow-accept-genomic-order-throw-signal"><di:waypoint x="642.0" y="560.0"/><di:waypoint x="668.0" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-accept-genomic-order-rejected_di" bpmnElement="flow-accept-genomic-order-rejected"><di:waypoint x="620.0" y="538.0"/><di:waypoint x="620.0" y="500.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="681.0" y="240.0"/><di:waypoint x="779.0" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="681.0" y="400.0"/><di:waypoint x="779.0" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="681.0" y="560.0"/><di:waypoint x="779.0" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="1000.0" y="240.0"/><di:waypoint x="1084.5" y="240.0"/><di:waypoint x="1084.5" y="80.0"/><di:waypoint x="1100.5" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="1000.0" y="400.0"/><di:waypoint x="1084.5" y="400.0"/><di:waypoint x="1084.5" y="80.0"/><di:waypoint x="1100.5" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="1000.0" y="560.0"/><di:waypoint x="1084.5" y="560.0"/><di:waypoint x="1084.5" y="80.0"/><di:waypoint x="1100.5" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-6_di" bpmnElement="flow-6"><di:waypoint x="1269.5" y="80.0"/><di:waypoint x="1309.5" y="80.0"/><di:waypoint x="1309.5" y="720.0"/><di:waypoint x="1325.5" y="720.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-7_di" bpmnElement="flow-7"><di:waypoint x="1455.5" y="720.0"/><di:waypoint x="1511.5" y="720.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-8_di" bpmnElement="flow-8"><di:waypoint x="1641.5" y="720.0"/><di:waypoint x="1697.5" y="720.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-9_di" bpmnElement="flow-9"><di:waypoint x="1827.5" y="720.0"/><di:waypoint x="1883.5" y="720.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-10_di" bpmnElement="flow-10"><di:waypoint x="2052.5" y="720.0"/><di:waypoint x="2144.5" y="720.0"/><di:waypoint x="2144.5" y="880.0"/><di:waypoint x="2160.5" y="880.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-11_di" bpmnElement="flow-11"><di:waypoint x="461" y="80.0"/><di:waypoint x="543.0" y="80.0"/><di:waypoint x="543.0" y="240.0"/><di:waypoint x="559.0" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-12_di" bpmnElement="flow-12"><di:waypoint x="461" y="80.0"/><di:waypoint x="543.0" y="80.0"/><di:waypoint x="543.0" y="400.0"/><di:waypoint x="559.0" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-13_di" bpmnElement="flow-13"><di:waypoint x="461" y="80.0"/><di:waypoint x="543.0" y="80.0"/><di:waypoint x="543.0" y="560.0"/><di:waypoint x="559.0" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="2329.5" y="880.0"/><di:waypoint x="2370.5" y="880.0"/></bpmndi:BPMNEdge>
   </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
 </bpmn:definitions>

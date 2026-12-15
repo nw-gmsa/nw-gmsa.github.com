@@ -47,23 +47,23 @@
     <bpmndi:BPMNShape id="update-patient_throw_signal_di" bpmnElement="update-patient_throw_signal"><dc:Bounds x="378" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNShape id="update-patient_store_0_di" bpmnElement="update-patient_store_0"><dc:Bounds x="280.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
     <bpmndi:BPMNEdge id="update-patient_persists_0_di" bpmnElement="update-patient_persists_0"><di:waypoint x="305.0" y="110.0"/><di:waypoint x="305.0" y="124.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="cross-reference_di" bpmnElement="cross-reference"><dc:Bounds x="460" y="210.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="cross-reference_wait_di" bpmnElement="cross-reference_wait"><dc:Bounds x="416" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="cross-reference_throw_signal_di" bpmnElement="cross-reference_throw_signal"><dc:Bounds x="598" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="cross-reference_store_0_di" bpmnElement="cross-reference_store_0"><dc:Bounds x="500.0" y="284.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="cross-reference_persists_0_di" bpmnElement="cross-reference_persists_0"><di:waypoint x="525.0" y="270.0"/><di:waypoint x="525.0" y="284.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="update-local-patient_di" bpmnElement="update-local-patient"><dc:Bounds x="680" y="370.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="update-local-patient_wait_di" bpmnElement="update-local-patient_wait"><dc:Bounds x="636" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="update-local-patient_store_0_di" bpmnElement="update-local-patient_store_0"><dc:Bounds x="720.0" y="444.0" width="50" height="50"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="update-local-patient_persists_0_di" bpmnElement="update-local-patient_persists_0"><di:waypoint x="745.0" y="430.0"/><di:waypoint x="745.0" y="444.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="892" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cross-reference_di" bpmnElement="cross-reference"><dc:Bounds x="523.5" y="210.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cross-reference_wait_di" bpmnElement="cross-reference_wait"><dc:Bounds x="479.5" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cross-reference_throw_signal_di" bpmnElement="cross-reference_throw_signal"><dc:Bounds x="661.5" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cross-reference_store_0_di" bpmnElement="cross-reference_store_0"><dc:Bounds x="563.5" y="284.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="cross-reference_persists_0_di" bpmnElement="cross-reference_persists_0"><di:waypoint x="588.5" y="270.0"/><di:waypoint x="588.5" y="284.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="update-local-patient_di" bpmnElement="update-local-patient"><dc:Bounds x="847.0" y="370.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="update-local-patient_wait_di" bpmnElement="update-local-patient_wait"><dc:Bounds x="803.0" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="update-local-patient_store_0_di" bpmnElement="update-local-patient_store_0"><dc:Bounds x="887.0" y="444.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="update-local-patient_persists_0_di" bpmnElement="update-local-patient_persists_0"><di:waypoint x="912.0" y="430.0"/><di:waypoint x="912.0" y="444.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="1015.0" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
     <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="185" y="80.0"/><di:waypoint x="240" y="80.0"/></bpmndi:BPMNEdge>
     <bpmndi:BPMNEdge id="flow-update-patient-throw-signal_di" bpmnElement="flow-update-patient-throw-signal"><di:waypoint x="370" y="80.0"/><di:waypoint x="396" y="80.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-cross-reference-wait_di" bpmnElement="flow-cross-reference-wait"><di:waypoint x="434" y="240.0"/><di:waypoint x="460" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-cross-reference-throw-signal_di" bpmnElement="flow-cross-reference-throw-signal"><di:waypoint x="590" y="240.0"/><di:waypoint x="616" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-update-local-patient-wait_di" bpmnElement="flow-update-local-patient-wait"><di:waypoint x="654" y="400.0"/><di:waypoint x="680" y="400.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="409" y="80.0"/><di:waypoint x="405" y="80.0"/><di:waypoint x="405" y="240.0"/><di:waypoint x="421" y="240.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="629" y="240.0"/><di:waypoint x="625" y="240.0"/><di:waypoint x="625" y="400.0"/><di:waypoint x="641" y="400.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="810" y="400.0"/><di:waypoint x="895" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-cross-reference-wait_di" bpmnElement="flow-cross-reference-wait"><di:waypoint x="497.5" y="240.0"/><di:waypoint x="523.5" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-cross-reference-throw-signal_di" bpmnElement="flow-cross-reference-throw-signal"><di:waypoint x="653.5" y="240.0"/><di:waypoint x="679.5" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-update-local-patient-wait_di" bpmnElement="flow-update-local-patient-wait"><di:waypoint x="821.0" y="400.0"/><di:waypoint x="847.0" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="409" y="80.0"/><di:waypoint x="468.5" y="80.0"/><di:waypoint x="468.5" y="240.0"/><di:waypoint x="484.5" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="692.5" y="240.0"/><di:waypoint x="792.0" y="240.0"/><di:waypoint x="792.0" y="400.0"/><di:waypoint x="808.0" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="977.0" y="400.0"/><di:waypoint x="1018.0" y="400.0"/></bpmndi:BPMNEdge>
   </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
 </bpmn:definitions>

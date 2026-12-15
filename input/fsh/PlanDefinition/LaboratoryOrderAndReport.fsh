@@ -71,8 +71,8 @@ of scope.
 * action[=].description = "The Order Filler accepts or rejects the order, quoting the Order Placer Number, and tells the Order Placer."
 * action[=].participant[+].type = #device
 * action[=].participant[=].role.text = "Order Filler (laboratory LIMS)"
-* action[=].relatedAction[+].actionId = "lab-1"
-* action[=].relatedAction[=].relationship = #after-start
+* action[=].relatedAction[+].actionId = "send-order"
+* action[=].relatedAction[=].relationship = #after-end
 * action[=].selectionBehavior = #exactly-one
 * action[=].action[+].id = "accept-order-accepted"
 * action[=].action[=].title = "Accept the order"
@@ -90,11 +90,15 @@ of scope.
 // 3. The laboratory performs the test
 * action[+].id = "perform-test"
 * action[=].title = "Perform the test"
-* action[=].description = "The laboratory receives the specimen and performs the test."
+* action[=].description = "Once the order is accepted and the specimen has arrived (S42), the laboratory performs the test."
 * action[=].participant[+].type = #device
 * action[=].participant[=].role.text = "Order Filler (laboratory LIMS)"
 * action[=].relatedAction[+].actionId = "accept-order"
 * action[=].relatedAction[=].relationship = #after-end
+* action[=].relatedAction[+].actionId = "ship-specimen"
+* action[=].relatedAction[=].relationship = #after-end
+* action[=].trigger[+].type = #named-event
+* action[=].trigger[=].name = "S42 Specimen arrived"
 
 // 4. The report is written: preliminary (optional), then final
 * action[+].id = "write-report"
