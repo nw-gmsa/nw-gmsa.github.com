@@ -207,7 +207,8 @@ data contract between it and a diagnostic context has to settle:
 #### Aggregates
 
 *To write: an aggregate is a consistency boundary. It is like a template on the write side (data
-capture) and like a composition on the read side (a read model). *
+capture) and like a composition on the read side (a read model). Example: the Genomic Test Order,
+assembled from many messages, below.*
 
 **On the write side, a template breaks down into events.** The completed Order Entry Template is an
 aggregate. When it is extracted (`$extract` in FHIR, or into an `OML_O21` in HL7 v2), each section
@@ -229,6 +230,78 @@ fills a section.
 *To write: link to the wagon versions of these two steps, in
 *from the form to the wagons* (Diagnostics Interoperability Handbook) and
 *assembling the document from the wagons* (Diagnostics Interoperability Handbook).*
+
+##### Assembling the aggregate from many messages
+
+Because of the bounded context split, no single message carries the whole
+picture. We **assemble the aggregate from several HL7 v2 messages**, each
+adding its part. The identifiers (NHS Number, Medical Record Number, Account
+Number, Placer and Filler Order Numbers) hold the pieces together.
+
+In Domain Driven Design terms, the FHIR repository holds the aggregate as a
+**read model**: a projection assembled from the events (HL7 v2 messages) of
+several bounded contexts. HL7 v2 messages carry the state itself, not just a
+notification that something changed, so this is **event-carried state
+transfer** (Fowler). The integration engine does it with two
+Enterprise Integration Patterns (Hohpe and Woolf): a **Message Dispatcher** sends a copy of each
+message to the repository without disturbing the flow, and an **Aggregator** combines related
+messages, using the identifiers above as correlation identifiers. The
+systems of record remain the LIMS and the Trust EPRs.
+
+> **A note on terminology.** We use "aggregate" in its business sense: the
+> genomic test request and everything attached to it. Strictly, in DDD
+> (Evans; Vernon) an aggregate is a consistency boundary owned and changed
+> by one bounded context. What the repository holds is a read model, or
+> materialized view, of that business aggregate.
+
+| Interaction | HL7 v2 | Adds to the aggregate (FHIR) |
+| --- | --- | --- |
+| **LAB-1** order | `OML_O21` `ORC` | The initial `ServiceRequest` |
+| **LAB-4** work order, or ILW **LAB-35** sub-contracted order | `OML_O21` `ORC` | A child `ServiceRequest`, linked to its parent |
+| **LAB-5** results | `ORU_R01` `OBR`, `OBX` | `DiagnosticReport` and `Observation`s, including the genomic content |
+| **LAB-3** report | `ORU_R01` `OBR`, `OBX` (`ED`) | A `DiagnosticReport` for the hospital, today carrying a PDF, related to the LAB-5 child `DiagnosticReport` |
+{:.grid}
+
+```mermaid
+flowchart LR
+    L1["LAB-1<br/>ORC"] --> SR["ServiceRequest<br/>(order)"]
+    L4["LAB-4 / ILW LAB-35<br/>ORC"] --> CSR["ServiceRequest<br/>(child order)"]
+    L5["LAB-5<br/>OBR, OBX"] --> DR["DiagnosticReport<br/>+ Observations<br/>(genomic)"]
+    L3["LAB-3<br/>OBR, OBX (PDF)"] --> REP["DiagnosticReport<br/>(report to hospital, PDF)"]
+    CSR -- "based on" --> SR
+    DR -- "based on" --> CSR
+    REP -- "based on" --> SR
+    REP -- "related to" --> DR
+    subgraph AGG["Aggregate in the FHIR repository"]
+        SR
+        CSR
+        DR
+        REP
+    end
+```
+
+**LAB-5 is where the genomic content enters the aggregate.** Either
+[FHIR Genomics Reporting](https://build.fhir.org/ig/HL7/genomics-reporting/index.html)
+or the [HL7 v2.5.1 Laboratory Results Interface (LRI)](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=279)
+is acceptable. They are broadly compatible with each other.
+
+**LAB-3 closes the loop.** At present it carries a PDF of the genomic
+laboratory report, as an `OBX` with value type `ED`. The LAB-3 report is
+also a `DiagnosticReport` in the aggregate. It is based on the hospital's
+order, and related to the child `DiagnosticReport` from LAB-5 whose results
+it reports. If a hospital asks, we
+can add structured genomic data from the LAB-5 interactions. The likely source
+of those `OBX` segments is the FHIR repository, not the LIMS that produces
+the PDF.
+
+At this point we can also produce a **document**: the
+[HL7 Europe Laboratory Report](https://hl7.eu/fhir/laboratory/) as a FHIR
+Document (or its CDA equivalent). Here we have found an issue with FHIR
+`Composition`. It is not present in any earlier interaction, so it has to be
+created at the end. We have not yet explored how to do that. The main problem
+is the human-readable requirement: a FHIR Document expects narrative (HTML)
+together with the resources. What we have instead is structured data and a
+decoupled PDF.
 
 #### Commands
 

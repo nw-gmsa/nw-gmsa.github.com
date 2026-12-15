@@ -1,0 +1,47 @@
+This PlanDefinition describes an order the laboratory raises itself, as a FHIR workflow definition.
+Sent to another laboratory, a reflex order is an IHE Inter-Laboratory Workflow (ILW) sub-order, LAB-35
+and LAB-36. It is the process in the [Reflex Order](ILW.html#reflex-order) scenario, and builds on
+[Laboratory Order and Report (LAB-1 and LAB-3)](PlanDefinition-LaboratoryOrderAndReport.html).
+
+```mermaid
+flowchart LR
+    O["Laboratory Order LAB-1<br/>Order Placer to pathology"] --> P[Pathology performs the test]
+    P --> R1["Laboratory Report LAB-3<br/>pathology's own report"]
+    P --> X["Reflex order LAB-35<br/>pathology to genomics"]
+    X --> G[Genomics performs the test<br/>and writes its report]
+    G --> R2["Reflex report LAB-36<br/>genomics to pathology"]
+    R2 --> R3["Reflex report LAB-3<br/>to the Order Placer"]
+    R3 --> C["Close the loop<br/>(linked by pathology's Filler Order Number)"]
+```
+
+| Action | Participant | Linked artefact |
+|---|---|---|
+| Laboratory Order (LAB-1) | Order Placer | [Laboratory Order message](MessageDefinition-laboratory-order.html) |
+| Perform the test | Requestor (e.g. pathology) | |
+| Laboratory Report (LAB-3) | Requestor (e.g. pathology) | [R01 message](MessageDefinition-unsolicited-observation.html) |
+| Reflex order (LAB-35) | Requestor (e.g. pathology) | [Laboratory Order message](MessageDefinition-laboratory-order.html) |
+| Perform the reflex test and write the report | Subcontractor (e.g. genomics) | |
+| Reflex report (LAB-36) | Subcontractor (e.g. genomics) | [R01 message](MessageDefinition-unsolicited-observation.html) |
+| Reflex report to the Order Placer (LAB-3) | Requestor (e.g. pathology) | [R01 message](MessageDefinition-unsolicited-observation.html) |
+| Close the loop | Order Placer | |
+{:.grid}
+
+For the reflex order the first laboratory becomes the Order Placer. In FHIR the reflex order is a
+`ServiceRequest` with `intent` = `reflex-order`, based on the original order (`ServiceRequest.basedOn`).
+The first laboratory's Filler Order Number holds the chain together: the reflex report quotes it, so the
+original Order Placer can link a report it never ordered to its own order.
+
+The participants are the IHE actors [Order Placer](ActorDefinition-OrderPlacer.html),
+[Requestor](ActorDefinition-Requestor.html) and [Subcontractor](ActorDefinition-Subcontractor.html). In
+FHIR R4 a PlanDefinition can't reference an ActorDefinition, so each action names its actor in
+`participant.role`.
+
+### BPMN
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="PlanDefinition-ReflexOrder-bpmn.svg" alt="Reflex Order: BPMN"/>
+<br clear="all"/>
+<p class="figureTitle">Reflex Order: BPMN view of this PlanDefinition</p>
+
+The same process as a BPMN 2.0 diagram, generated from this PlanDefinition: one lane per actor, a task per
+action, and sequence flows from `relatedAction`. Download [PlanDefinition-ReflexOrder.bpmn](PlanDefinition-ReflexOrder.bpmn)
+to open it in a BPMN tool, such as bpmn.io or Camunda Modeler.

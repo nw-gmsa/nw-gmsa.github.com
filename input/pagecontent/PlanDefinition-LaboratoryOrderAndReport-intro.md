@@ -31,3 +31,13 @@ flowchart LR
 The participants are the IHE actors [Order Placer](ActorDefinition-OrderPlacer.html) and
 [Order Filler](ActorDefinition-OrderFiller.html). In FHIR R4 a PlanDefinition can't reference an
 ActorDefinition, so each action names its actor in `participant.role`.
+
+### BPMN
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="PlanDefinition-LaboratoryOrderAndReport-bpmn.svg" alt="Laboratory Order and Report: BPMN"/>
+<br clear="all"/>
+<p class="figureTitle">Laboratory Order and Report: BPMN view of this PlanDefinition</p>
+
+The same process as a BPMN 2.0 diagram, generated from this PlanDefinition: one lane per actor, a task per
+action, and sequence flows from `relatedAction`. Download [PlanDefinition-LaboratoryOrderAndReport.bpmn](PlanDefinition-LaboratoryOrderAndReport.bpmn)
+to open it in a BPMN tool, such as bpmn.io or Camunda Modeler.

@@ -191,6 +191,8 @@ Who has the responsibility for sending the genomic report to the Order Placer?
 
 For the Reflex Order, the original Order Identifier SHOULD be included in the order (ServiceRequest.basedOn)
 
+The process is defined as a FHIR workflow definition: [PlanDefinition: Reflex Order](PlanDefinition-ReflexOrder.html).
+
 ```mermaid
 sequenceDiagram
     participant OrderPlacer as Order Placer
@@ -213,6 +215,8 @@ sequenceDiagram
 Genomic Lab sub contracts to another Genomics Lab for testing.
 
 For the Sub Contracted Order, the original Order Identifier SHOULD be included in the order (ServiceRequest.basedOn)
+
+The process is defined as a FHIR workflow definition: [PlanDefinition: Sub-contracted Order](PlanDefinition-SubContractedOrder.html).
 
 ```mermaid
 sequenceDiagram

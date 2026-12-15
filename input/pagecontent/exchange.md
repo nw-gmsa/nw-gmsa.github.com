@@ -19,6 +19,37 @@ Systems, comes from systems engineering and describes how systems are built from
 Pattern 10, REST API, is the FHIR RESTful API, the main way FHIR is used for integration. Patterns 15
 and 16, API Gateway and API Composition, are patterns for APIs.
 
+#### The general pattern
+
+Across the use cases one pattern emerged:
+
+- **Source to destination** following the canonical model, in practice the NW standard HL7 v2.
+- A [Message Dispatcher](#7-message-dispatcher-one-message-many-systems) also sends a copy of each message to an **aggregate in a FHIR repository**.
+
+```mermaid
+flowchart LR
+    S["Source<br/>(Trust EPR, LIMS,<br/>analytic pipeline)"]
+    RIE["Regional Integration Engine"]
+    D["Destination<br/>(LIMS, Trust EPR)"]
+    FR[("FHIR repository<br/>aggregate")]
+    C["Consumers<br/>(shared care records,<br/>national services)"]
+
+    S -- "canonical model<br/>NW standard HL7 v2" --> RIE
+    RIE -- "canonical model<br/>NW standard HL7 v2" --> D
+    RIE -. "copy (Message Dispatcher)" .-> FR
+    FR -- "FHIR RESTful" --> C
+```
+
+The FHIR repository was off the shelf and came with a comprehensive FHIR
+RESTful API. That makes it very close to providing the
+[HL7 Europe / IHE Euridice EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/index.html).
+
+The repository also feeds back into the messages. A hospital needs the
+Account Number (Hospital Spell) and Placer Order Number to file a report
+against the right spell and order. Where a report arrives without them, the
+integration engine looks them up in the repository and adds them (see
+[Content Enricher](#5-message-enrichment-narrative-and-structured-results-in-one-report)).
+
 #### 1. Message Channel: the pipe between two systems
 
 A [Message Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageChannel.html)
@@ -126,7 +157,8 @@ yard beside the line. Wagons from earlier trains wait in its sidings.
 
 **The patient's genomic record is assembled during the pathway.** No single message carries the whole
 test request, so the repository builds it up as each message passes, correlated on the patient,
-order and specimen identifiers. Enrichment reads
+order and specimen identifiers (the aggregate of
+[Informatics and Implementation Models](InformaticsModels.html#assembling-the-aggregate-from-many-messages)). Enrichment reads
 from that assembled genomic record: by the time the report arrives, the order, sub-orders, work orders,
 specimens and structured results for the same request are already there. 
 
