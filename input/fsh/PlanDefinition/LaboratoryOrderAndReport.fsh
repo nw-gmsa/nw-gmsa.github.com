@@ -71,11 +71,21 @@ of scope.
 * action[=].description = "The Order Filler accepts or rejects the order, quoting the Order Placer Number, and tells the Order Placer."
 * action[=].participant[+].type = #device
 * action[=].participant[=].role.text = "Order Filler (laboratory LIMS)"
-* action[=].documentation[+].type = #depends-on
-* action[=].documentation[=].label = "Acknowledgement"
-* action[=].documentation[=].resource = Canonical(acknowledgement)
 * action[=].relatedAction[+].actionId = "lab-1"
 * action[=].relatedAction[=].relationship = #after-start
+* action[=].selectionBehavior = #exactly-one
+* action[=].action[+].id = "accept-order-accepted"
+* action[=].action[=].title = "Accept the order"
+* action[=].action[=].description = "The order is accepted, and the process continues."
+* action[=].action[=].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[=].action[=].code[=].text = "Task accepted"
+* action[=].action[=].output[+].type = #Task
+* action[=].action[+].id = "accept-order-rejected"
+* action[=].action[=].title = "Reject the order"
+* action[=].action[=].description = "The order is rejected, and the process stops."
+* action[=].action[=].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[=].action[=].code[=].text = "Task rejected"
+* action[=].action[=].output[+].type = #Task
 
 // 3. The laboratory performs the test
 * action[+].id = "perform-test"
@@ -137,3 +147,13 @@ of scope.
 * action[5].output[+].type = #DiagnosticReport
 * action[0].action[1].output[+].type = #ServiceRequest
 * action[3].output[+].type = #DiagnosticReport
+
+// O51 Task status signals: created when the order is placed, accepted or rejected when it is
+// received (a choice: rejected stops the process), completed when the whole order is complete (the
+// final report; an order may have several reports)
+* action[0].action[1].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[0].action[1].code[=].text = "Task created"
+* action[0].action[1].output[+].type = #Task
+* action[4].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[4].code[=].text = "Task completed"
+* action[4].output[+].type = #Task

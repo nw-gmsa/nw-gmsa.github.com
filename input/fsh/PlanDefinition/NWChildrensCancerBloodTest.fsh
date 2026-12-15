@@ -49,7 +49,7 @@ follow a similar pattern.
 * action[=].title = "Perform the test"
 * action[=].participant[+].type = #device
 * action[=].participant[=].role.text = "Laboratory (Order Filler)"
-* action[=].relatedAction[+].actionId = "lab-1"
+* action[=].relatedAction[+].actionId = "accept-order"
 * action[=].relatedAction[=].relationship = #after-end
 
 * action[+].id = "write-report"
@@ -122,11 +122,41 @@ follow a similar pattern.
 * action[1].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#S39
 * action[1].code[=].text = "Specimen collected"
 * action[1].output[+].type = #Specimen
-* action[3].trigger[+].type = #named-event
-* action[3].trigger[=].name = "Laboratory Order message (O21)"
 * action[6].trigger[+].type = #named-event
 * action[6].trigger[=].name = "Laboratory Report message (R01)"
-* action[3].output[+].type = #ServiceRequest
 * action[6].output[+].type = #DiagnosticReport
 * action[2].output[+].type = #ServiceRequest
 * action[4].output[+].type = #DiagnosticReport
+
+// O51 Task status signals: created when the order is placed, accepted or rejected when it is
+// received (a choice: rejected stops the process), completed when the whole order is complete (the
+// final report; an order may have several reports)
+* action[11].id = "accept-order"
+* action[11].title = "Accept or reject the order"
+* action[11].description = "The order is received and persisted. It is accepted (O51 Task accepted) and the process continues, or rejected (O51 Task rejected) and the process stops."
+* action[11].participant[+].type = #device
+* action[11].participant[=].role.text = "Laboratory (Order Filler)"
+* action[11].trigger[+].type = #named-event
+* action[11].trigger[=].name = "Laboratory Order message (O21)"
+* action[11].output[+].type = #ServiceRequest
+* action[11].relatedAction[+].actionId = "lab-1"
+* action[11].relatedAction[=].relationship = #after-end
+* action[11].selectionBehavior = #exactly-one
+* action[11].action[+].id = "accept-order-accepted"
+* action[11].action[=].title = "Accept the order"
+* action[11].action[=].description = "The order is accepted, and the process continues."
+* action[11].action[=].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[11].action[=].code[=].text = "Task accepted"
+* action[11].action[=].output[+].type = #Task
+* action[11].action[+].id = "accept-order-rejected"
+* action[11].action[=].title = "Reject the order"
+* action[11].action[=].description = "The order is rejected, and the process stops."
+* action[11].action[=].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[11].action[=].code[=].text = "Task rejected"
+* action[11].action[=].output[+].type = #Task
+* action[2].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[2].code[=].text = "Task created"
+* action[2].output[+].type = #Task
+* action[5].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[5].code[=].text = "Task completed"
+* action[5].output[+].type = #Task

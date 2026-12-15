@@ -28,12 +28,18 @@ generally a manual process.
 The same process as a BPMN 2.0 diagram, generated from this PlanDefinition: one lane per actor, a task per
 action, and sequence flows from `relatedAction`. **Messages** are BPMN message events, drawn as an
 envelope: filled where an action sends a message (the MessageDefinition it depends on, such as the O21
-laboratory order or R01 report), hollow where an action waits for one. **Signals**, the specimen events,
+laboratory order or R01 report), hollow where an action waits for one. The order's status is signalled as `O51` (the FHIR `Task` status): **created** when the order is placed,
+**accepted** or **rejected** when it is received, and **completed** only when the whole order is complete
+(the final report). Receiving an order is a choice, an action group with `selectionBehavior` exactly-one,
+drawn as a BPMN exclusive gateway (a diamond): accepted continues, rejected ends the process in a signal
+end event. **Signals**, the specimen events,
 are BPMN signal events, drawn as a triangle: filled where an action emits one (its HL7 Table 0003 code in
 `action.code`, such as S39, and the resource it changes in `action.output`), hollow where an action waits
 for one. What an action waits for is a `named-event` `action.trigger`: a message by its MessageDefinition
-label, or a signal. A **data store** (a cylinder) shows where an order or report is persisted. Both ends keep a copy in
-their own repository: the sender and the receiver of an order (LAB-1, LAB-35), and the laboratory that
-creates a report and its receiver (LAB-3, LAB-36). This is recorded as `action.output` ServiceRequest (the
-Order) or DiagnosticReport (the Report). Download [PlanDefinition-SpecimenEventTracking.bpmn](PlanDefinition-SpecimenEventTracking.bpmn)
+label, or a signal. A **data store** (a cylinder) shows where a record is persisted, named after the system it is written
+to: an Order Placer generally writes its orders and reports to a single Electronic Patient Record (EPR),
+and an Order Filler to a single Laboratory Information Management System (LIMS). Both ends keep a copy:
+the sender and the receiver of an order (LAB-1, LAB-35), and the laboratory that creates a report and its
+receiver (LAB-3, LAB-36). This is recorded as `action.output` ServiceRequest (the Order) or
+DiagnosticReport (the Report). Download [PlanDefinition-SpecimenEventTracking.bpmn](PlanDefinition-SpecimenEventTracking.bpmn)
 to open it in a BPMN tool, such as bpmn.io or Camunda Modeler.

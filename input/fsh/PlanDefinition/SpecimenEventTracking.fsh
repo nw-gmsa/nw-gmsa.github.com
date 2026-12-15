@@ -128,3 +128,10 @@ adopted here.
 * action[6].trigger[+].type = #named-event
 * action[6].trigger[=].name = "S44 Specimen rejected"
 * action[0].output[+].type = #ServiceRequest
+
+// O51 Task status signals: created when the order is placed, accepted or rejected when it is
+// received (a choice: rejected stops the process), completed when the whole order is complete (the
+// final report; an order may have several reports)
+* action[0].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[0].code[=].text = "Task created"
+* action[0].output[+].type = #Task

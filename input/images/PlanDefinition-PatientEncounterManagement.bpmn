@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_PatientEncounterManagement" targetNamespace="https://fhir.nwgenomics.nhs.uk/PlanDefinition/PatientEncounterManagement">
+  <bpmn:signal id="Signal_A01_Admit_visit_notification" name="A01 Admit/visit notification"/>
+  <bpmn:signal id="Signal_A02_Transfer_a_patient" name="A02 Transfer a patient"/>
+  <bpmn:signal id="Signal_A03_Discharge_end_visit" name="A03 Discharge/end visit"/>
+  <bpmn:collaboration id="Collaboration_PatientEncounterManagement">
+    <bpmn:participant id="Participant_PatientEncounterManagement" name="Admissions, Transfers and Discharges (IHE PAM Patient Encounter Management)" processRef="Process_PatientEncounterManagement"/>
+  </bpmn:collaboration>
+  <bpmn:dataStore id="DataStore_Encounter_repository" name="Encounter repository"/>
+  <bpmn:process id="Process_PatientEncounterManagement" name="Admissions, Transfers and Discharges (IHE PAM Patient Encounter Management)" isExecutable="false">
+    <bpmn:documentation>Generated from PlanDefinition/PatientEncounterManagement (https://fhir.nwgenomics.nhs.uk/PlanDefinition/PatientEncounterManagement).</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_0" name="PAS or EPR"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>admit</bpmn:flowNodeRef><bpmn:flowNodeRef>admit_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>transfer</bpmn:flowNodeRef><bpmn:flowNodeRef>transfer_throw_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>discharge</bpmn:flowNodeRef><bpmn:flowNodeRef>discharge_throw_signal</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Hospital systems"><bpmn:flowNodeRef>hospital-systems_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>hospital-systems</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_2" name="GP system"><bpmn:flowNodeRef>gp-system_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>gp-system</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Social care"><bpmn:flowNodeRef>social-care_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>social-care</bpmn:flowNodeRef><bpmn:flowNodeRef>end</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start"/>
+    <bpmn:userTask id="admit" name="Admit the patient"><bpmn:documentation>The patient is admitted, and the PAS or EPR persists the encounter (the hospital spell).</bpmn:documentation><bpmn:dataOutputAssociation id="admit_persists_0"><bpmn:targetRef>admit_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
+    <bpmn:dataStoreReference id="admit_store_0" dataStoreRef="DataStore_Encounter_repository" name="Encounter repository: Encounter"/>
+    <bpmn:intermediateThrowEvent id="admit_throw_signal" name="A01 Admit/visit notification"><bpmn:signalEventDefinition signalRef="Signal_A01_Admit_visit_notification"/></bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="transfer" name="Transfer the patient"><bpmn:documentation>Optional. The patient moves ward or bed, or to another care setting within the hospital.</bpmn:documentation><bpmn:dataOutputAssociation id="transfer_persists_0"><bpmn:targetRef>transfer_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
+    <bpmn:dataStoreReference id="transfer_store_0" dataStoreRef="DataStore_Encounter_repository" name="Encounter repository: Encounter"/>
+    <bpmn:intermediateThrowEvent id="transfer_throw_signal" name="A02 Transfer a patient"><bpmn:signalEventDefinition signalRef="Signal_A02_Transfer_a_patient"/></bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="discharge" name="Discharge the patient"><bpmn:documentation>The patient is discharged, and the encounter ends. The discharge summary is a document, sent separately.</bpmn:documentation><bpmn:dataOutputAssociation id="discharge_persists_0"><bpmn:targetRef>discharge_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
+    <bpmn:dataStoreReference id="discharge_store_0" dataStoreRef="DataStore_Encounter_repository" name="Encounter repository: Encounter"/>
+    <bpmn:intermediateThrowEvent id="discharge_throw_signal" name="A03 Discharge/end visit"><bpmn:signalEventDefinition signalRef="Signal_A03_Discharge_end_visit"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="hospital-systems_wait" name="A01 Admit/visit notification / A02 Transfer a patient / A03 Discharge/end visit"><bpmn:signalEventDefinition signalRef="Signal_A01_Admit_visit_notification"/><bpmn:signalEventDefinition signalRef="Signal_A02_Transfer_a_patient"/><bpmn:signalEventDefinition signalRef="Signal_A03_Discharge_end_visit"/></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="hospital-systems" name="Update the local encounter"><bpmn:documentation>Each hospital system, such as the LIMS, RIS, pharmacy and bed management, persists the encounter, so orders and results carry the right spell and location.</bpmn:documentation><bpmn:dataOutputAssociation id="hospital-systems_persists_0"><bpmn:targetRef>hospital-systems_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="hospital-systems_store_0" dataStoreRef="DataStore_Encounter_repository" name="Encounter repository: Encounter"/>
+    <bpmn:intermediateCatchEvent id="gp-system_wait" name="A01 Admit/visit notification / A03 Discharge/end visit"><bpmn:signalEventDefinition signalRef="Signal_A01_Admit_visit_notification"/><bpmn:signalEventDefinition signalRef="Signal_A03_Discharge_end_visit"/></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="gp-system" name="Admission and discharge noted"><bpmn:documentation>Optional. If the GP practice is on the patient&#x27;s pathway, the GP system records that the patient has been admitted and discharged.</bpmn:documentation><bpmn:dataOutputAssociation id="gp-system_persists_0"><bpmn:targetRef>gp-system_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="gp-system_store_0" dataStoreRef="DataStore_Encounter_repository" name="Encounter repository: Encounter"/>
+    <bpmn:intermediateCatchEvent id="social-care_wait" name="A01 Admit/visit notification / A03 Discharge/end visit"><bpmn:signalEventDefinition signalRef="Signal_A01_Admit_visit_notification"/><bpmn:signalEventDefinition signalRef="Signal_A03_Discharge_end_visit"/></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="social-care" name="Admission and discharge noted"><bpmn:documentation>Optional. If social care is on the patient&#x27;s pathway, for example arranging care for discharge, the social care system records the admission and discharge.</bpmn:documentation><bpmn:dataOutputAssociation id="social-care_persists_0"><bpmn:targetRef>social-care_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="social-care_store_0" dataStoreRef="DataStore_Encounter_repository" name="Encounter repository: Encounter"/>
+    <bpmn:endEvent id="end"/>
+    <bpmn:sequenceFlow id="flow-start" sourceRef="start" targetRef="admit"/>
+    <bpmn:sequenceFlow id="flow-admit-throw-signal" sourceRef="admit" targetRef="admit_throw_signal"/>
+    <bpmn:sequenceFlow id="flow-transfer-throw-signal" sourceRef="transfer" targetRef="transfer_throw_signal"/>
+    <bpmn:sequenceFlow id="flow-discharge-throw-signal" sourceRef="discharge" targetRef="discharge_throw_signal"/>
+    <bpmn:sequenceFlow id="flow-hospital-systems-wait" sourceRef="hospital-systems_wait" targetRef="hospital-systems"/>
+    <bpmn:sequenceFlow id="flow-gp-system-wait" sourceRef="gp-system_wait" targetRef="gp-system"/>
+    <bpmn:sequenceFlow id="flow-social-care-wait" sourceRef="social-care_wait" targetRef="social-care"/>
+    <bpmn:sequenceFlow id="flow-0" sourceRef="admit_throw_signal" targetRef="transfer"/>
+    <bpmn:sequenceFlow id="flow-1" sourceRef="admit_throw_signal" targetRef="discharge"/>
+    <bpmn:sequenceFlow id="flow-2" sourceRef="transfer_throw_signal" targetRef="discharge"/>
+    <bpmn:sequenceFlow id="flow-3" sourceRef="discharge_throw_signal" targetRef="hospital-systems_wait"/>
+    <bpmn:sequenceFlow id="flow-4" sourceRef="discharge_throw_signal" targetRef="gp-system_wait"/>
+    <bpmn:sequenceFlow id="flow-5" sourceRef="discharge_throw_signal" targetRef="social-care_wait"/>
+    <bpmn:sequenceFlow id="flow-end-0" sourceRef="hospital-systems" targetRef="end"/>
+    <bpmn:sequenceFlow id="flow-end-1" sourceRef="gp-system" targetRef="end"/>
+    <bpmn:sequenceFlow id="flow-end-2" sourceRef="social-care" targetRef="end"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_PatientEncounterManagement"><bpmndi:BPMNPlane id="Plane_PatientEncounterManagement" bpmnElement="Collaboration_PatientEncounterManagement">
+    <bpmndi:BPMNShape id="Participant_PatientEncounterManagement_di" bpmnElement="Participant_PatientEncounterManagement" isHorizontal="true"><dc:Bounds x="0" y="0" width="1180" height="640"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1150" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="160" width="1150" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="320" width="1150" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true"><dc:Bounds x="30" y="480" width="1150" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="admit_di" bpmnElement="admit"><dc:Bounds x="240" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="admit_throw_signal_di" bpmnElement="admit_throw_signal"><dc:Bounds x="378" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="admit_store_0_di" bpmnElement="admit_store_0"><dc:Bounds x="280.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="admit_persists_0_di" bpmnElement="admit_persists_0"><di:waypoint x="305.0" y="110.0"/><di:waypoint x="305.0" y="124.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="transfer_di" bpmnElement="transfer"><dc:Bounds x="460" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="transfer_throw_signal_di" bpmnElement="transfer_throw_signal"><dc:Bounds x="598" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="transfer_store_0_di" bpmnElement="transfer_store_0"><dc:Bounds x="500.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="transfer_persists_0_di" bpmnElement="transfer_persists_0"><di:waypoint x="525.0" y="110.0"/><di:waypoint x="525.0" y="124.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="discharge_di" bpmnElement="discharge"><dc:Bounds x="680" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="discharge_throw_signal_di" bpmnElement="discharge_throw_signal"><dc:Bounds x="818" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="discharge_store_0_di" bpmnElement="discharge_store_0"><dc:Bounds x="720.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="discharge_persists_0_di" bpmnElement="discharge_persists_0"><di:waypoint x="745.0" y="110.0"/><di:waypoint x="745.0" y="124.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="hospital-systems_di" bpmnElement="hospital-systems"><dc:Bounds x="900" y="210.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="hospital-systems_wait_di" bpmnElement="hospital-systems_wait"><dc:Bounds x="856" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="hospital-systems_store_0_di" bpmnElement="hospital-systems_store_0"><dc:Bounds x="940.0" y="284.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="hospital-systems_persists_0_di" bpmnElement="hospital-systems_persists_0"><di:waypoint x="965.0" y="270.0"/><di:waypoint x="965.0" y="284.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="gp-system_di" bpmnElement="gp-system"><dc:Bounds x="900" y="370.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="gp-system_wait_di" bpmnElement="gp-system_wait"><dc:Bounds x="856" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="gp-system_store_0_di" bpmnElement="gp-system_store_0"><dc:Bounds x="940.0" y="444.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="gp-system_persists_0_di" bpmnElement="gp-system_persists_0"><di:waypoint x="965.0" y="430.0"/><di:waypoint x="965.0" y="444.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="social-care_di" bpmnElement="social-care"><dc:Bounds x="900" y="530.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="social-care_wait_di" bpmnElement="social-care_wait"><dc:Bounds x="856" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="social-care_store_0_di" bpmnElement="social-care_store_0"><dc:Bounds x="940.0" y="604.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="social-care_persists_0_di" bpmnElement="social-care_persists_0"><di:waypoint x="965.0" y="590.0"/><di:waypoint x="965.0" y="604.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="1112" y="542.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="185" y="80.0"/><di:waypoint x="240" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-admit-throw-signal_di" bpmnElement="flow-admit-throw-signal"><di:waypoint x="370" y="80.0"/><di:waypoint x="396" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-transfer-throw-signal_di" bpmnElement="flow-transfer-throw-signal"><di:waypoint x="590" y="80.0"/><di:waypoint x="616" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-discharge-throw-signal_di" bpmnElement="flow-discharge-throw-signal"><di:waypoint x="810" y="80.0"/><di:waypoint x="836" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-hospital-systems-wait_di" bpmnElement="flow-hospital-systems-wait"><di:waypoint x="874" y="240.0"/><di:waypoint x="900" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-gp-system-wait_di" bpmnElement="flow-gp-system-wait"><di:waypoint x="874" y="400.0"/><di:waypoint x="900" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-social-care-wait_di" bpmnElement="flow-social-care-wait"><di:waypoint x="874" y="560.0"/><di:waypoint x="900" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="409" y="80.0"/><di:waypoint x="460" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="409" y="80.0"/><di:waypoint x="680" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="629" y="80.0"/><di:waypoint x="680" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="849" y="80.0"/><di:waypoint x="845" y="80.0"/><di:waypoint x="845" y="240.0"/><di:waypoint x="861" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="849" y="80.0"/><di:waypoint x="845" y="80.0"/><di:waypoint x="845" y="400.0"/><di:waypoint x="861" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="849" y="80.0"/><di:waypoint x="845" y="80.0"/><di:waypoint x="845" y="560.0"/><di:waypoint x="861" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="1030" y="240.0"/><di:waypoint x="1099" y="240.0"/><di:waypoint x="1099" y="560.0"/><di:waypoint x="1115" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-1_di" bpmnElement="flow-end-1"><di:waypoint x="1030" y="400.0"/><di:waypoint x="1099" y="400.0"/><di:waypoint x="1099" y="560.0"/><di:waypoint x="1115" y="560.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-2_di" bpmnElement="flow-end-2"><di:waypoint x="1030" y="560.0"/><di:waypoint x="1115" y="560.0"/></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

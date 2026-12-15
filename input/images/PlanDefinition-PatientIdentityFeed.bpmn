@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_PatientIdentityFeed" targetNamespace="https://fhir.nwgenomics.nhs.uk/PlanDefinition/PatientIdentityFeed">
+  <bpmn:signal id="Signal_A04_Register_a_patient" name="A04 Register a patient"/>
+  <bpmn:signal id="Signal_A08_Update_patient_information" name="A08 Update patient information"/>
+  <bpmn:signal id="Signal_A40_Merge_patient" name="A40 Merge patient"/>
+  <bpmn:signal id="Signal_A31_Update_person_information" name="A31 Update person information"/>
+  <bpmn:collaboration id="Collaboration_PatientIdentityFeed">
+    <bpmn:participant id="Participant_PatientIdentityFeed" name="Patient Demographics Update (IHE PIX)" processRef="Process_PatientIdentityFeed"/>
+  </bpmn:collaboration>
+  <bpmn:dataStore id="DataStore_Patient_Identity_Registry" name="Patient Identity Registry"/>
+  <bpmn:dataStore id="DataStore_Patient_Identifier_Cross_reference_Manager" name="Patient Identifier Cross-reference Manager"/>
+  <bpmn:process id="Process_PatientIdentityFeed" name="Patient Demographics Update (IHE PIX)" isExecutable="false">
+    <bpmn:documentation>Generated from PlanDefinition/PatientIdentityFeed (https://fhir.nwgenomics.nhs.uk/PlanDefinition/PatientIdentityFeed).</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_0" name="PAS or EPR"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>update-patient</bpmn:flowNodeRef><bpmn:flowNodeRef>update-patient_throw_signal</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_1" name="PIX Manager"><bpmn:flowNodeRef>cross-reference_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>cross-reference</bpmn:flowNodeRef><bpmn:flowNodeRef>cross-reference_throw_signal</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Hospital systems"><bpmn:flowNodeRef>update-local-patient_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>update-local-patient</bpmn:flowNodeRef><bpmn:flowNodeRef>end</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start"/>
+    <bpmn:userTask id="update-patient" name="Register or update the patient"><bpmn:documentation>The PAS or EPR registers the patient, updates their demographics, or merges two records, and persists the patient. Each change is signalled as a Patient Identity Feed (ITI-8).</bpmn:documentation><bpmn:dataOutputAssociation id="update-patient_persists_0"><bpmn:targetRef>update-patient_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
+    <bpmn:dataStoreReference id="update-patient_store_0" dataStoreRef="DataStore_Patient_Identity_Registry" name="Patient Identity Registry: Patient"/>
+    <bpmn:intermediateThrowEvent id="update-patient_throw_signal" name="A04 Register a patient / A08 Update patient information / A40 Merge patient"><bpmn:signalEventDefinition signalRef="Signal_A04_Register_a_patient"/><bpmn:signalEventDefinition signalRef="Signal_A08_Update_patient_information"/><bpmn:signalEventDefinition signalRef="Signal_A40_Merge_patient"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="cross-reference_wait" name="A04 Register a patient / A08 Update patient information / A40 Merge patient"><bpmn:signalEventDefinition signalRef="Signal_A04_Register_a_patient"/><bpmn:signalEventDefinition signalRef="Signal_A08_Update_patient_information"/><bpmn:signalEventDefinition signalRef="Signal_A40_Merge_patient"/></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="cross-reference" name="Cross-reference the identifiers"><bpmn:documentation>The PIX Manager links the patient&#x27;s identifiers across the hospital&#x27;s systems, such as the PAS number, the NHS Number and each system&#x27;s local identifier, and writes the cross-reference to the Patient Identifier Cross-reference Manager.</bpmn:documentation><bpmn:dataOutputAssociation id="cross-reference_persists_0"><bpmn:targetRef>cross-reference_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="cross-reference_store_0" dataStoreRef="DataStore_Patient_Identifier_Cross_reference_Manager" name="Patient Identifier Cross-reference Manager: Patient"/>
+    <bpmn:intermediateThrowEvent id="cross-reference_throw_signal" name="A31 Update person information"><bpmn:signalEventDefinition signalRef="Signal_A31_Update_person_information"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="update-local-patient_wait" name="A31 Update person information"><bpmn:signalEventDefinition signalRef="Signal_A31_Update_person_information"/></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="update-local-patient" name="Update the local patient"><bpmn:documentation>Each PIX Consumer, such as the LIMS, RIS or pharmacy system, updates the patient in its own repository. A consumer can also query the PIX Manager for the patient&#x27;s identifiers (ITI-9).</bpmn:documentation><bpmn:dataOutputAssociation id="update-local-patient_persists_0"><bpmn:targetRef>update-local-patient_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="update-local-patient_store_0" dataStoreRef="DataStore_Patient_Identity_Registry" name="Patient Identity Registry: Patient"/>
+    <bpmn:endEvent id="end"/>
+    <bpmn:sequenceFlow id="flow-start" sourceRef="start" targetRef="update-patient"/>
+    <bpmn:sequenceFlow id="flow-update-patient-throw-signal" sourceRef="update-patient" targetRef="update-patient_throw_signal"/>
+    <bpmn:sequenceFlow id="flow-cross-reference-wait" sourceRef="cross-reference_wait" targetRef="cross-reference"/>
+    <bpmn:sequenceFlow id="flow-cross-reference-throw-signal" sourceRef="cross-reference" targetRef="cross-reference_throw_signal"/>
+    <bpmn:sequenceFlow id="flow-update-local-patient-wait" sourceRef="update-local-patient_wait" targetRef="update-local-patient"/>
+    <bpmn:sequenceFlow id="flow-0" sourceRef="update-patient_throw_signal" targetRef="cross-reference_wait"/>
+    <bpmn:sequenceFlow id="flow-1" sourceRef="cross-reference_throw_signal" targetRef="update-local-patient_wait"/>
+    <bpmn:sequenceFlow id="flow-end-0" sourceRef="update-local-patient" targetRef="end"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_PatientIdentityFeed"><bpmndi:BPMNPlane id="Plane_PatientIdentityFeed" bpmnElement="Collaboration_PatientIdentityFeed">
+    <bpmndi:BPMNShape id="Participant_PatientIdentityFeed_di" bpmnElement="Participant_PatientIdentityFeed" isHorizontal="true"><dc:Bounds x="0" y="0" width="1180" height="480"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1150" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="160" width="1150" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="320" width="1150" height="160"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="update-patient_di" bpmnElement="update-patient"><dc:Bounds x="240" y="50.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="update-patient_throw_signal_di" bpmnElement="update-patient_throw_signal"><dc:Bounds x="378" y="62.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="update-patient_store_0_di" bpmnElement="update-patient_store_0"><dc:Bounds x="280.0" y="124.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="update-patient_persists_0_di" bpmnElement="update-patient_persists_0"><di:waypoint x="305.0" y="110.0"/><di:waypoint x="305.0" y="124.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="cross-reference_di" bpmnElement="cross-reference"><dc:Bounds x="460" y="210.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cross-reference_wait_di" bpmnElement="cross-reference_wait"><dc:Bounds x="416" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cross-reference_throw_signal_di" bpmnElement="cross-reference_throw_signal"><dc:Bounds x="598" y="222.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cross-reference_store_0_di" bpmnElement="cross-reference_store_0"><dc:Bounds x="500.0" y="284.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="cross-reference_persists_0_di" bpmnElement="cross-reference_persists_0"><di:waypoint x="525.0" y="270.0"/><di:waypoint x="525.0" y="284.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="update-local-patient_di" bpmnElement="update-local-patient"><dc:Bounds x="680" y="370.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="update-local-patient_wait_di" bpmnElement="update-local-patient_wait"><dc:Bounds x="636" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="update-local-patient_store_0_di" bpmnElement="update-local-patient_store_0"><dc:Bounds x="720.0" y="444.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="update-local-patient_persists_0_di" bpmnElement="update-local-patient_persists_0"><di:waypoint x="745.0" y="430.0"/><di:waypoint x="745.0" y="444.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="892" y="382.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="185" y="80.0"/><di:waypoint x="240" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-update-patient-throw-signal_di" bpmnElement="flow-update-patient-throw-signal"><di:waypoint x="370" y="80.0"/><di:waypoint x="396" y="80.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-cross-reference-wait_di" bpmnElement="flow-cross-reference-wait"><di:waypoint x="434" y="240.0"/><di:waypoint x="460" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-cross-reference-throw-signal_di" bpmnElement="flow-cross-reference-throw-signal"><di:waypoint x="590" y="240.0"/><di:waypoint x="616" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-update-local-patient-wait_di" bpmnElement="flow-update-local-patient-wait"><di:waypoint x="654" y="400.0"/><di:waypoint x="680" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="409" y="80.0"/><di:waypoint x="405" y="80.0"/><di:waypoint x="405" y="240.0"/><di:waypoint x="421" y="240.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="629" y="240.0"/><di:waypoint x="625" y="240.0"/><di:waypoint x="625" y="400.0"/><di:waypoint x="641" y="400.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="810" y="400.0"/><di:waypoint x="895" y="400.0"/></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

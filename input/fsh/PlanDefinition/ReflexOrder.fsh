@@ -39,7 +39,7 @@ report quotes it, so the original Order Placer can link a report it never ordere
 * action[=].description = "The first laboratory performs its test. The result needs following up, for example with a genomic panel."
 * action[=].participant[+].type = #device
 * action[=].participant[=].role.text = "Requestor (Order Filler, e.g. pathology laboratory)"
-* action[=].relatedAction[+].actionId = "lab-1"
+* action[=].relatedAction[+].actionId = "accept-order"
 * action[=].relatedAction[=].relationship = #after-end
 
 // 3. LAB-3: the first laboratory reports its own result
@@ -75,7 +75,7 @@ quoting the first laboratory's Filler Order Number. The specimen is shipped with
 * action[=].title = "Perform the reflex test and write the report"
 * action[=].participant[+].type = #device
 * action[=].participant[=].role.text = "Subcontractor (Order Filler, e.g. genomics laboratory)"
-* action[=].relatedAction[+].actionId = "lab-35"
+* action[=].relatedAction[+].actionId = "accept-reflex-order"
 * action[=].relatedAction[=].relationship = #after-end
 
 // 6. LAB-36: the reflex report, back to the first laboratory
@@ -118,19 +118,75 @@ quoting the first laboratory's Filler Order Number. The specimen is shipped with
 // sender and the receiver of an order (LAB-1, LAB-35) persist the Order, and the laboratory that
 // creates a report persists it, as does the receiver of a report (LAB-3, LAB-36). This is
 // action.output ServiceRequest (the Order) or DiagnosticReport (the Report)
-* action[1].trigger[+].type = #named-event
-* action[1].trigger[=].name = "Laboratory Order message (O21)"
-* action[4].trigger[+].type = #named-event
-* action[4].trigger[=].name = "Reflex order message (O21)"
 * action[6].trigger[+].type = #named-event
 * action[6].trigger[=].name = "Report message (R01)"
 * action[7].trigger[+].type = #named-event
 * action[7].trigger[=].name = "Laboratory Report message (R01)"
-* action[1].output[+].type = #ServiceRequest
-* action[4].output[+].type = #ServiceRequest
 * action[6].output[+].type = #DiagnosticReport
 * action[7].output[+].type = #DiagnosticReport
 * action[0].output[+].type = #ServiceRequest
 * action[2].output[+].type = #DiagnosticReport
 * action[3].output[+].type = #ServiceRequest
 * action[4].output[+].type = #DiagnosticReport
+
+// O51 Task status signals: created when the order is placed, accepted or rejected when it is
+// received (a choice: rejected stops the process), completed when the whole order is complete (the
+// final report; an order may have several reports)
+* action[8].id = "accept-order"
+* action[8].title = "Accept or reject the order"
+* action[8].description = "The order is received and persisted. It is accepted (O51 Task accepted) and the process continues, or rejected (O51 Task rejected) and the process stops."
+* action[8].participant[+].type = #device
+* action[8].participant[=].role.text = "Requestor (e.g. pathology)"
+* action[8].trigger[+].type = #named-event
+* action[8].trigger[=].name = "Laboratory Order message (O21)"
+* action[8].output[+].type = #ServiceRequest
+* action[8].relatedAction[+].actionId = "lab-1"
+* action[8].relatedAction[=].relationship = #after-end
+* action[8].selectionBehavior = #exactly-one
+* action[8].action[+].id = "accept-order-accepted"
+* action[8].action[=].title = "Accept the order"
+* action[8].action[=].description = "The order is accepted, and the process continues."
+* action[8].action[=].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[8].action[=].code[=].text = "Task accepted"
+* action[8].action[=].output[+].type = #Task
+* action[8].action[+].id = "accept-order-rejected"
+* action[8].action[=].title = "Reject the order"
+* action[8].action[=].description = "The order is rejected, and the process stops."
+* action[8].action[=].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[8].action[=].code[=].text = "Task rejected"
+* action[8].action[=].output[+].type = #Task
+* action[9].id = "accept-reflex-order"
+* action[9].title = "Accept or reject the reflex order"
+* action[9].description = "The reflex order is received and persisted. It is accepted (O51 Task accepted) and the process continues, or rejected (O51 Task rejected) and the process stops."
+* action[9].participant[+].type = #device
+* action[9].participant[=].role.text = "Subcontractor (e.g. genomics)"
+* action[9].trigger[+].type = #named-event
+* action[9].trigger[=].name = "Reflex order message (O21)"
+* action[9].output[+].type = #ServiceRequest
+* action[9].relatedAction[+].actionId = "lab-35"
+* action[9].relatedAction[=].relationship = #after-end
+* action[9].selectionBehavior = #exactly-one
+* action[9].action[+].id = "accept-reflex-order-accepted"
+* action[9].action[=].title = "Accept the reflex order"
+* action[9].action[=].description = "The reflex order is accepted, and the process continues."
+* action[9].action[=].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[9].action[=].code[=].text = "Task accepted"
+* action[9].action[=].output[+].type = #Task
+* action[9].action[+].id = "accept-reflex-order-rejected"
+* action[9].action[=].title = "Reject the reflex order"
+* action[9].action[=].description = "The reflex order is rejected, and the process stops."
+* action[9].action[=].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[9].action[=].code[=].text = "Task rejected"
+* action[9].action[=].output[+].type = #Task
+* action[0].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[0].code[=].text = "Task created"
+* action[0].output[+].type = #Task
+* action[3].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[3].code[=].text = "Task created"
+* action[3].output[+].type = #Task
+* action[5].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[5].code[=].text = "Task completed"
+* action[5].output[+].type = #Task
+* action[6].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* action[6].code[=].text = "Task completed"
+* action[6].output[+].type = #Task
