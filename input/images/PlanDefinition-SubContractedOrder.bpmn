@@ -1,68 +1,104 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_SubContractedOrder" targetNamespace="https://fhir.nwgenomics.nhs.uk/PlanDefinition/SubContractedOrder">
+  <bpmn:message id="Message_Laboratory_Order_message_O21" name="Laboratory Order message (O21)"/>
+  <bpmn:message id="Message_Sub_order_message_O21" name="Sub-order message (O21)"/>
+  <bpmn:message id="Message_Results_message_R01" name="Results message (R01)"/>
+  <bpmn:message id="Message_Laboratory_Report_message_R01" name="Laboratory Report message (R01)"/>
   <bpmn:collaboration id="Collaboration_SubContractedOrder">
     <bpmn:participant id="Participant_SubContractedOrder" name="Sub-contracted Order (LAB-35 and LAB-36)" processRef="Process_SubContractedOrder"/>
   </bpmn:collaboration>
   <bpmn:process id="Process_SubContractedOrder" name="Sub-contracted Order (LAB-35 and LAB-36)" isExecutable="false">
     <bpmn:documentation>Generated from PlanDefinition/SubContractedOrder (https://fhir.nwgenomics.nhs.uk/PlanDefinition/SubContractedOrder).</bpmn:documentation>
     <bpmn:laneSet id="LaneSet_1">
-      <bpmn:lane id="Lane_0" name="Order Placer">
-        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>lab-1</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>close-loop</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_1" name="Requestor">
-        <bpmn:flowNodeRef>requestor-test</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>lab-35</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>lab-3</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_2" name="Subcontractor">
-        <bpmn:flowNodeRef>subcontractor-test</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>lab-36</bpmn:flowNodeRef>
-      </bpmn:lane>
+      <bpmn:lane id="Lane_0" name="Order Placer"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-1</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-1_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>close-loop_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>close-loop</bpmn:flowNodeRef><bpmn:flowNodeRef>end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Requestor"><bpmn:flowNodeRef>requestor-test_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>requestor-test</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-35</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-35_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-3_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-3</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-3_signal</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Subcontractor"><bpmn:flowNodeRef>subcontractor-test_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>subcontractor-test</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-36</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-36_signal</bpmn:flowNodeRef></bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="start"/>
-    <bpmn:sendTask id="lab-1" name="Laboratory Order (LAB-1)"><bpmn:documentation>The Order Placer orders the test from laboratory A, which gives it its Filler Order Number.</bpmn:documentation></bpmn:sendTask>
-    <bpmn:serviceTask id="requestor-test" name="Perform part of the test (optional)"><bpmn:documentation>Optional. Laboratory A may perform part of the test itself before sub-contracting the rest.</bpmn:documentation></bpmn:serviceTask>
-    <bpmn:sendTask id="lab-35" name="Sub-order (LAB-35)"><bpmn:documentation>Laboratory A sends the sub-order to laboratory B: a ServiceRequest with intent filler-order, based on the
+    <bpmn:serviceTask id="lab-1" name="Laboratory Order (LAB-1)"><bpmn:documentation>The Order Placer orders the test from laboratory A, which gives it its Filler Order Number.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="lab-1_signal" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="requestor-test_wait" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="requestor-test" name="Perform part of the test (optional)"><bpmn:documentation>Optional. Laboratory A may perform part of the test itself before sub-contracting the rest.</bpmn:documentation><bpmn:dataOutputAssociation id="requestor-test_persists_0"><bpmn:targetRef>requestor-test_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="requestor-test_store_0" name="Order repository (Requestor)"/>
+    <bpmn:serviceTask id="lab-35" name="Sub-order (LAB-35)"><bpmn:documentation>Laboratory A sends the sub-order to laboratory B: a ServiceRequest with intent filler-order, based on the
 original order, whose placer number is laboratory A&#x27;s Filler Order Number. The specimen is shipped with
-it, and laboratory B accepts or rejects the sub-order.</bpmn:documentation></bpmn:sendTask>
-    <bpmn:serviceTask id="subcontractor-test" name="Perform the test and write the report"></bpmn:serviceTask>
-    <bpmn:sendTask id="lab-36" name="Sub-order results (LAB-36)"><bpmn:documentation>Laboratory B returns its results to laboratory A, quoting laboratory A&#x27;s number and its own.</bpmn:documentation></bpmn:sendTask>
-    <bpmn:sendTask id="lab-3" name="Laboratory Report (LAB-3)"><bpmn:documentation>Laboratory A reports to the Order Placer in its own report, which includes laboratory B&#x27;s results, quoting the Order Placer Number and its Filler Order Number.</bpmn:documentation></bpmn:sendTask>
-    <bpmn:serviceTask id="close-loop" name="Close the loop"><bpmn:documentation>The Order Placer matches the report to its own order. It deals only with laboratory A.</bpmn:documentation></bpmn:serviceTask>
+it, and laboratory B accepts or rejects the sub-order.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="lab-35_signal" name="Sub-order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Sub_order_message_O21"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="subcontractor-test_wait" name="Sub-order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Sub_order_message_O21"/></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="subcontractor-test" name="Perform the test and write the report"><bpmn:dataOutputAssociation id="subcontractor-test_persists_0"><bpmn:targetRef>subcontractor-test_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="subcontractor-test_store_0" name="Order repository (Subcontractor)"/>
+    <bpmn:serviceTask id="lab-36" name="Sub-order results (LAB-36)"><bpmn:documentation>Laboratory B returns its results to laboratory A, quoting laboratory A&#x27;s number and its own.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="lab-36_signal" name="Results message (R01)"><bpmn:messageEventDefinition messageRef="Message_Results_message_R01"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="lab-3_wait" name="Results message (R01)"><bpmn:messageEventDefinition messageRef="Message_Results_message_R01"/></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="lab-3" name="Laboratory Report (LAB-3)"><bpmn:documentation>Laboratory A reports to the Order Placer in its own report, which includes laboratory B&#x27;s results, quoting the Order Placer Number and its Filler Order Number.</bpmn:documentation><bpmn:dataOutputAssociation id="lab-3_persists_0"><bpmn:targetRef>lab-3_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="lab-3_store_0" name="Report repository (Requestor)"/>
+    <bpmn:intermediateThrowEvent id="lab-3_signal" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="close-loop_wait" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="close-loop" name="Close the loop"><bpmn:documentation>The Order Placer matches the report to its own order. It deals only with laboratory A.</bpmn:documentation><bpmn:dataOutputAssociation id="close-loop_persists_0"><bpmn:targetRef>close-loop_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="close-loop_store_0" name="Report repository (Order Placer)"/>
     <bpmn:endEvent id="end"/>
     <bpmn:sequenceFlow id="flow-start" sourceRef="start" targetRef="lab-1"/>
-    <bpmn:sequenceFlow id="flow-0" sourceRef="lab-1" targetRef="requestor-test"/>
+    <bpmn:sequenceFlow id="flow-lab-1-signal" sourceRef="lab-1" targetRef="lab-1_signal"/>
+    <bpmn:sequenceFlow id="flow-requestor-test-wait" sourceRef="requestor-test_wait" targetRef="requestor-test"/>
+    <bpmn:sequenceFlow id="flow-lab-35-signal" sourceRef="lab-35" targetRef="lab-35_signal"/>
+    <bpmn:sequenceFlow id="flow-subcontractor-test-wait" sourceRef="subcontractor-test_wait" targetRef="subcontractor-test"/>
+    <bpmn:sequenceFlow id="flow-lab-36-signal" sourceRef="lab-36" targetRef="lab-36_signal"/>
+    <bpmn:sequenceFlow id="flow-lab-3-wait" sourceRef="lab-3_wait" targetRef="lab-3"/>
+    <bpmn:sequenceFlow id="flow-lab-3-signal" sourceRef="lab-3" targetRef="lab-3_signal"/>
+    <bpmn:sequenceFlow id="flow-close-loop-wait" sourceRef="close-loop_wait" targetRef="close-loop"/>
+    <bpmn:sequenceFlow id="flow-0" sourceRef="lab-1_signal" targetRef="requestor-test_wait"/>
     <bpmn:sequenceFlow id="flow-1" sourceRef="requestor-test" targetRef="lab-35"/>
-    <bpmn:sequenceFlow id="flow-2" sourceRef="lab-35" targetRef="subcontractor-test"/>
+    <bpmn:sequenceFlow id="flow-2" sourceRef="lab-35_signal" targetRef="subcontractor-test_wait"/>
     <bpmn:sequenceFlow id="flow-3" sourceRef="subcontractor-test" targetRef="lab-36"/>
-    <bpmn:sequenceFlow id="flow-4" sourceRef="lab-36" targetRef="lab-3"/>
-    <bpmn:sequenceFlow id="flow-5" sourceRef="lab-3" targetRef="close-loop"/>
+    <bpmn:sequenceFlow id="flow-4" sourceRef="lab-36_signal" targetRef="lab-3_wait"/>
+    <bpmn:sequenceFlow id="flow-5" sourceRef="lab-3_signal" targetRef="close-loop_wait"/>
     <bpmn:sequenceFlow id="flow-end-0" sourceRef="close-loop" targetRef="end"/>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_SubContractedOrder"><bpmndi:BPMNPlane id="Plane_SubContractedOrder" bpmnElement="Collaboration_SubContractedOrder">
-    <bpmndi:BPMNShape id="Participant_SubContractedOrder_di" bpmnElement="Participant_SubContractedOrder" isHorizontal="true"><dc:Bounds x="0" y="0" width="1465" height="330"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1435" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="110" width="1435" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="220" width="1435" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="37.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="lab-1_di" bpmnElement="lab-1"><dc:Bounds x="220" y="25.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="requestor-test_di" bpmnElement="requestor-test"><dc:Bounds x="385" y="135.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="lab-35_di" bpmnElement="lab-35"><dc:Bounds x="550" y="135.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="subcontractor-test_di" bpmnElement="subcontractor-test"><dc:Bounds x="715" y="245.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="lab-36_di" bpmnElement="lab-36"><dc:Bounds x="880" y="245.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="lab-3_di" bpmnElement="lab-3"><dc:Bounds x="1045" y="135.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="close-loop_di" bpmnElement="close-loop"><dc:Bounds x="1210" y="25.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="1367" y="37.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="170" y="55.0"/><di:waypoint x="220" y="55.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="350" y="55.0"/><di:waypoint x="367" y="55.0"/><di:waypoint x="367" y="165.0"/><di:waypoint x="385" y="165.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="515" y="165.0"/><di:waypoint x="550" y="165.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="680" y="165.0"/><di:waypoint x="697" y="165.0"/><di:waypoint x="697" y="275.0"/><di:waypoint x="715" y="275.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="845" y="275.0"/><di:waypoint x="880" y="275.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="1010" y="275.0"/><di:waypoint x="1027" y="275.0"/><di:waypoint x="1027" y="165.0"/><di:waypoint x="1045" y="165.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="1175" y="165.0"/><di:waypoint x="1192" y="165.0"/><di:waypoint x="1192" y="55.0"/><di:waypoint x="1210" y="55.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="1340" y="55.0"/><di:waypoint x="1367" y="55.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="Participant_SubContractedOrder_di" bpmnElement="Participant_SubContractedOrder" isHorizontal="true"><dc:Bounds x="0" y="0" width="1840" height="450"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1810" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="150" width="1810" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="300" width="1810" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-1_di" bpmnElement="lab-1"><dc:Bounds x="240" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-1_signal_di" bpmnElement="lab-1_signal"><dc:Bounds x="378" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="requestor-test_di" bpmnElement="requestor-test"><dc:Bounds x="460" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="requestor-test_wait_di" bpmnElement="requestor-test_wait"><dc:Bounds x="416" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="requestor-test_store_0_di" bpmnElement="requestor-test_store_0"><dc:Bounds x="500.0" y="269.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="requestor-test_persists_0_di" bpmnElement="requestor-test_persists_0"><di:waypoint x="525.0" y="255.0"/><di:waypoint x="525.0" y="269.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="lab-35_di" bpmnElement="lab-35"><dc:Bounds x="680" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-35_signal_di" bpmnElement="lab-35_signal"><dc:Bounds x="818" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="subcontractor-test_di" bpmnElement="subcontractor-test"><dc:Bounds x="900" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="subcontractor-test_wait_di" bpmnElement="subcontractor-test_wait"><dc:Bounds x="856" y="357.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="subcontractor-test_store_0_di" bpmnElement="subcontractor-test_store_0"><dc:Bounds x="940.0" y="419.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="subcontractor-test_persists_0_di" bpmnElement="subcontractor-test_persists_0"><di:waypoint x="965.0" y="405.0"/><di:waypoint x="965.0" y="419.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="lab-36_di" bpmnElement="lab-36"><dc:Bounds x="1120" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-36_signal_di" bpmnElement="lab-36_signal"><dc:Bounds x="1258" y="357.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-3_di" bpmnElement="lab-3"><dc:Bounds x="1340" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-3_wait_di" bpmnElement="lab-3_wait"><dc:Bounds x="1296" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-3_signal_di" bpmnElement="lab-3_signal"><dc:Bounds x="1478" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-3_store_0_di" bpmnElement="lab-3_store_0"><dc:Bounds x="1380.0" y="269.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="lab-3_persists_0_di" bpmnElement="lab-3_persists_0"><di:waypoint x="1405.0" y="255.0"/><di:waypoint x="1405.0" y="269.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="close-loop_di" bpmnElement="close-loop"><dc:Bounds x="1560" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="close-loop_wait_di" bpmnElement="close-loop_wait"><dc:Bounds x="1516" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="close-loop_store_0_di" bpmnElement="close-loop_store_0"><dc:Bounds x="1600.0" y="119.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="close-loop_persists_0_di" bpmnElement="close-loop_persists_0"><di:waypoint x="1625.0" y="105.0"/><di:waypoint x="1625.0" y="119.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="1772" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="185" y="75.0"/><di:waypoint x="240" y="75.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-lab-1-signal_di" bpmnElement="flow-lab-1-signal"><di:waypoint x="370" y="75.0"/><di:waypoint x="396" y="75.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-requestor-test-wait_di" bpmnElement="flow-requestor-test-wait"><di:waypoint x="434" y="225.0"/><di:waypoint x="460" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-lab-35-signal_di" bpmnElement="flow-lab-35-signal"><di:waypoint x="810" y="225.0"/><di:waypoint x="836" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-subcontractor-test-wait_di" bpmnElement="flow-subcontractor-test-wait"><di:waypoint x="874" y="375.0"/><di:waypoint x="900" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-lab-36-signal_di" bpmnElement="flow-lab-36-signal"><di:waypoint x="1250" y="375.0"/><di:waypoint x="1276" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-lab-3-wait_di" bpmnElement="flow-lab-3-wait"><di:waypoint x="1314" y="225.0"/><di:waypoint x="1340" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-lab-3-signal_di" bpmnElement="flow-lab-3-signal"><di:waypoint x="1470" y="225.0"/><di:waypoint x="1496" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-close-loop-wait_di" bpmnElement="flow-close-loop-wait"><di:waypoint x="1534" y="75.0"/><di:waypoint x="1560" y="75.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="409" y="75.0"/><di:waypoint x="405" y="75.0"/><di:waypoint x="405" y="225.0"/><di:waypoint x="421" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="590" y="225.0"/><di:waypoint x="680" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="849" y="225.0"/><di:waypoint x="845" y="225.0"/><di:waypoint x="845" y="375.0"/><di:waypoint x="861" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="1030" y="375.0"/><di:waypoint x="1120" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="1289" y="375.0"/><di:waypoint x="1285" y="375.0"/><di:waypoint x="1285" y="225.0"/><di:waypoint x="1301" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="1509" y="225.0"/><di:waypoint x="1505" y="225.0"/><di:waypoint x="1505" y="75.0"/><di:waypoint x="1521" y="75.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="1690" y="75.0"/><di:waypoint x="1775" y="75.0"/></bpmndi:BPMNEdge>
   </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
 </bpmn:definitions>

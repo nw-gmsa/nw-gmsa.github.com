@@ -43,5 +43,13 @@ FHIR R4 a PlanDefinition can't reference an ActorDefinition, so each action name
 <p class="figureTitle">Reflex Order: BPMN view of this PlanDefinition</p>
 
 The same process as a BPMN 2.0 diagram, generated from this PlanDefinition: one lane per actor, a task per
-action, and sequence flows from `relatedAction`. Download [PlanDefinition-ReflexOrder.bpmn](PlanDefinition-ReflexOrder.bpmn)
+action, and sequence flows from `relatedAction`. **Messages** are BPMN message events, drawn as an
+envelope: filled where an action sends a message (the MessageDefinition it depends on, such as the O21
+laboratory order or R01 report), hollow where an action waits for one. **Signals**, the specimen events,
+are BPMN signal events, drawn as a triangle: filled where an action emits one (its HL7 Table 0003 code in
+`action.code`, such as S39, and the resource it changes in `action.output`), hollow where an action waits
+for one. What an action waits for is a `named-event` `action.trigger`: a message by its MessageDefinition
+label, or a signal. A **data store** (a cylinder) shows where a received order (LAB-1, LAB-35) or report
+(LAB-3, LAB-36) is persisted: the receiving action writes it to its own Order or Report repository, recorded
+as `action.output` ServiceRequest or DiagnosticReport. Download [PlanDefinition-ReflexOrder.bpmn](PlanDefinition-ReflexOrder.bpmn)
 to open it in a BPMN tool, such as bpmn.io or Camunda Modeler.

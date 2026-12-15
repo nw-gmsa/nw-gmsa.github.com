@@ -95,3 +95,32 @@ adopted here.
 * action[=].participant[=].role.text = "Specimen Event Tracker"
 * action[=].relatedAction[+].actionId = "accept-specimen"
 * action[=].relatedAction[=].relationship = #after-end
+
+// Signals and messages (Chapter 9). A signal an action emits is its HL7 Table 0003 specimen event
+// (action.code), with the resource it changes (action.output). A message an action sends is the
+// MessageDefinition it depends on. A named-event trigger is what an action waits for: a signal, or a
+// message named by its MessageDefinition label
+* action[1].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#S39
+* action[1].code[=].text = "Specimen collected"
+* action[1].output[+].type = #Specimen
+* action[2].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#S41
+* action[2].code[=].text = "Specimen departed"
+* action[2].output[+].type = #Task
+* action[3].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#S42
+* action[3].code[=].text = "Specimen arrived"
+* action[3].output[+].type = #Task
+* action[5].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#S43
+* action[5].code[=].text = "Specimen accepted"
+* action[5].output[+].type = #Specimen
+* action[5].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#S44
+* action[5].code[=].text = "Specimen rejected"
+* action[6].trigger[+].type = #named-event
+* action[6].trigger[=].name = "S39 Specimen collected"
+* action[6].trigger[+].type = #named-event
+* action[6].trigger[=].name = "S41 Specimen departed"
+* action[6].trigger[+].type = #named-event
+* action[6].trigger[=].name = "S42 Specimen arrived"
+* action[6].trigger[+].type = #named-event
+* action[6].trigger[=].name = "S43 Specimen accepted"
+* action[6].trigger[+].type = #named-event
+* action[6].trigger[=].name = "S44 Specimen rejected"

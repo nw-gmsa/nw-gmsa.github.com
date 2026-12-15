@@ -111,3 +111,19 @@ follow a similar pattern.
 * action[=].participant[=].role.text = "Primary Treatment Centre (clinician)"
 * action[=].relatedAction[+].actionId = "change-prescription"
 * action[=].relatedAction[=].relationship = #after-end
+
+// Signals and messages (Chapter 9). A signal an action emits is its HL7 Table 0003 specimen event
+// (action.code), with the resource it changes (action.output). A message an action sends is the
+// MessageDefinition it depends on. A named-event trigger is what an action waits for: a signal, or a
+// message named by its MessageDefinition label. The action receiving an order (LAB-1, LAB-35) or a
+// report (LAB-3, LAB-36) persists it to its own repository: action.output ServiceRequest (the Order) or
+// DiagnosticReport (the Report)
+* action[1].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#S39
+* action[1].code[=].text = "Specimen collected"
+* action[1].output[+].type = #Specimen
+* action[3].trigger[+].type = #named-event
+* action[3].trigger[=].name = "Laboratory Order message (O21)"
+* action[6].trigger[+].type = #named-event
+* action[6].trigger[=].name = "Laboratory Report message (R01)"
+* action[3].output[+].type = #ServiceRequest
+* action[6].output[+].type = #DiagnosticReport

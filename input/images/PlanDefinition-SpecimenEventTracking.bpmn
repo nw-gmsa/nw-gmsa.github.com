@@ -1,72 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_SpecimenEventTracking" targetNamespace="https://fhir.nwgenomics.nhs.uk/PlanDefinition/SpecimenEventTracking">
+  <bpmn:message id="Message_Laboratory_Order_message_O21" name="Laboratory Order message (O21)"/>
+  <bpmn:signal id="Signal_S39_Specimen_collected" name="S39 Specimen collected"/>
+  <bpmn:signal id="Signal_S41_Specimen_departed" name="S41 Specimen departed"/>
+  <bpmn:signal id="Signal_S42_Specimen_arrived" name="S42 Specimen arrived"/>
+  <bpmn:signal id="Signal_S43_Specimen_accepted" name="S43 Specimen accepted"/>
+  <bpmn:signal id="Signal_S44_Specimen_rejected" name="S44 Specimen rejected"/>
   <bpmn:collaboration id="Collaboration_SpecimenEventTracking">
     <bpmn:participant id="Participant_SpecimenEventTracking" name="Specimen Transportation and Management (IHE SET)" processRef="Process_SpecimenEventTracking"/>
   </bpmn:collaboration>
   <bpmn:process id="Process_SpecimenEventTracking" name="Specimen Transportation and Management (IHE SET)" isExecutable="false">
     <bpmn:documentation>Generated from PlanDefinition/SpecimenEventTracking (https://fhir.nwgenomics.nhs.uk/PlanDefinition/SpecimenEventTracking).</bpmn:documentation>
     <bpmn:laneSet id="LaneSet_1">
-      <bpmn:lane id="Lane_0" name="Order Placer">
-        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>create-request</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_1" name="Specimen collection">
-        <bpmn:flowNodeRef>collect-specimen</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_2" name="Dispatch and courier">
-        <bpmn:flowNodeRef>ship-specimen</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_3" name="Laboratory reception">
-        <bpmn:flowNodeRef>receive-specimen</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>reconcile</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>accept-specimen</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_4" name="Specimen Event Tracker">
-        <bpmn:flowNodeRef>track-specimen</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
-      </bpmn:lane>
+      <bpmn:lane id="Lane_0" name="Order Placer"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>create-request</bpmn:flowNodeRef><bpmn:flowNodeRef>create-request_signal</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Specimen collection"><bpmn:flowNodeRef>collect-specimen</bpmn:flowNodeRef><bpmn:flowNodeRef>collect-specimen_signal</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Dispatch and courier"><bpmn:flowNodeRef>ship-specimen</bpmn:flowNodeRef><bpmn:flowNodeRef>ship-specimen_signal</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Laboratory reception"><bpmn:flowNodeRef>receive-specimen</bpmn:flowNodeRef><bpmn:flowNodeRef>receive-specimen_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>reconcile</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-specimen</bpmn:flowNodeRef><bpmn:flowNodeRef>accept-specimen_signal</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_4" name="Specimen Event Tracker"><bpmn:flowNodeRef>track-specimen_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>track-specimen</bpmn:flowNodeRef><bpmn:flowNodeRef>end</bpmn:flowNodeRef></bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="start"/>
-    <bpmn:sendTask id="create-request" name="Create the test request (LAB-1)"><bpmn:documentation>The Order Placer creates the test request. It may be sent electronically ahead of the specimen, or printed and sent with it.</bpmn:documentation></bpmn:sendTask>
-    <bpmn:sendTask id="collect-specimen" name="Collect the specimen (S39)"><bpmn:documentation>The specimen is collected into a labelled container (a GS1 GIAI per specimen carrier). Specimen event S39, specimen collection successful (S40 if unsuccessful), sent on LAB-40.</bpmn:documentation></bpmn:sendTask>
-    <bpmn:sendTask id="ship-specimen" name="Package and ship (S41)"><bpmn:documentation>The container is packaged, usually with a printed copy of the test request, and shipped with a tracking number (a GS1 SSCC for the package). Specimen event S41, specimen departed, sent on LAB-40.</bpmn:documentation></bpmn:sendTask>
-    <bpmn:sendTask id="receive-specimen" name="Receive the specimen (S42)"><bpmn:documentation>The package is received at laboratory specimen reception. Specimen event S42, specimen arrived, sent on LAB-40.</bpmn:documentation></bpmn:sendTask>
+    <bpmn:serviceTask id="create-request" name="Create the test request (LAB-1)"><bpmn:documentation>The Order Placer creates the test request. It may be sent electronically ahead of the specimen, or printed and sent with it.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="create-request_signal" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="collect-specimen" name="Collect the specimen (S39)"><bpmn:documentation>The specimen is collected into a labelled container (a GS1 GIAI per specimen carrier). Specimen event S39, specimen collection successful (S40 if unsuccessful), sent on LAB-40.</bpmn:documentation></bpmn:userTask>
+    <bpmn:intermediateThrowEvent id="collect-specimen_signal" name="S39 Specimen collected"><bpmn:signalEventDefinition signalRef="Signal_S39_Specimen_collected"/></bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="ship-specimen" name="Package and ship (S41)"><bpmn:documentation>The container is packaged, usually with a printed copy of the test request, and shipped with a tracking number (a GS1 SSCC for the package). Specimen event S41, specimen departed, sent on LAB-40.</bpmn:documentation></bpmn:userTask>
+    <bpmn:intermediateThrowEvent id="ship-specimen_signal" name="S41 Specimen departed"><bpmn:signalEventDefinition signalRef="Signal_S41_Specimen_departed"/></bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="receive-specimen" name="Receive the specimen (S42)"><bpmn:documentation>The package is received at laboratory specimen reception. Specimen event S42, specimen arrived, sent on LAB-40.</bpmn:documentation></bpmn:userTask>
+    <bpmn:intermediateThrowEvent id="receive-specimen_signal" name="S42 Specimen arrived"><bpmn:signalEventDefinition signalRef="Signal_S42_Specimen_arrived"/></bpmn:intermediateThrowEvent>
     <bpmn:userTask id="reconcile" name="Reconcile the specimen with its order"><bpmn:documentation>If the test request arrived electronically, the specimen is reconciled with it on the LIMS. If not, the request is transcribed onto the LIMS from the specimen and its paperwork; barcodes let reception scan rather than re-key the identifiers.</bpmn:documentation></bpmn:userTask>
-    <bpmn:sendTask id="accept-specimen" name="Accept or reject the specimen (S43, S44)"><bpmn:documentation>The laboratory accepts the specimen (S43) or rejects it (S44), sent on LAB-40.</bpmn:documentation></bpmn:sendTask>
+    <bpmn:userTask id="accept-specimen" name="Accept or reject the specimen (S43, S44)"><bpmn:documentation>The laboratory accepts the specimen (S43) or rejects it (S44), sent on LAB-40.</bpmn:documentation></bpmn:userTask>
+    <bpmn:intermediateThrowEvent id="accept-specimen_signal" name="S43 Specimen accepted / S44 Specimen rejected"><bpmn:signalEventDefinition signalRef="Signal_S43_Specimen_accepted"/><bpmn:signalEventDefinition signalRef="Signal_S44_Specimen_rejected"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="track-specimen_wait" name="S39 Specimen collected / S41 Specimen departed / S42 Specimen arrived / S43 Specimen accepted / S44 Specimen rejected"><bpmn:signalEventDefinition signalRef="Signal_S39_Specimen_collected"/><bpmn:signalEventDefinition signalRef="Signal_S41_Specimen_departed"/><bpmn:signalEventDefinition signalRef="Signal_S42_Specimen_arrived"/><bpmn:signalEventDefinition signalRef="Signal_S43_Specimen_accepted"/><bpmn:signalEventDefinition signalRef="Signal_S44_Specimen_rejected"/></bpmn:intermediateCatchEvent>
     <bpmn:serviceTask id="track-specimen" name="Track the specimen&#x27;s progress"><bpmn:documentation>The Specimen Event Tracker records each LAB-40 event, so anyone involved can see where the specimen is and what has happened to it.</bpmn:documentation></bpmn:serviceTask>
     <bpmn:endEvent id="end"/>
     <bpmn:sequenceFlow id="flow-start" sourceRef="start" targetRef="create-request"/>
-    <bpmn:sequenceFlow id="flow-0" sourceRef="create-request" targetRef="collect-specimen"/>
-    <bpmn:sequenceFlow id="flow-1" sourceRef="collect-specimen" targetRef="ship-specimen"/>
-    <bpmn:sequenceFlow id="flow-2" sourceRef="ship-specimen" targetRef="receive-specimen"/>
-    <bpmn:sequenceFlow id="flow-3" sourceRef="receive-specimen" targetRef="reconcile"/>
+    <bpmn:sequenceFlow id="flow-create-request-signal" sourceRef="create-request" targetRef="create-request_signal"/>
+    <bpmn:sequenceFlow id="flow-collect-specimen-signal" sourceRef="collect-specimen" targetRef="collect-specimen_signal"/>
+    <bpmn:sequenceFlow id="flow-ship-specimen-signal" sourceRef="ship-specimen" targetRef="ship-specimen_signal"/>
+    <bpmn:sequenceFlow id="flow-receive-specimen-signal" sourceRef="receive-specimen" targetRef="receive-specimen_signal"/>
+    <bpmn:sequenceFlow id="flow-accept-specimen-signal" sourceRef="accept-specimen" targetRef="accept-specimen_signal"/>
+    <bpmn:sequenceFlow id="flow-track-specimen-wait" sourceRef="track-specimen_wait" targetRef="track-specimen"/>
+    <bpmn:sequenceFlow id="flow-0" sourceRef="create-request_signal" targetRef="collect-specimen"/>
+    <bpmn:sequenceFlow id="flow-1" sourceRef="collect-specimen_signal" targetRef="ship-specimen"/>
+    <bpmn:sequenceFlow id="flow-2" sourceRef="ship-specimen_signal" targetRef="receive-specimen"/>
+    <bpmn:sequenceFlow id="flow-3" sourceRef="receive-specimen_signal" targetRef="reconcile"/>
     <bpmn:sequenceFlow id="flow-4" sourceRef="reconcile" targetRef="accept-specimen"/>
-    <bpmn:sequenceFlow id="flow-5" sourceRef="accept-specimen" targetRef="track-specimen"/>
+    <bpmn:sequenceFlow id="flow-5" sourceRef="accept-specimen_signal" targetRef="track-specimen_wait"/>
     <bpmn:sequenceFlow id="flow-end-0" sourceRef="track-specimen" targetRef="end"/>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_SpecimenEventTracking"><bpmndi:BPMNPlane id="Plane_SpecimenEventTracking" bpmnElement="Collaboration_SpecimenEventTracking">
-    <bpmndi:BPMNShape id="Participant_SpecimenEventTracking_di" bpmnElement="Participant_SpecimenEventTracking" isHorizontal="true"><dc:Bounds x="0" y="0" width="1465" height="550"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1435" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="110" width="1435" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="220" width="1435" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true"><dc:Bounds x="30" y="330" width="1435" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true"><dc:Bounds x="30" y="440" width="1435" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="37.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="create-request_di" bpmnElement="create-request"><dc:Bounds x="220" y="25.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="collect-specimen_di" bpmnElement="collect-specimen"><dc:Bounds x="385" y="135.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="ship-specimen_di" bpmnElement="ship-specimen"><dc:Bounds x="550" y="245.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="receive-specimen_di" bpmnElement="receive-specimen"><dc:Bounds x="715" y="355.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="reconcile_di" bpmnElement="reconcile"><dc:Bounds x="880" y="355.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="accept-specimen_di" bpmnElement="accept-specimen"><dc:Bounds x="1045" y="355.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="track-specimen_di" bpmnElement="track-specimen"><dc:Bounds x="1210" y="465.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="1367" y="477.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="170" y="55.0"/><di:waypoint x="220" y="55.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="350" y="55.0"/><di:waypoint x="367" y="55.0"/><di:waypoint x="367" y="165.0"/><di:waypoint x="385" y="165.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="515" y="165.0"/><di:waypoint x="532" y="165.0"/><di:waypoint x="532" y="275.0"/><di:waypoint x="550" y="275.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="680" y="275.0"/><di:waypoint x="697" y="275.0"/><di:waypoint x="697" y="385.0"/><di:waypoint x="715" y="385.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="845" y="385.0"/><di:waypoint x="880" y="385.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="1010" y="385.0"/><di:waypoint x="1045" y="385.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="1175" y="385.0"/><di:waypoint x="1192" y="385.0"/><di:waypoint x="1192" y="495.0"/><di:waypoint x="1210" y="495.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="1340" y="495.0"/><di:waypoint x="1367" y="495.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="Participant_SpecimenEventTracking_di" bpmnElement="Participant_SpecimenEventTracking" isHorizontal="true"><dc:Bounds x="0" y="0" width="1840" height="750"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1810" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="150" width="1810" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="300" width="1810" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true"><dc:Bounds x="30" y="450" width="1810" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true"><dc:Bounds x="30" y="600" width="1810" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="create-request_di" bpmnElement="create-request"><dc:Bounds x="240" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="create-request_signal_di" bpmnElement="create-request_signal"><dc:Bounds x="378" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="collect-specimen_di" bpmnElement="collect-specimen"><dc:Bounds x="460" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="collect-specimen_signal_di" bpmnElement="collect-specimen_signal"><dc:Bounds x="598" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="ship-specimen_di" bpmnElement="ship-specimen"><dc:Bounds x="680" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="ship-specimen_signal_di" bpmnElement="ship-specimen_signal"><dc:Bounds x="818" y="357.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="receive-specimen_di" bpmnElement="receive-specimen"><dc:Bounds x="900" y="495.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="receive-specimen_signal_di" bpmnElement="receive-specimen_signal"><dc:Bounds x="1038" y="507.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="reconcile_di" bpmnElement="reconcile"><dc:Bounds x="1120" y="495.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-specimen_di" bpmnElement="accept-specimen"><dc:Bounds x="1340" y="495.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="accept-specimen_signal_di" bpmnElement="accept-specimen_signal"><dc:Bounds x="1478" y="507.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="track-specimen_di" bpmnElement="track-specimen"><dc:Bounds x="1560" y="645.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="track-specimen_wait_di" bpmnElement="track-specimen_wait"><dc:Bounds x="1516" y="657.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="1772" y="657.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="185" y="75.0"/><di:waypoint x="240" y="75.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-create-request-signal_di" bpmnElement="flow-create-request-signal"><di:waypoint x="370" y="75.0"/><di:waypoint x="396" y="75.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-collect-specimen-signal_di" bpmnElement="flow-collect-specimen-signal"><di:waypoint x="590" y="225.0"/><di:waypoint x="616" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-ship-specimen-signal_di" bpmnElement="flow-ship-specimen-signal"><di:waypoint x="810" y="375.0"/><di:waypoint x="836" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-receive-specimen-signal_di" bpmnElement="flow-receive-specimen-signal"><di:waypoint x="1030" y="525.0"/><di:waypoint x="1056" y="525.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-accept-specimen-signal_di" bpmnElement="flow-accept-specimen-signal"><di:waypoint x="1470" y="525.0"/><di:waypoint x="1496" y="525.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-track-specimen-wait_di" bpmnElement="flow-track-specimen-wait"><di:waypoint x="1534" y="675.0"/><di:waypoint x="1560" y="675.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="409" y="75.0"/><di:waypoint x="444" y="75.0"/><di:waypoint x="444" y="225.0"/><di:waypoint x="460" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="629" y="225.0"/><di:waypoint x="664" y="225.0"/><di:waypoint x="664" y="375.0"/><di:waypoint x="680" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="849" y="375.0"/><di:waypoint x="884" y="375.0"/><di:waypoint x="884" y="525.0"/><di:waypoint x="900" y="525.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="1069" y="525.0"/><di:waypoint x="1120" y="525.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="1250" y="525.0"/><di:waypoint x="1340" y="525.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="1509" y="525.0"/><di:waypoint x="1505" y="525.0"/><di:waypoint x="1505" y="675.0"/><di:waypoint x="1521" y="675.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="1690" y="675.0"/><di:waypoint x="1775" y="675.0"/></bpmndi:BPMNEdge>
   </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
 </bpmn:definitions>

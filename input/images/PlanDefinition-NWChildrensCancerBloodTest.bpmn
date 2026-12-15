@@ -1,51 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_NWChildrensCancerBloodTest" targetNamespace="https://fhir.nwgenomics.nhs.uk/PlanDefinition/NWChildrensCancerBloodTest">
+  <bpmn:signal id="Signal_S39_Specimen_collected" name="S39 Specimen collected"/>
+  <bpmn:message id="Message_Laboratory_Order_message_O21" name="Laboratory Order message (O21)"/>
+  <bpmn:message id="Message_Laboratory_Report_message_R01" name="Laboratory Report message (R01)"/>
   <bpmn:collaboration id="Collaboration_NWChildrensCancerBloodTest">
     <bpmn:participant id="Participant_NWChildrensCancerBloodTest" name="NW Children&#x27;s Cancer: Blood Tests During Treatment (as-is)" processRef="Process_NWChildrensCancerBloodTest"/>
   </bpmn:collaboration>
   <bpmn:process id="Process_NWChildrensCancerBloodTest" name="NW Children&#x27;s Cancer: Blood Tests During Treatment (as-is)" isExecutable="false">
     <bpmn:documentation>Generated from PlanDefinition/NWChildrensCancerBloodTest (https://fhir.nwgenomics.nhs.uk/PlanDefinition/NWChildrensCancerBloodTest).</bpmn:documentation>
     <bpmn:laneSet id="LaneSet_1">
-      <bpmn:lane id="Lane_0" name="Primary Treatment Centre">
-        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>request-test</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>view-results</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>change-prescription</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>notify-change</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_1" name="Community Nurse or POSCU">
-        <bpmn:flowNodeRef>take-sample</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>lab-1</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>forward-report</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>confirm-by-phone</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_2" name="Laboratory">
-        <bpmn:flowNodeRef>perform-test</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>write-report</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>lab-3</bpmn:flowNodeRef>
-      </bpmn:lane>
+      <bpmn:lane id="Lane_0" name="Primary Treatment Centre"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>request-test</bpmn:flowNodeRef><bpmn:flowNodeRef>view-results</bpmn:flowNodeRef><bpmn:flowNodeRef>change-prescription</bpmn:flowNodeRef><bpmn:flowNodeRef>notify-change</bpmn:flowNodeRef><bpmn:flowNodeRef>end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Community Nurse or POSCU"><bpmn:flowNodeRef>take-sample</bpmn:flowNodeRef><bpmn:flowNodeRef>take-sample_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-1</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-1_signal</bpmn:flowNodeRef><bpmn:flowNodeRef>forward-report_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>forward-report</bpmn:flowNodeRef><bpmn:flowNodeRef>confirm-by-phone</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Laboratory"><bpmn:flowNodeRef>perform-test_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>perform-test</bpmn:flowNodeRef><bpmn:flowNodeRef>write-report</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-3</bpmn:flowNodeRef><bpmn:flowNodeRef>lab-3_signal</bpmn:flowNodeRef></bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="start"/>
     <bpmn:userTask id="request-test" name="Request the blood test"><bpmn:documentation>The PTC clinician requests a blood test, by phone or email to the Community Nurse or POSCU.</bpmn:documentation></bpmn:userTask>
     <bpmn:userTask id="take-sample" name="Take the blood sample"><bpmn:documentation>The Community Nurse or POSCU takes the blood sample and documents the specimen details.</bpmn:documentation></bpmn:userTask>
-    <bpmn:sendTask id="lab-1" name="Send the laboratory order (LAB-1)"><bpmn:documentation>The Community Nurse or POSCU, as Order Placer, creates the laboratory order and sends it to the laboratory.</bpmn:documentation></bpmn:sendTask>
-    <bpmn:serviceTask id="perform-test" name="Perform the test"></bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="take-sample_signal" name="S39 Specimen collected"><bpmn:signalEventDefinition signalRef="Signal_S39_Specimen_collected"/></bpmn:intermediateThrowEvent>
+    <bpmn:serviceTask id="lab-1" name="Send the laboratory order (LAB-1)"><bpmn:documentation>The Community Nurse or POSCU, as Order Placer, creates the laboratory order and sends it to the laboratory.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="lab-1_signal" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="perform-test_wait" name="Laboratory Order message (O21)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Order_message_O21"/></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="perform-test" name="Perform the test"><bpmn:dataOutputAssociation id="perform-test_persists_0"><bpmn:targetRef>perform-test_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+    <bpmn:dataStoreReference id="perform-test_store_0" name="Order repository (Laboratory)"/>
     <bpmn:userTask id="write-report" name="Write the report"></bpmn:userTask>
-    <bpmn:sendTask id="lab-3" name="Send the report (LAB-3)"><bpmn:documentation>The laboratory sends the report to the Community Nurse or POSCU, the Order Placer.</bpmn:documentation></bpmn:sendTask>
-    <bpmn:userTask id="forward-report" name="Forward the report to the PTC"><bpmn:documentation>As-is: the Community Nurse or POSCU forwards the report to the PTC, by email. To-be: the PTC would receive the report directly, as an Order Result Tracker (a copy recipient, HL7 v2 OBR-28).</bpmn:documentation></bpmn:userTask>
+    <bpmn:serviceTask id="lab-3" name="Send the report (LAB-3)"><bpmn:documentation>The laboratory sends the report to the Community Nurse or POSCU, the Order Placer.</bpmn:documentation></bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="lab-3_signal" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="forward-report_wait" name="Laboratory Report message (R01)"><bpmn:messageEventDefinition messageRef="Message_Laboratory_Report_message_R01"/></bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="forward-report" name="Forward the report to the PTC"><bpmn:documentation>As-is: the Community Nurse or POSCU forwards the report to the PTC, by email. To-be: the PTC would receive the report directly, as an Order Result Tracker (a copy recipient, HL7 v2 OBR-28).</bpmn:documentation><bpmn:dataOutputAssociation id="forward-report_persists_0"><bpmn:targetRef>forward-report_store_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
+    <bpmn:dataStoreReference id="forward-report_store_0" name="Report repository (Community Nurse or POSCU)"/>
     <bpmn:userTask id="confirm-by-phone" name="Phone the PTC to confirm"><bpmn:documentation>As-is: the Community Nurse or POSCU phones the PTC to say the results have been sent, and to confirm they have arrived. To-be: a workflow event (results sent, results received).</bpmn:documentation></bpmn:userTask>
     <bpmn:userTask id="view-results" name="View the results"><bpmn:documentation>The PTC views the results. If they can&#x27;t be read, usually because of a defective message, the PTC phones the Community Nurse or POSCU, who sends them again in another format.</bpmn:documentation></bpmn:userTask>
     <bpmn:userTask id="change-prescription" name="Change the prescription (if needed)"><bpmn:documentation>Optional. The PTC may change the child&#x27;s prescription on the regimen, or recall the child for more tests.</bpmn:documentation></bpmn:userTask>
     <bpmn:userTask id="notify-change" name="Notify the POSCU of the change"><bpmn:documentation>Optional. If the prescription changes, the PTC must tell the POSCU. To-be: a treatment event.</bpmn:documentation></bpmn:userTask>
     <bpmn:endEvent id="end"/>
     <bpmn:sequenceFlow id="flow-start" sourceRef="start" targetRef="request-test"/>
+    <bpmn:sequenceFlow id="flow-take-sample-signal" sourceRef="take-sample" targetRef="take-sample_signal"/>
+    <bpmn:sequenceFlow id="flow-lab-1-signal" sourceRef="lab-1" targetRef="lab-1_signal"/>
+    <bpmn:sequenceFlow id="flow-perform-test-wait" sourceRef="perform-test_wait" targetRef="perform-test"/>
+    <bpmn:sequenceFlow id="flow-lab-3-signal" sourceRef="lab-3" targetRef="lab-3_signal"/>
+    <bpmn:sequenceFlow id="flow-forward-report-wait" sourceRef="forward-report_wait" targetRef="forward-report"/>
     <bpmn:sequenceFlow id="flow-0" sourceRef="request-test" targetRef="take-sample"/>
-    <bpmn:sequenceFlow id="flow-1" sourceRef="take-sample" targetRef="lab-1"/>
-    <bpmn:sequenceFlow id="flow-2" sourceRef="lab-1" targetRef="perform-test"/>
+    <bpmn:sequenceFlow id="flow-1" sourceRef="take-sample_signal" targetRef="lab-1"/>
+    <bpmn:sequenceFlow id="flow-2" sourceRef="lab-1_signal" targetRef="perform-test_wait"/>
     <bpmn:sequenceFlow id="flow-3" sourceRef="perform-test" targetRef="write-report"/>
     <bpmn:sequenceFlow id="flow-4" sourceRef="write-report" targetRef="lab-3"/>
-    <bpmn:sequenceFlow id="flow-5" sourceRef="lab-3" targetRef="forward-report"/>
+    <bpmn:sequenceFlow id="flow-5" sourceRef="lab-3_signal" targetRef="forward-report_wait"/>
     <bpmn:sequenceFlow id="flow-6" sourceRef="forward-report" targetRef="confirm-by-phone"/>
     <bpmn:sequenceFlow id="flow-7" sourceRef="confirm-by-phone" targetRef="view-results"/>
     <bpmn:sequenceFlow id="flow-8" sourceRef="view-results" targetRef="change-prescription"/>
@@ -53,34 +52,48 @@
     <bpmn:sequenceFlow id="flow-end-0" sourceRef="notify-change" targetRef="end"/>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_NWChildrensCancerBloodTest"><bpmndi:BPMNPlane id="Plane_NWChildrensCancerBloodTest" bpmnElement="Collaboration_NWChildrensCancerBloodTest">
-    <bpmndi:BPMNShape id="Participant_NWChildrensCancerBloodTest_di" bpmnElement="Participant_NWChildrensCancerBloodTest" isHorizontal="true"><dc:Bounds x="0" y="0" width="2125" height="330"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="2095" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="110" width="2095" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="220" width="2095" height="110"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="37.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="request-test_di" bpmnElement="request-test"><dc:Bounds x="220" y="25.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="take-sample_di" bpmnElement="take-sample"><dc:Bounds x="385" y="135.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="lab-1_di" bpmnElement="lab-1"><dc:Bounds x="550" y="135.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="perform-test_di" bpmnElement="perform-test"><dc:Bounds x="715" y="245.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="write-report_di" bpmnElement="write-report"><dc:Bounds x="880" y="245.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="lab-3_di" bpmnElement="lab-3"><dc:Bounds x="1045" y="245.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="forward-report_di" bpmnElement="forward-report"><dc:Bounds x="1210" y="135.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="confirm-by-phone_di" bpmnElement="confirm-by-phone"><dc:Bounds x="1375" y="135.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="view-results_di" bpmnElement="view-results"><dc:Bounds x="1540" y="25.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="change-prescription_di" bpmnElement="change-prescription"><dc:Bounds x="1705" y="25.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="notify-change_di" bpmnElement="notify-change"><dc:Bounds x="1870" y="25.0" width="130" height="60"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="2027" y="37.0" width="36" height="36"/></bpmndi:BPMNShape>
-    <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="170" y="55.0"/><di:waypoint x="220" y="55.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="350" y="55.0"/><di:waypoint x="367" y="55.0"/><di:waypoint x="367" y="165.0"/><di:waypoint x="385" y="165.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="515" y="165.0"/><di:waypoint x="550" y="165.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="680" y="165.0"/><di:waypoint x="697" y="165.0"/><di:waypoint x="697" y="275.0"/><di:waypoint x="715" y="275.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="845" y="275.0"/><di:waypoint x="880" y="275.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="1010" y="275.0"/><di:waypoint x="1045" y="275.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="1175" y="275.0"/><di:waypoint x="1192" y="275.0"/><di:waypoint x="1192" y="165.0"/><di:waypoint x="1210" y="165.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-6_di" bpmnElement="flow-6"><di:waypoint x="1340" y="165.0"/><di:waypoint x="1375" y="165.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-7_di" bpmnElement="flow-7"><di:waypoint x="1505" y="165.0"/><di:waypoint x="1522" y="165.0"/><di:waypoint x="1522" y="55.0"/><di:waypoint x="1540" y="55.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-8_di" bpmnElement="flow-8"><di:waypoint x="1670" y="55.0"/><di:waypoint x="1705" y="55.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-9_di" bpmnElement="flow-9"><di:waypoint x="1835" y="55.0"/><di:waypoint x="1870" y="55.0"/></bpmndi:BPMNEdge>
-    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="2000" y="55.0"/><di:waypoint x="2027" y="55.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="Participant_NWChildrensCancerBloodTest_di" bpmnElement="Participant_NWChildrensCancerBloodTest" isHorizontal="true"><dc:Bounds x="0" y="0" width="2720" height="450"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="2690" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="30" y="150" width="2690" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="30" y="300" width="2690" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="152" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="request-test_di" bpmnElement="request-test"><dc:Bounds x="240" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="take-sample_di" bpmnElement="take-sample"><dc:Bounds x="460" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="take-sample_signal_di" bpmnElement="take-sample_signal"><dc:Bounds x="598" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-1_di" bpmnElement="lab-1"><dc:Bounds x="680" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-1_signal_di" bpmnElement="lab-1_signal"><dc:Bounds x="818" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="perform-test_di" bpmnElement="perform-test"><dc:Bounds x="900" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="perform-test_wait_di" bpmnElement="perform-test_wait"><dc:Bounds x="856" y="357.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="perform-test_store_0_di" bpmnElement="perform-test_store_0"><dc:Bounds x="940.0" y="419.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="perform-test_persists_0_di" bpmnElement="perform-test_persists_0"><di:waypoint x="965.0" y="405.0"/><di:waypoint x="965.0" y="419.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="write-report_di" bpmnElement="write-report"><dc:Bounds x="1120" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-3_di" bpmnElement="lab-3"><dc:Bounds x="1340" y="345.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lab-3_signal_di" bpmnElement="lab-3_signal"><dc:Bounds x="1478" y="357.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="forward-report_di" bpmnElement="forward-report"><dc:Bounds x="1560" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="forward-report_wait_di" bpmnElement="forward-report_wait"><dc:Bounds x="1516" y="207.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="forward-report_store_0_di" bpmnElement="forward-report_store_0"><dc:Bounds x="1600.0" y="269.0" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="forward-report_persists_0_di" bpmnElement="forward-report_persists_0"><di:waypoint x="1625.0" y="255.0"/><di:waypoint x="1625.0" y="269.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="confirm-by-phone_di" bpmnElement="confirm-by-phone"><dc:Bounds x="1780" y="195.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="view-results_di" bpmnElement="view-results"><dc:Bounds x="2000" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="change-prescription_di" bpmnElement="change-prescription"><dc:Bounds x="2220" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="notify-change_di" bpmnElement="notify-change"><dc:Bounds x="2440" y="45.0" width="130" height="60"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="2652" y="57.0" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start"><di:waypoint x="185" y="75.0"/><di:waypoint x="240" y="75.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-take-sample-signal_di" bpmnElement="flow-take-sample-signal"><di:waypoint x="590" y="225.0"/><di:waypoint x="616" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-lab-1-signal_di" bpmnElement="flow-lab-1-signal"><di:waypoint x="810" y="225.0"/><di:waypoint x="836" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-perform-test-wait_di" bpmnElement="flow-perform-test-wait"><di:waypoint x="874" y="375.0"/><di:waypoint x="900" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-lab-3-signal_di" bpmnElement="flow-lab-3-signal"><di:waypoint x="1470" y="375.0"/><di:waypoint x="1496" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-forward-report-wait_di" bpmnElement="flow-forward-report-wait"><di:waypoint x="1534" y="225.0"/><di:waypoint x="1560" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-0_di" bpmnElement="flow-0"><di:waypoint x="370" y="75.0"/><di:waypoint x="444" y="75.0"/><di:waypoint x="444" y="225.0"/><di:waypoint x="460" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-1_di" bpmnElement="flow-1"><di:waypoint x="629" y="225.0"/><di:waypoint x="680" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-2_di" bpmnElement="flow-2"><di:waypoint x="849" y="225.0"/><di:waypoint x="845" y="225.0"/><di:waypoint x="845" y="375.0"/><di:waypoint x="861" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-3_di" bpmnElement="flow-3"><di:waypoint x="1030" y="375.0"/><di:waypoint x="1120" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-4_di" bpmnElement="flow-4"><di:waypoint x="1250" y="375.0"/><di:waypoint x="1340" y="375.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-5_di" bpmnElement="flow-5"><di:waypoint x="1509" y="375.0"/><di:waypoint x="1505" y="375.0"/><di:waypoint x="1505" y="225.0"/><di:waypoint x="1521" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-6_di" bpmnElement="flow-6"><di:waypoint x="1690" y="225.0"/><di:waypoint x="1780" y="225.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-7_di" bpmnElement="flow-7"><di:waypoint x="1910" y="225.0"/><di:waypoint x="1984" y="225.0"/><di:waypoint x="1984" y="75.0"/><di:waypoint x="2000" y="75.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-8_di" bpmnElement="flow-8"><di:waypoint x="2130" y="75.0"/><di:waypoint x="2220" y="75.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-9_di" bpmnElement="flow-9"><di:waypoint x="2350" y="75.0"/><di:waypoint x="2440" y="75.0"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="flow-end-0_di" bpmnElement="flow-end-0"><di:waypoint x="2570" y="75.0"/><di:waypoint x="2655" y="75.0"/></bpmndi:BPMNEdge>
   </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
 </bpmn:definitions>

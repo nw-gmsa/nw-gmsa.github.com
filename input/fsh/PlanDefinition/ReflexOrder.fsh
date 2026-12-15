@@ -110,3 +110,22 @@ quoting the first laboratory's Filler Order Number. The specimen is shipped with
 * action[=].participant[=].role.text = "Order Placer (EPR)"
 * action[=].relatedAction[+].actionId = "lab-3-reflex"
 * action[=].relatedAction[=].relationship = #after-end
+
+// Signals and messages (Chapter 9). A signal an action emits is its HL7 Table 0003 specimen event
+// (action.code), with the resource it changes (action.output). A message an action sends is the
+// MessageDefinition it depends on. A named-event trigger is what an action waits for: a signal, or a
+// message named by its MessageDefinition label. The action receiving an order (LAB-1, LAB-35) or a
+// report (LAB-3, LAB-36) persists it to its own repository: action.output ServiceRequest (the Order) or
+// DiagnosticReport (the Report)
+* action[1].trigger[+].type = #named-event
+* action[1].trigger[=].name = "Laboratory Order message (O21)"
+* action[4].trigger[+].type = #named-event
+* action[4].trigger[=].name = "Reflex order message (O21)"
+* action[6].trigger[+].type = #named-event
+* action[6].trigger[=].name = "Report message (R01)"
+* action[7].trigger[+].type = #named-event
+* action[7].trigger[=].name = "Laboratory Report message (R01)"
+* action[1].output[+].type = #ServiceRequest
+* action[4].output[+].type = #ServiceRequest
+* action[6].output[+].type = #DiagnosticReport
+* action[7].output[+].type = #DiagnosticReport
