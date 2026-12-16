@@ -52,6 +52,15 @@ one. The same three words, template, archetype and composition, mean something d
   openEHR Template or a FHIR Questionnaire. A composition is the record as a document: an openEHR
   Composition, or a FHIR Document, which includes a `Composition` resource. The colours in this
   chapter's diagrams use these meanings.
+- **EU / EHDS (Electronic Health Record sharing).** For the European Health Data Space, which is about
+  sharing Electronic Health Records, the archetype-level models are **EU Core** (HL7
+  Europe Core) and the EHDS data sets. The compositions are the EHDS priority reports: the **EU Laboratory
+  Report**, **Imaging Report** and **Hospital Discharge Report**, each a FHIR Document. EHDS defines no
+  templates for data capture. 
+- **Database (Electronic Health Record).** Archetype-level data usually ends up as SQL tables. openEHR is also a database standard:
+  an openEHR repository (CDR) stores Compositions built from archetypes, queried by archetype path with
+  AQL. In openEHR the template is also a persistence option: data can be stored by template, as well
+  as by archetype.
 - **Business analysts.** BAs and project staff describe both templates and compositions as
   spreadsheets of data items, or as logical models.
 - **Domain Driven Design.** Inside one system, data entry produces an aggregate. Entities, value objects
@@ -76,9 +85,6 @@ one. The same three words, template, archetype and composition, mean something d
   `QuestionnaireResponse`, an archetype is a resource, and a composition is a FHIR Document. This is
   FHIR in use, as distinct from FHIR used to define models, such as FHIR Profiles, which belong with
   health informatics.
-- **Database.** Archetype-level data usually ends up as SQL tables. openEHR is also a database standard:
-  an openEHR repository (CDR) stores Compositions built from archetypes, queried by archetype path with
-  AQL. A database has no template of its own.
 
 So when two groups say "template", "archetype" or "composition", they may not mean the same thing. It is
 worth agreeing which meaning is in use before the conversation goes further.
@@ -118,6 +124,20 @@ PRSB defines the headings for the English NHS.
 This is why, to clinical informatics, FHIR often *is* the FHIR Document. Diagnostic workflow doesn't
 naturally produce one: the `Composition` can only be assembled at the end, from the orders and results
 that travelled the network. 
+
+#### How the three fit together
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="informatics-models.svg" alt="Template, archetypes and composition: the template reads and writes archetypes, the composition is built from them"/>
+<br clear="all"/>
+<p class="figureTitle">Template, archetypes and composition: the template reads and writes archetypes, the composition is built from them</p>
+
+*The archetypes are the record, one clinical concept each. A template **reads** existing data from them,
+such as the patient's diagnosis, to pre-populate the form, and **writes** what is entered on the form back
+to them, such as the test requested and the specimen. A composition is **built** from archetypes,
+including ones no form wrote, such as the laboratory's results, each filling a section of the report.*
+
+So the template is about capturing data, the composition about presenting it, and the archetypes are what
+both share. A specimen entered on the request form is the same archetype that appears in the report.
 
 ### 3. Domain Driven Design: the hidden bridge
 
