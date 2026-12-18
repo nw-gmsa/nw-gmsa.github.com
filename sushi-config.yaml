@@ -160,6 +160,9 @@ pages:
   InformaticsModels.md:
     title: Informatics and Implementation Models
     generation: markdown
+  EUReportsAndSPR.md:
+    title: EU Reports and the NHS England Single Patient Record
+    generation: markdown
   diagnostic-core.md:
     title: Diagnostic Model Overview
     generation: markdown
