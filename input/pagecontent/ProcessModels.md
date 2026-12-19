@@ -142,8 +142,7 @@ status, as `O51` with the FHIR `Task` status:
   pathology report and a genomic report sent on later. So the Order Filler signals completion separately,
   as its own `O51` (`ORC-5` = `CM`) after the last report. iGene doesn't populate `ORC-1` or `ORC-5`: it
   sends a further `ORU_R01` with no `OBX` segments after the report, and the RIE converts that to the `O51`
-  (`Task` completed); see
-  LIMS Synchronisation: iGene order complete.
+  (`Task` completed).
   The BPMN diagrams in this chapter have one report per order, so the completion signal is drawn on the
   report step.
 
