@@ -100,19 +100,40 @@ translator knows both. See
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: Steam, diesel and electric](DiagnosticRailNetwork.html#steam-diesel-and-electric)
 
-#### 3. Dynamic Router: one inbound channel, many destinations
+#### 3. Content-Based Router: one inbound channel, many destinations
 
-The [Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html)
-decides where each order or report goes. It uses rules such as the recipient organisation, the
-test and the report type.
+The [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html)
+decides where each order or report goes by looking at what the message says. The NW RIE routes on the
+event (an order, report, document or order status update), the receiving facility (`MSH-6`), the test
+code (`OBR-4`) and the requesting organisation (`ORC-21`) and its ICB.
 
-<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-router.svg" alt="Dynamic Router"/>
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-router.svg" alt="Content-Based Router"/>
 <br clear="all"/>
-<p class="figureTitle">Dynamic Router</p>
+<p class="figureTitle">Content-Based Router</p>
 
 A FHIR or HL7 v2 message can be routed to the right LIMS (for example the Primary LIMS for variant testing,
 or a Secondary LIMS for pharmacogenomics), or to the right NHS Trust TIE or EPR. Adding a new Trust or
 laboratory means adding a routing rule. Existing interfaces do not change.
+
+The rules are held as data where possible. Each destination is a FHIR `Endpoint`, and the tests it takes
+are a `ValueSet` (for example, StarLIMS takes the tests in `StarLIMSOrders` for requesters in one ICB).
+The router is generated from these resources, so people can read the same rules the router uses. 
+
+**One report, several recipients: the Recipient List.** A report often goes to more than one place: the
+NHS Trust that ordered it, and also, when the content calls for it, a partner GLH, the haemato-oncology
+service, NHS England or the original order placer of a reflex order. The RIE works out that list for each
+message from its content. In Enterprise Integration Patterns terms this is a
+[Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html). A
+[Message Filter](#14-message-filter-only-what-each-recipient-should-receive) then decides whether each
+recipient should receive it, such as a shared care record that takes only cancer reports.
+
+**Not yet a Dynamic Router.** In a
+[Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html) each
+recipient tells the router which messages it wants, over a control channel, and the router's rules change
+as recipients come and go. The RIE's rules are changed by the integration team instead. FHIR Subscription
+would add the Dynamic Router: a system registers a `Subscription` (for example, order status updates for
+its own ODS code), and that registration is its routing rule. See
+[Publish-Subscribe Channel](#12-publish-subscribe-channel-every-subscriber-gets-the-event).
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: Which station takes which train](DiagnosticRailNetwork.html#which-station-takes-which-train)
 
@@ -363,7 +384,7 @@ on the left.
   Message Dispatcher, they form a small system of systems: the NHS Trust.
 - **The Order Switch.** The Trust's TIE sends each order (`OML_O21`) to the RIE's Order Message
   Dispatcher, which places it in the laboratory LIMS and files a copy in the FHIR Repository. A
-  [Dynamic Router](#3-dynamic-router-one-inbound-channel-many-destinations) picks the LIMS that does the
+  [Content-Based Router](#3-content-based-router-one-inbound-channel-many-destinations) picks the LIMS that does the
   test (the Primary LIMS or a Secondary LIMS). On the network map this is the **Order Switch**.
 - **The Results Switch.** The LIMS sends each report (`ORU_R01`) to the RIE's Report Message Dispatcher,
   which returns it to the Trust's TIE, files it in the FHIR Repository and publishes it to the shared care
@@ -406,7 +427,7 @@ to the bridge and a channel from it, one for each direction:
 - **How.** FHIR Messages (`$process-message`) over a secure, authenticated HTTPS connection between
   the two sites. HL7 v2 over HTTPS is kept, enabled, as an
   alternative.
-- **Routing.** Each engine's Dynamic Router knows which GLHs are reached over the bridge. An order or
+- **Routing.** Each engine's Content-Based Router knows which GLHs are reached over the bridge. An order or
   report for one of them goes over the bridge as the FHIR Message itself. An update on the other
   GLH's own order goes as an order status update (`O51`), not as a new order.
 - **Arrival.** On the far side the message enters the other engine like any message from its own
@@ -458,7 +479,7 @@ Messaging Bridge, including the link to a national system such as NHS England GO
 | Local devices | NHS Trust systems (EPR, TIE) and laboratory LIMS |
 | Local network | A region, for example the North West or NE&Y |
 | Router | An RIE instance |
-| Routing table | The RIE's Dynamic Router rules |
+| Routing table | The RIE's routing rules (Content-Based Router) |
 | Router to router link | RIE to RIE: a [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) |
 | Link to another network | NHS England GOMS, joined by a Messaging Bridge (the RIE's Messaging Gateway) |
 | Common protocol | The canonical data model (NW Genomics FHIR IG) |
@@ -593,8 +614,10 @@ happened.
   ([Polling](https://www.enterpriseintegrationpatterns.com/patterns/conversation/Polling.html)), which is what NHS England GOMS needs today (Task polling,
   see the [Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api)).
 - **The RIE's part.** The RIE routes events with the same
-  [Dynamic Router](#3-dynamic-router-one-inbound-channel-many-destinations), and a
+  [Content-Based Router](#3-content-based-router-one-inbound-channel-many-destinations), and a
   [Message Dispatcher](#7-message-dispatcher-one-message-many-systems) can tell several parties at once.
+  Once parties subscribe to the events they want (FHIR Subscription), the routing becomes a Dynamic
+  Router: each subscription is a routing rule set by the receiver.
   Events are small, so a [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) carries
   them just as easily. The network already sends one event: the order status update (`O51`) across the
   bridge.
@@ -618,6 +641,13 @@ matching resource changes. It can enhance the
 [Message Dispatcher](#7-message-dispatcher-one-message-many-systems): instead of the RIE holding a fixed
 list of recipients, each system subscribes to the events it needs, and adding a recipient is a new
 subscription, not a change to the dispatcher.
+
+Adding FHIR Subscription changes the RIE's routing as well as its delivery. Each subscription is a rule
+set by the receiver, which makes the [Content-Based Router](#3-content-based-router-one-inbound-channel-many-destinations) a
+[Dynamic Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DynamicRouter.html).
+Strictly, a subscription with filter criteria (for example only orders for its own ODS code) is a
+Recipient List worked out from the subscriptions; a pure Publish-Subscribe Channel sends every event on
+the topic to every subscriber, and each subscriber ignores what it doesn't need.
 
 NHS England's Multicast Notification Service is a national Publish-Subscribe Channel. The
 [MNS use case](#mns-push-the-notification-pull-the-data) describes how to adopt it with NHS England's
@@ -766,7 +796,7 @@ patients, Leeds GLH is the RGL and NW Genomics is the SGL.
    NW RIE.
 2. A [Message Translator](#2-message-translator-any-format-in-the-regional-standard-out) converts each
    row into the canonical order, a FHIR Message `O21`.
-3. A [Dynamic Router](#3-dynamic-router-one-inbound-channel-many-destinations) sends it to the SGL as a
+3. A [Content-Based Router](#3-content-based-router-one-inbound-channel-many-destinations) sends it to the SGL as a
    sub-order (`LAB-35`).
 4. A second Message Translator converts it to HL7 v2 for the SGL's LIMS: first to the NW canonical
    `OML^O21`, then to the `ORM^O01` that the NW Genomics LIMS takes. Here it is the Secondary LIMS,
@@ -1035,7 +1065,7 @@ on Apache Camel in a Docker container.
 | Need | How the RIE meets it |
 |---|---|
 | Connect many LIMS, analysers and partner GLHs | Message Translator per system, to one canonical model |
-| Deliver to the right Trust, LIMS or GLH | Dynamic Router driven by rules, not new interfaces |
+| Deliver to the right Trust, LIMS or GLH | Content-Based Router driven by rules held as FHIR `Endpoint`s and `ValueSet`s, not new interfaces; a Recipient List where one report goes to several places |
 | Use NHS England GOMS, FHIR repositories, IHE XDS | Messaging Gateway, so the choice is configuration |
 | Deliver outside the region | Forward to a partner RIE over a Messaging Bridge, using routing rules |
 | Reports with narrative and structured results | Message enrichment: stored results from the FHIR Repository added to the attested report as it passes the Results Switch |

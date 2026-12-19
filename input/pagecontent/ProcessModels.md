@@ -137,9 +137,15 @@ status, as `O51` with the FHIR `Task` status:
 - **Task accepted** or **Task rejected**, when the order is received. This is a choice, drawn as a BPMN
   exclusive gateway (a diamond): an accepted order continues, a rejected one stops the process, in a signal
   end event. In the PlanDefinition it is an action group with `selectionBehavior` exactly-one.
-- **Task completed**, only when the whole order is complete: an order may have several reports, such as a
-  preliminary and a final report, or a pathology report and a genomic report sent on later, so it is
-  signalled with the final report, not with each one.
+- **Task completed**, only when the whole order is complete. A report doesn't complete its order, not even
+  a final report: an order may have several reports, such as a preliminary and a final report, or a
+  pathology report and a genomic report sent on later. So the Order Filler signals completion separately,
+  as its own `O51` (`ORC-5` = `CM`) after the last report. iGene doesn't populate `ORC-1` or `ORC-5`: it
+  sends a further `ORU_R01` with no `OBX` segments after the report, and the RIE converts that to the `O51`
+  (`Task` completed); see
+  LIMS Synchronisation: iGene order complete.
+  The BPMN diagrams in this chapter have one report per order, so the completion signal is drawn on the
+  report step.
 
 **Messages persist, at both ends.** A message is a document, and both ends keep its content in their own
 local repository. For the laboratory order (LAB-1, or LAB-35 between laboratories), the Order Placer

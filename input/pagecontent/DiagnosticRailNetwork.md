@@ -147,7 +147,7 @@ A directory doesn't just answer questions. It can do the routing too. A signal b
 
 That also makes changes easier. When a test moves to another lab, or a lab can't take work for a while, the directory is updated once, and new orders follow the new route without every hospital changing its systems.
 
-> **See also:** [Diagnostic Integration Patterns: the Dynamic Router](exchange.html#3-dynamic-router-one-inbound-channel-many-destinations)
+> **See also:** [Diagnostic Integration Patterns: the Content-Based Router](exchange.html#3-content-based-router-one-inbound-channel-many-destinations)
 
 #### Tracking the wagons
 
