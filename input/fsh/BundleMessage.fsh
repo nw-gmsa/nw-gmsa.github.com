@@ -15,7 +15,7 @@ Description:    "[FHIR Messaging](https://hl7.org/fhir/R4/messaging.html)"
 * entry ^slicing.rules = #open
 
 * entry contains message 1..1
-* entry[message].resource only MessageHeader
+* entry[message].resource only MessageHeader or EventNotification
 
 * obeys nw-msg-ref-1 and nw-msg-reachable-1 and nw-msg-patient-1 and nw-msg-fetus-1
 

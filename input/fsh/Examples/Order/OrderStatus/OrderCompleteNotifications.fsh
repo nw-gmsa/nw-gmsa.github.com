@@ -35,13 +35,13 @@ Usage: #example
 * sender.display = "NORTH WEST GLH"
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/RIE"
 * source.software = "RIE"
-* focus[Patient].reference = "Patient/Patient-OctaviaCHISLETT-9449305552"
-* focus[Patient].type = "Patient"
-* focus[Patient].identifier.type = $v2-0203#NH
-* focus[Patient].identifier.system = $nhs-number
-* focus[Patient].identifier.value = "9449305552"
-* focus[Resource].reference = "urn:uuid:4c8e2a17-9b3d-4f6a-a2e5-7d1b0c9f3e64"
-* focus[Resource].type = "Task"
+* focus[0].type = "Patient"
+* focus[0].identifier.type = $v2-0203#NH
+* focus[0].identifier.system = $nhs-number
+* focus[0].identifier.value = "9449305552"
+* focus[0].display = "Octavia CHISLETT"
+* focus[1].reference = "urn:uuid:4c8e2a17-9b3d-4f6a-a2e5-7d1b0c9f3e64"
+* focus[1].type = "Task"
 
 Instance: OrderCompleteEventMessage
 InstanceOf: BundleMessage
@@ -154,7 +154,7 @@ Usage: #example
 * focus.reference = "urn:uuid:5d1f3b8a-6e2c-4a97-b4d0-8c7e2a9f6b15"
 
 Instance: OrderCompleteMessageNotification
-InstanceOf: BundleMessage
+InstanceOf: Bundle
 Title: "Subscription Notification - Message channel, Order complete (O51), full-resource"
 Description: "The Message channel notification sent to the ordering Trust's EPR using $process-message. A FHIR Message whose MessageHeader focus is the Subscriptions R5 Backport notification Bundle: the subscription status, the order's Task and the patient."
 Usage: #example

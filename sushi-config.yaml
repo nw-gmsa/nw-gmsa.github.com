@@ -123,6 +123,9 @@ pages:
   MQ.md:
     title: Message Exchange [LTW/MQ]
     generation: markdown
+  EventNotification.md:
+    title: Event Notification and Subscription
+    generation: markdown
   MHD.md:
     title: Document Exchange [MHD]
     generation: markdown
@@ -355,6 +358,7 @@ menu:
 ##    Health Data API: CapabilityStatement-HealthDataAPI.html
     Authorisation [IUA] : IUA.html
     Message Exchange [LTW/MQ]: MQ.html
+    Event Notification and Subscription: EventNotification.html
     Referral Request [PCC-55] (Future Use): PCC-55.html
     Referral Decline [PCC-56] (Future Use): PCC-56.html
     Referral Outcome [PCC-57] (Future Use): PCC-57.html
@@ -388,6 +392,46 @@ menu:
  #   Architecture: architecture.html (hidden for now, to be revisited)
 
 groups:
+  -ex-event-patient-demographics:
+    name: "Event Notification: Patient Demographics"
+    description: "The Patient Demographics topic, and a patient update (A31) and merge (A40) as an event notification, with the update as REST Hook and Message channel notifications. See [Event Notification and Subscription](EventNotification.html)"
+    resources:
+      - Basic/patient-demographics
+      - Bundle/PatientUpdatedEventMessage
+      - MessageHeader/MessageHeaderPatientUpdatedEvent
+      - Subscription/SubscriptionPatientDemographicsRestHook
+      - Bundle/PatientUpdatedRestHookNotification
+      - Subscription/SubscriptionPatientDemographicsMessage
+      - Bundle/PatientUpdatedMessageNotification
+      - MessageHeader/MessageHeaderPatientDemographicsNotification
+      - Bundle/PatientMergeEventMessage
+      - MessageHeader/MessageHeaderPatientMergeEvent
+      - Patient/Patient-Duplicate-R0A-633
+  -ex-event-specimen-tracking:
+    name: "Event Notification: Specimen Tracking"
+    description: "The Specimen Tracking topic, and a specimen accepted (S43) as an event notification and as REST Hook and Message channel notifications. See [Event Notification and Subscription](EventNotification.html)"
+    resources:
+      - Basic/specimen-tracking
+      - Specimen/SpecimenAccepted
+      - Bundle/SpecimenAcceptedEventMessage
+      - MessageHeader/MessageHeaderSpecimenAcceptedEvent
+      - Subscription/SubscriptionSpecimenTrackingRestHook
+      - Bundle/SpecimenAcceptedRestHookNotification
+      - Subscription/SubscriptionSpecimenTrackingMessage
+      - Bundle/SpecimenAcceptedMessageNotification
+      - MessageHeader/MessageHeaderSpecimenTrackingNotification
+  -ex-event-order-status:
+    name: "Event Notification: Order Status"
+    description: "The Order Status topic, and an order complete (O51) as an event notification and as REST Hook and Message channel notifications. See [Event Notification and Subscription](EventNotification.html)"
+    resources:
+      - Basic/order-status
+      - Bundle/OrderCompleteEventMessage
+      - MessageHeader/MessageHeaderOrderCompleteEvent
+      - Subscription/SubscriptionOrderStatusRestHook
+      - Bundle/OrderCompleteRestHookNotification
+      - Subscription/SubscriptionOrderStatusMessage
+      - Bundle/OrderCompleteMessageNotification
+      - MessageHeader/MessageHeaderOrderStatusNotification
   -ex-example-order-status:
     name: "Example: Order Status (Future Use)"
     description: "Order status updates (OSU^O51 / Referral Order Status (O51)) for the laboratory order ServiceRequest Attachment Example - Referral Request [PCC-55], Referral Decline [PCC-56] and Referral Outcome [PCC-57]"

@@ -71,13 +71,13 @@ Usage: #example
 * sender.display = "NORTH WEST GLH"
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/RIE"
 * source.software = "RIE"
-* focus[Patient].reference = "Patient/Patient-OctaviaCHISLETT-9449305552"
-* focus[Patient].type = "Patient"
-* focus[Patient].identifier.type = $v2-0203#NH
-* focus[Patient].identifier.system = $nhs-number
-* focus[Patient].identifier.value = "9449305552"
-* focus[Resource].reference = "urn:uuid:5b0e7d3a-2f4c-4e8a-9c61-7d2f0a4b8e15"
-* focus[Resource].type = "Specimen"
+* focus[0].type = "Patient"
+* focus[0].identifier.type = $v2-0203#NH
+* focus[0].identifier.system = $nhs-number
+* focus[0].identifier.value = "9449305552"
+* focus[0].display = "Octavia CHISLETT"
+* focus[1].reference = "urn:uuid:5b0e7d3a-2f4c-4e8a-9c61-7d2f0a4b8e15"
+* focus[1].type = "Specimen"
 
 Instance: SpecimenAcceptedEventMessage
 InstanceOf: BundleMessage
@@ -183,7 +183,7 @@ Usage: #example
 * focus.reference = "urn:uuid:d41c7e95-0b3f-4a68-8e2d-5f9a1c36b07e"
 
 Instance: SpecimenAcceptedMessageNotification
-InstanceOf: BundleMessage
+InstanceOf: Bundle
 Title: "Subscription Notification - Message channel, Specimen accepted (S43), full-resource"
 Description: "The Message channel notification sent to the subscriber's FHIR endpoint using $process-message. A FHIR Message whose MessageHeader focus is the Subscriptions R5 Backport notification Bundle: the subscription status and the Specimen."
 Usage: #example
