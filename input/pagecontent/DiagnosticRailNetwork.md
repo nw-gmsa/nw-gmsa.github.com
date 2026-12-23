@@ -165,6 +165,12 @@ On our network, each regional hub is the only author of its own entries in the h
 - **A new station is served.** A hospital in North East and Yorkshire starts receiving genomic reports electronically. The Leeds hub adds it, and its set goes up a number. Within minutes the North West hub has the new set, and its network map shows the hospital as reachable over the Transpennine link.
 - **A train no longer stops.** A lab system is taken offline for an upgrade, so its hub suspends the connection to it. The hub's next set says so, and every other hub knows that orders for that lab will wait in the sidings, rather than finding out when results fail to arrive.
 
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="gossip_notices.svg" alt="A new station, or a train that no longer stops"/>
+<br clear="all"/>
+<p class="figureTitle">A new station, or a train that no longer stops</p>
+
+*North Thames has no hub of its own: the North West hub reads its timetable from NHS England and seals the notice, and NE&Y gets it passed on. NE&Y's own notice tells everyone about a new station and a train that no longer stops. The hospitals, the lab system and the notice numbers are examples.*
+
 Three rules keep the gossip trustworthy:
 
 - **Only the owner prints its own notices.** A hub never changes another region's entries. It passes them on exactly as it received them.

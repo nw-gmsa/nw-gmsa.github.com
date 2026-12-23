@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" font-family="Helvetica, Arial, sans-serif">
+<title>A new station, or a train that no longer stops: each hub prints and seals its own numbered notices, and every hub passes on every notice it holds</title>
+<rect width="960" height="720" fill="#fff"/>
+<text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b36">A new station, or a train that no longer stops</text>
+<text x="480" y="60" text-anchor="middle" font-size="13" fill="#55636e">Each hub prints and seals notices of its own changes; every hub passes on every notice it holds (illustrative)</text>
+<path d="M95 150 C 200 150, 230 215, 300 235" fill="none" stroke="#1d2b36" stroke-width="8" stroke-linecap="round"/>
+<path d="M95 320 C 200 320, 230 255, 300 235" fill="none" stroke="#1d2b36" stroke-width="8" stroke-linecap="round"/>
+<path d="M680 235 C 760 235, 790 140, 880 140" fill="none" stroke="#00a499" stroke-width="8" stroke-linecap="round"/>
+<path d="M680 235 C 760 235, 790 330, 880 330" fill="none" stroke="#c9ccd0" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 8"/>
+<line x1="300" y1="420" x2="95" y2="420" stroke="#1d2b36" stroke-width="8" stroke-linecap="round"/>
+<line x1="300" y1="235" x2="680" y2="235" stroke="#0072ce" stroke-width="10" stroke-linecap="round"/>
+<text x="490" y="228" text-anchor="middle" font-size="11" font-weight="bold" fill="#0072ce">the Transpennine link</text>
+<line x1="300" y1="293" x2="300" y2="368" stroke="#55636e" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M294 360 L300 370 L306 360" fill="none" stroke="#55636e" stroke-width="2"/>
+<text x="288" y="321" text-anchor="end" font-size="11" fill="#55636e">reads North Thames&apos;s</text>
+<text x="288" y="335" text-anchor="end" font-size="11" fill="#55636e">timetable from NHS England</text>
+<circle cx="95" cy="150" r="15" fill="#fff" stroke="#1d2b36" stroke-width="5"/>
+<text x="95" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Hospital A</text>
+<text x="95" y="122" text-anchor="middle" font-size="11" fill="#55636e">North West</text>
+<circle cx="95" cy="320" r="15" fill="#fff" stroke="#1d2b36" stroke-width="5"/>
+<text x="95" y="360" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Hospital B</text>
+<text x="95" y="376" text-anchor="middle" font-size="11" fill="#55636e">North West</text>
+<circle cx="880" cy="140" r="15" fill="#fff" stroke="#00a499" stroke-width="5"/>
+<text x="880" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Hospital C</text>
+<text x="880" y="112" text-anchor="middle" font-size="11" fill="#55636e">a new station: now served</text>
+<circle cx="880" cy="330" r="15" fill="#fff" stroke="#c9ccd0" stroke-width="5"/>
+<text x="880" y="370" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">Lab system</text>
+<text x="880" y="386" text-anchor="middle" font-size="11" fill="#55636e">no longer stops: upgrade</text>
+<line x1="871" y1="321" x2="889" y2="339" stroke="#da291c" stroke-width="4" stroke-linecap="round"/>
+<line x1="871" y1="339" x2="889" y2="321" stroke="#da291c" stroke-width="4" stroke-linecap="round"/>
+<circle cx="95" cy="420" r="15" fill="#fff" stroke="#1d2b36" stroke-width="5"/>
+<text x="65" y="460" text-anchor="start" font-size="13" font-weight="bold" fill="#1d2b36">GOSH</text>
+<text x="65" y="476" text-anchor="start" font-size="11" fill="#55636e">on North Thames&apos;s line? Now known</text>
+<rect x="818" y="130" width="36" height="20" rx="3" fill="#00a499"/>
+<text x="836" y="144" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">NEW</text>
+<rect x="266" y="205" width="68" height="52" rx="3" fill="#fff" stroke="#1d2b36" stroke-width="4"/>
+<path d="M258 207 L300 177 L342 207 z" fill="#1d2b36"/>
+<rect x="276" y="215" width="12" height="14" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="294" y="215" width="12" height="14" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="312" y="215" width="12" height="14" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="300" y="247" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d2b36">HUB</text>
+<text x="300" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">North West hub</text>
+<text x="300" y="277" text-anchor="middle" font-size="11" fill="#55636e">prints its own notices</text>
+<rect x="646" y="205" width="68" height="52" rx="3" fill="#fff" stroke="#1d2b36" stroke-width="4"/>
+<path d="M638 207 L680 177 L722 207 z" fill="#1d2b36"/>
+<rect x="656" y="215" width="12" height="14" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="674" y="215" width="12" height="14" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="692" y="215" width="12" height="14" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="680" y="247" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d2b36">HUB</text>
+<text x="680" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2b36">NE&amp;Y hub</text>
+<text x="680" y="277" text-anchor="middle" font-size="11" fill="#55636e">prints its own notices</text>
+<rect x="254" y="386" width="92" height="60" rx="3" fill="#fff" stroke="#1d2b36" stroke-width="4"/>
+<rect x="260" y="392" width="80" height="16" fill="#1d2b36"/>
+<text x="300" y="404" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff" letter-spacing="1">TICKETS</text>
+<rect x="270" y="416" width="24" height="20" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="306" y="416" width="24" height="20" fill="#ffcc00" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="360" y="414" font-size="13" font-weight="bold" fill="#1d2b36">NHS England · GOMS</text>
+<text x="360" y="430" font-size="11" fill="#55636e">North Thames&apos;s ticket office: no hub of its own</text>
+<g transform="translate(398.0,131.0)">
+<rect x="0" y="0" width="184" height="58" rx="3" fill="#f7f1e1" stroke="#d8ccae" stroke-width="2"/>
+<text x="10" y="17" font-size="11" font-weight="bold" fill="#3b2f1e" font-family="Georgia, 'Times New Roman', serif">NE&amp;Y · No. 18</text>
+<text x="10" y="32" font-size="10" fill="#3b2f1e">Hospital C now served</text>
+<text x="10" y="45" font-size="10" fill="#3b2f1e">Lab system no longer stops</text>
+<circle cx="166" cy="29.0" r="14" fill="#a4161a"/>
+<circle cx="166" cy="29.0" r="10" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.6"/>
+<text x="166" y="32.0" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff">NE&amp;Y</text>
+</g>
+<path d="M390.0 153 L378.0 160 L390.0 167 z" fill="#3b2f1e"/>
+<g transform="translate(398.0,271.0)">
+<rect x="0" y="0" width="184" height="58" rx="3" fill="#f7f1e1" stroke="#d8ccae" stroke-width="2"/>
+<text x="10" y="17" font-size="11" font-weight="bold" fill="#3b2f1e" font-family="Georgia, 'Times New Roman', serif">North Thames · No. 5</text>
+<text x="10" y="32" font-size="10" fill="#3b2f1e">GOSH is on this line</text>
+<text x="10" y="45" font-size="10" fill="#3b2f1e">(from NHS England)</text>
+<circle cx="166" cy="29.0" r="14" fill="#a4161a"/>
+<circle cx="166" cy="29.0" r="10" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.6"/>
+<text x="166" y="32.0" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff">NW</text>
+</g>
+<path d="M590.0 293 L602.0 300 L590.0 307 z" fill="#3b2f1e"/>
+<text x="490" y="352" text-anchor="middle" font-size="11" fill="#55636e">passed on with North West No. 42</text>
+<rect x="60" y="500" width="840" height="196" rx="6" fill="#f7f1e1" stroke="#d8ccae" stroke-width="2"/>
+<text x="82" y="530" font-size="15" font-weight="bold" fill="#3b2f1e" font-family="Georgia, 'Times New Roman', serif" letter-spacing="1">NOTICES HELD AT EVERY HUB</text>
+<text x="878" y="530" text-anchor="end" font-size="13" font-style="italic" fill="#3b2f1e" font-family="Georgia, 'Times New Roman', serif">or, today, Endpoint sets by gossip</text>
+<line x1="80" y1="542" x2="880" y2="542" stroke="#3b2f1e" stroke-width="1.5"/>
+<text x="82" y="564" font-size="12" font-weight="bold" fill="#3b2f1e">Line</text>
+<text x="250" y="564" font-size="12" font-weight="bold" fill="#3b2f1e">Notice</text>
+<text x="360" y="564" font-size="12" font-weight="bold" fill="#3b2f1e">Sealed by</text>
+<text x="530" y="564" font-size="12" font-weight="bold" fill="#3b2f1e">Latest change</text>
+<line x1="80" y1="574" x2="880" y2="574" stroke="#d8ccae" stroke-width="1"/>
+<circle cx="88" cy="594" r="6" fill="#1d2b36" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="100" y="598" font-size="12" fill="#3b2f1e">North West</text>
+<text x="250" y="598" font-size="12" fill="#3b2f1e">No. 42</text>
+<text x="360" y="598" font-size="12" fill="#3b2f1e">North West hub</text>
+<text x="530" y="598" font-size="12" fill="#3b2f1e">unchanged, reconfirmed a few minutes ago</text>
+<line x1="80" y1="609" x2="880" y2="609" stroke="#d8ccae" stroke-width="1"/>
+<circle cx="88" cy="624" r="6" fill="#00a499" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="100" y="628" font-size="12" fill="#3b2f1e">North East and Yorkshire</text>
+<text x="250" y="628" font-size="12" fill="#3b2f1e">No. 18</text>
+<text x="360" y="628" font-size="12" fill="#3b2f1e">NE&amp;Y hub</text>
+<text x="530" y="628" font-size="12" fill="#3b2f1e">Hospital C now served; lab system no longer stops</text>
+<line x1="80" y1="639" x2="880" y2="639" stroke="#d8ccae" stroke-width="1"/>
+<circle cx="88" cy="654" r="6" fill="#fff" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="100" y="658" font-size="12" fill="#3b2f1e">North Thames</text>
+<text x="250" y="658" font-size="12" fill="#3b2f1e">No. 5</text>
+<text x="360" y="658" font-size="12" fill="#3b2f1e">North West hub</text>
+<text x="530" y="658" font-size="12" fill="#3b2f1e">GOSH confirmed, read from NHS England</text>
+<line x1="80" y1="669" x2="880" y2="669" stroke="#d8ccae" stroke-width="1"/>
+<text x="82" y="684" font-size="11" font-style="italic" fill="#55636e">A higher number replaces the old notice. NE&amp;Y has no line to NHS England, yet holds North Thames&apos;s notice, passed on by the North West.</text>
+</svg>
