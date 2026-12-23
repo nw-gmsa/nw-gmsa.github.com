@@ -171,6 +171,14 @@ On our network, each regional hub is the only author of its own entries in the h
 
 *North Thames has no hub of its own: the North West hub reads its timetable from NHS England and seals the notice, and NE&Y gets it passed on. NE&Y's own notice tells everyone about a new station and a train that no longer stops. The hospitals, the lab system and the notice numbers are examples.*
 
+The notice doesn't reach everyone at once. It travels one exchange at a time, and each hub passes on what it has just learned:
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="gossip_spread.svg" alt="How a notice spreads along the line"/>
+<br clear="all"/>
+<p class="figureTitle">How a notice spreads along the line</p>
+
+*The North West asks its neighbour NE&Y which numbers it holds, sees No. 18 is newer than its own copy, and fetches it. A few minutes later another region's hub asks the North West and gets the same notice, still under NE&Y's seal, although its line never meets NE&Y's. The regions and the notice numbers are examples.*
+
 Three rules keep the gossip trustworthy:
 
 - **Only the owner prints its own notices.** A hub never changes another region's entries. It passes them on exactly as it received them.
