@@ -126,6 +126,9 @@ pages:
   EventNotification.md:
     title: Event Notification and Subscription
     generation: markdown
+  EndpointGossip.md:
+    title: Endpoint Gossip [$gossip]
+    generation: markdown
   MHD.md:
     title: Document Exchange [MHD]
     generation: markdown
@@ -359,6 +362,7 @@ menu:
     Authorisation [IUA] : IUA.html
     Message Exchange [LTW/MQ]: MQ.html
     Event Notification and Subscription: EventNotification.html
+    Endpoint Gossip [$gossip]: EndpointGossip.html
     Referral Request [PCC-55] (Future Use): PCC-55.html
     Referral Decline [PCC-56] (Future Use): PCC-56.html
     Referral Outcome [PCC-57] (Future Use): PCC-57.html

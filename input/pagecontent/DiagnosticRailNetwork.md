@@ -149,6 +149,32 @@ That also makes changes easier. When a test moves to another lab, or a lab can't
 
 > **See also:** [Diagnostic Integration Patterns: the Content-Based Router](exchange.html#3-content-based-router-one-inbound-channel-many-destinations)
 
+#### A new station, or a train that no longer stops
+
+The handbook of stations only helps while it's up to date. A new station opens, or a train stops calling at a station it used to serve. How does every other company find out?
+
+One answer is a central office that everyone reports to and everyone asks. The Railway Clearing House was one, and from 1841 Bradshaw's monthly guide collected every company's timetable in one book. That works while there is one office everyone agrees to use. Our network doesn't have one: each region runs its own hub, on its own servers, run by its own organisation, and there is no national register of which hospital or lab each hub serves.
+
+The other answer is to pass the word along the line. Picture each company printing a numbered notice whenever its own timetable changes. Wherever its line meets a neighbour's, the neighbour's staff collect the latest notices, and not only that company's: every notice they hold from anyone else, too. A notice with a higher number replaces the old one. After a few exchanges every company knows about the change, even companies whose lines never meet the one that made it, and no central office was involved.
+
+Computer scientists call this a [gossip protocol](https://en.wikipedia.org/wiki/Gossip_protocol), after the way a rumour spreads through an office. It is how some of the largest databases, such as Amazon's Dynamo and Apache Cassandra, keep thousands of servers in step with no master server in charge.
+
+On our network, each regional hub is the only author of its own entries in the handbook: which hospitals it delivers reports to, which labs take its orders, and whether each connection is running. It publishes them as one numbered set. Every few minutes each hub asks its neighbours over the line between them, "which sets do you hold, and what number is each?", and fetches any that is newer than its own copy.
+
+- **Which line serves this station?** London North Thames GLH doesn't run a regional hub: its hospitals order through NHS England's Genomic Order Management Service, the national ticket office. We think Great Ormond Street Hospital (GOSH) is one of its stations, but today we only have our own hand-written copy of North Thames's timetable, and nobody tells us when it changes. If NHS England answers the same question, from its directory (Care Directory Services) or by joining in the gossip, one hub reads North Thames's timetable, prints it as a notice under its own seal, and the gossip carries it to everyone else. Then every hub knows for certain which line serves GOSH, and hears within minutes if that changes.
+- **A new station is served.** A hospital in North East and Yorkshire starts receiving genomic reports electronically. The Leeds hub adds it, and its set goes up a number. Within minutes the North West hub has the new set, and its network map shows the hospital as reachable over the Transpennine link.
+- **A train no longer stops.** A lab system is taken offline for an upgrade, so its hub suspends the connection to it. The hub's next set says so, and every other hub knows that orders for that lab will wait in the sidings, rather than finding out when results fail to arrive.
+
+Three rules keep the gossip trustworthy:
+
+- **Only the owner prints its own notices.** A hub never changes another region's entries. It passes them on exactly as it received them.
+- **Every notice carries its owner's seal.** Each set is digitally signed by the hub that made it, so a hub that passes it on can't alter it, and a forged notice is thrown away.
+- **Silence is news.** A hub reconfirms its set every few minutes, even when nothing has changed. If a region's confirmations stop arriving, the others know that its hub, or every line to it, is down.
+
+A notice changes what everyone knows, not where the trains go. Each company still sets its own signals: routing rules are still reviewed and agreed. Gossip makes sure every hub is reading the same timetable.
+
+> **See also:** [Diagnostic Integration Patterns: Gossip](exchange.html#17-gossip-every-engine-learns-every-route) · [Endpoint Gossip [$gossip]](EndpointGossip.html) · [Test Directory, Annex A: sharing Endpoints between RIEs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
+
 #### Tracking the wagons
 
 Messages aren't the only thing moving. Genomic testing depends on physical specimens travelling between hospitals, hubs and labs, and knowing where a specimen is matters as much as the order that goes with it.
@@ -385,6 +411,10 @@ The track is mostly laid. We just need to agree the gauge.
 | Railway time: one clock for the whole network (GWR 1840, RCH 1847) | Network-level standards on top of HL7 v2 and FHIR: IHE LTW for pathology and genomics, IHE RAD SWF.b for imaging |
 | RCH handbook of stations: the traffic each station accepts | A directory service: which tests each GLH and LIMS accepts, for which areas, and how to reach it (FHIR, IHE mCSD, ODS) |
 | Signal box setting the route from the train's destination | The hub routing each order to the right LIMS automatically, by looking up the test code and the requesting organisation |
+| Numbered timetable notices, passed on wherever two lines meet | Gossip: each hub publishes its own numbered, signed set of Endpoints, and every hub passes on every set it holds, with no central register |
+| A new station served, or a train no longer stopping | A hospital or lab connection added, or suspended, in one region, known across the network within minutes |
+| A company's seal on its notice | The set's digital signature: a hub passing it on can't change it |
+| Silence on the line | The heartbeat: a region whose hub stops confirming its set is flagged as possibly down |
 | Telegraph beside the line | Newcastle monitoring route |
 | Station announcements ("now arriving at platform 1") | Event notifications: specimen dispatched or arrived, order received, order complete |
 | Cancellations and diversions | Order rejected because of a sample problem (recollect); order diverted to another lab because of an operational problem |

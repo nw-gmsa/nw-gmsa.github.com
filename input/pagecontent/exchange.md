@@ -8,7 +8,7 @@ built from. Most are [Enterprise Integration Patterns](https://www.enterpriseint
 applied to diagnostic orders and reports; each is shown with the NW Genomics systems that use it. The
 use cases that follow show how they combine for NHS England integration.
 
-### How it works: sixteen proven patterns
+### How it works: seventeen proven patterns
 
 The RIE is built from established
 [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/), the common
@@ -17,7 +17,8 @@ are systems, pipes are message channels, yellow boxes are patterns, and the smal
 pipe shows the message format. Most are Enterprise Integration Patterns. Pattern 8, System of
 Systems, comes from systems engineering and describes how systems are built from other systems.
 Pattern 10, REST API, is the FHIR RESTful API, the main way FHIR is used for integration. Patterns 15
-and 16, API Gateway and API Composition, are patterns for APIs.
+and 16, API Gateway and API Composition, are patterns for APIs. Pattern 17, Gossip, comes from distributed
+systems, and keeps the engines' knowledge of each other's destinations in step.
 
 #### The general pattern
 
@@ -480,6 +481,7 @@ Messaging Bridge, including the link to a national system such as NHS England GO
 | Local network | A region, for example the North West or NE&Y |
 | Router | An RIE instance |
 | Routing table | The RIE's routing rules (Content-Based Router) |
+| Routers telling each other which networks they reach (a routing protocol) | RIEs sharing their Endpoint sets by [gossip](#17-gossip-every-engine-learns-every-route) |
 | Router to router link | RIE to RIE: a [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) |
 | Link to another network | NHS England GOMS, joined by a Messaging Bridge (the RIE's Messaging Gateway) |
 | Common protocol | The canonical data model (NW Genomics FHIR IG) |
@@ -779,6 +781,68 @@ The client makes one call and doesn't need to know which systems hold the data. 
 The results are only as complete as the systems that answer: if one is slow or unavailable, the
 API either waits, or returns what it has and says so.
 
+#### 17. Gossip: every engine learns every route
+
+In a network of RIEs, each engine knows the destinations it delivers to: its NHS Trusts, its laboratory
+LIMS, the regional shared care records, and its bridges to other regions. Each region changes these in its
+own engine, on its own servers, and there is no central register of them. Yet every engine, and every
+network map, needs to know what the others reach, and whether it's running.
+
+A [gossip protocol](https://en.wikipedia.org/wiki/Gossip_protocol) spreads that knowledge with no central
+register. It comes from distributed systems, where it keeps the servers of databases such as
+[Amazon's Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) and
+[Apache Cassandra](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html) in step:
+
+- **One author for each entry.** Each RIE is the only author of its own region's destinations, held as
+  FHIR `Endpoint`s, which it publishes as one **Endpoint set** with a version number that only goes up.
+- **Digests, then data.** Every few minutes each RIE asks each of its peers (the RIEs it has a Messaging
+  Bridge to) for a digest: which sets it holds, and the version of each. It then fetches only the sets that
+  are newer than its own copies.
+- **Passed on.** A peer serves every set it holds, not only its own. So a change spreads from engine to
+  engine, and reaches engines with no bridge to the region that made it.
+- **Signed.** Each set is signed by the engine that made it, so an engine passing it on can't change it.
+- **A heartbeat.** Each engine reconfirms its set every round, changed or not. A set that hasn't been
+  confirmed for a day is flagged: its engine, or every route to it, may be down.
+
+```mermaid
+sequenceDiagram
+    participant NEY as NE&Y RIE
+    participant NW as North West RIE
+    participant NHSE as NHS England directory<br/>(North Thames, GOMS)
+
+    NW ->> NHSE: Which Endpoints do North Thames's<br/>organisations have? (mCSD ITI-90)
+    NHSE -->> NW: GOSH, ... (searchset)
+    Note over NW: Makes North Thames's set, signs it
+    NEY ->> NW: Which sets do you hold? ($gossip)
+    NW -->> NEY: North West v42, NE&Y v17, North Thames v5
+    NEY ->> NW: North Thames's set, please ($gossip?network=69A70)
+    NW -->> NEY: North Thames's set, signed by the North West
+    Note over NEY: Checks the signature, stores it:<br/>now knows GOSH is on North Thames's line
+```
+
+It is by **pull**: an engine only reads its peers, and never writes into another engine. Each read is plain
+FHIR on the bridge that already carries orders and reports: the system operation `$gossip`, and an
+[IHE mCSD](https://profiles.ihe.net/ITI/mCSD/volume-1.html) `Endpoint` search (ITI-90). A national service
+that doesn't run an RIE, such as NHS England's directory for London North Thames GLH, only has to answer
+the search: one RIE reads it, makes and signs that region's set, and gossip passes it on. See the NW Genomics
+FHIR IG's [Endpoint Gossip](EndpointGossip.html) page.
+
+Three everyday questions show it working:
+
+| Question | What happens |
+|---|---|
+| Which line serves this station? London North Thames GLH has no RIE: its Trusts order through NHS England's Genomic Order Management Service (GOMS). We think Great Ormond Street Hospital (GOSH) is one of them, but today that's only in our own hand-written copy of North Thames's details | One RIE reads North Thames's Endpoints from NHS England (its directory, Care Directory Services, or GOMS serving `$gossip`), makes North Thames's set and signs it, and gossip passes it to every RIE. Every engine then knows for certain which organisations North Thames serves, and learns within a round when that changes |
+| A new station is served: a Trust in NE&Y starts receiving reports | NE&Y's RIE adds it to its set, which goes up a version. Within a round or two, the North West RIE holds the new set and its network map shows the Trust, reached over the bridge |
+| A train no longer stops: a LIMS is taken offline for an upgrade | Its RIE suspends the connection; its next set says so, and every engine's map shows the LIMS as suspended, with its queue, rather than anyone finding out when results fail to arrive |
+
+Gossip changes what each engine **knows**, not where it **sends**. Each engine's
+[Content-Based Router](#3-content-based-router-one-inbound-channel-many-destinations) still routes from
+reviewed rules: a set received from another region never redirects patient messages. It lets each region
+see the others as they are now, and is the first step towards routing rules that each engine keeps in step
+with its partners.
+
+> **Railway analogy:** [Diagnostic 'Rail' Network: A new station, or a train that no longer stops](DiagnosticRailNetwork.html#a-new-station-or-a-train-that-no-longer-stops) · **Design:** [Test Directory, Annex A: sharing Endpoints between RIEs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
+
 ### Use cases
 
 #### dWGS: decentralised whole genome sequencing
@@ -1076,6 +1140,7 @@ on Apache Camel in a Docker container.
 | Each recipient gets only what it should (information governance, clinical safety) | Message Filter, for example only cancer reports for patients in the GMCR catchment |
 | One secure front door for many APIs | API Gateway: authentication, rate limiting, role-based access (Message Filter) and audit (Wire Tap) |
 | One query across many systems | API Composition, for example NIR across the imaging networks |
+| Every engine knows what the others reach, with no central register | Gossip: each RIE publishes its own signed Endpoint set, and every RIE pulls and passes on newer sets |
 | Low cost of adoption for Trusts | Runs on Health Connect, on site or in the cloud |
 {:.grid}
 
