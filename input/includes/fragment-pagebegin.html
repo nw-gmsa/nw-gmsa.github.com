@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE HTML>
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
-  <head>
+  <head>{% comment %}The content security policy, first in the page (on the ci-build: site.data.fhir.csp; template AUTHOR-RULES.md rule 18){% endcomment %}{% if site.data.fhir.csp %}<meta http-equiv="Content-Security-Policy" content="{{site.data.fhir.csp | escape}}"/>{% endif %}
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
     <title>{{site.data.pages[page.path].title | escape_once}} - {{site.data.fhir.ig.title | escape_once}} v{{site.data.fhir.ig.version | escape_once}}</title>
 
@@ -42,7 +42,7 @@
     <link rel="shortcut icon" href="{{site.data.info.assets}}favicon.png"/>
       <link rel="stylesheet" href="{{site.data.info.assets}}font-awesome.min.css">
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>{% comment %}No event handlers: the content security policy refuses them (template AUTHOR-RULES.md rule 18){% endcomment %}
 {% assign label = {{site.data.pages[page.path].label}} | split: '.0' %}
     <script src="{{site.data.info.assets}}assets/js/prism.js"></script>
 <!--   <script type="text/javascript"src="{{site.data.info.assets}}mermaid.min.js"></script>
