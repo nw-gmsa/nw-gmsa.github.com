@@ -382,12 +382,19 @@ Usage: #example
 // Sub-order status (O51)
 
 RuleSet: RPXSubOrderTask
-// The O51 carries only the Task, so the sub-order is identified, not referenced. The fetus has no NHS Number, so Task.for has only a display
+// The O51 carries only the Task, so the sub-order is identified, not referenced. The fetus has no NHS Number, so Task.for has only a display.
+// CoW Coordination Task: identifier is the sub-order's Order Placer Number, focus the sub-order, basedOn the Laboratory Order it fulfils
+* identifier[+].type = $v2-0203#PLAC
+* identifier[=].system = "https://fhir.nwgenomics.nhs.uk/iGene/OrderIdentifier"
+* identifier[=].value = "G26-41180"
+* identifier[=].assigner.identifier.system = $ods-code
+* identifier[=].assigner.identifier.value = "699X0"
+* basedOn.type = "ServiceRequest"
 * basedOn.identifier.type = $v2-0203#PLAC
-* basedOn.identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/OrderIdentifier"
-* basedOn.identifier.value = "G26-41180"
+* basedOn.identifier.system = "urn:oid:1.2.840.114350.1.13.0.1.7.2.798268"
+* basedOn.identifier.value = "1702114"
 * basedOn.identifier.assigner.identifier.system = $ods-code
-* basedOn.identifier.assigner.identifier.value = "699X0"
+* basedOn.identifier.assigner.identifier.value = "R0A"
 * focus.identifier.type = $v2-0203#PLAC
 * focus.identifier.system = "https://fhir.nwgenomics.nhs.uk/iGene/OrderIdentifier"
 * focus.identifier.value = "G26-41180"
@@ -406,7 +413,7 @@ RuleSet: RPXSubOrderTask
 
 RuleSet: RPXSubOrderStatusHeader(focus, date)
 * meta.lastUpdated = {date}
-* eventCoding = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* eventCoding = http://hl7.org/fhir/uv/cow/CodeSystem/cow-message-header-event#order-update "The message is an update to an existing order"
 * sender.identifier.system = $ods-code
 * sender.identifier.value = "69A70"
 * sender.display = "NORTH THAMES GLH"
@@ -417,6 +424,7 @@ RuleSet: RPXSubOrderStatusHeader(focus, date)
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/GOMS"
 * source.software = "GOMS"
 * focus.reference = {focus}
+* focus.type = "Task"
 * definition = "https://fhir.nwgenomics.nhs.uk/MessageDefinition/referral-order-status"
 
 Instance: Task-RPX-SubOrder-Accepted
@@ -480,12 +488,13 @@ InstanceOf: Task
 Title: "Task - R21 Laboratory Order, rapid prenatal exome sequencing not done"
 Description: "Fictitious example: the North West GLH tells the fetal medicine unit that rapid prenatal exome sequencing was not done because the testing GLH declined the sub-order"
 Usage: #example
-// The O51 carries only the Task, so the Laboratory Order is identified, not referenced. The fetus has no NHS Number, so Task.for has only a display
-* basedOn.identifier.type = $v2-0203#PLAC
-* basedOn.identifier.system = "urn:oid:1.2.840.114350.1.13.0.1.7.2.798268"
-* basedOn.identifier.value = "1702114"
-* basedOn.identifier.assigner.identifier.system = $ods-code
-* basedOn.identifier.assigner.identifier.value = "R0A"
+// The O51 carries only the Task, so the Laboratory Order is identified, not referenced. The fetus has no NHS Number, so Task.for has only a display.
+// CoW Coordination Task: identifier is the Order Placer Number; no basedOn, as the Laboratory Order fulfils no higher-level order
+* identifier[+].type = $v2-0203#PLAC
+* identifier[=].system = "urn:oid:1.2.840.114350.1.13.0.1.7.2.798268"
+* identifier[=].value = "1702114"
+* identifier[=].assigner.identifier.system = $ods-code
+* identifier[=].assigner.identifier.value = "R0A"
 * focus.identifier.type = $v2-0203#PLAC
 * focus.identifier.system = "urn:oid:1.2.840.114350.1.13.0.1.7.2.798268"
 * focus.identifier.value = "1702114"
@@ -501,7 +510,8 @@ Usage: #example
 * owner.identifier.system = $ods-code
 * owner.identifier.value = "699X0"
 * owner.display = "NORTH WEST GLH"
-* status = #rejected
+// failed, not rejected: the North West GLH accepted the Laboratory Order, then the testing GLH declined the sub-order
+* status = #failed
 * businessStatus = ReferralWorkflowStatus#declined
 * statusReason = ReferralStatusReason#not-eligible
 * statusReason.text = "Rapid prenatal exome sequencing (R21.2) was declined by the testing GLH (North Thames GLH) as not meeting the eligibility criteria. QF-PCR and microarray were normal. Please contact the laboratory to discuss next steps."
@@ -513,7 +523,7 @@ Title: "Message Header - Order status (O51), not tested"
 Description: "Fictitious example: NORTH WEST GLH tells MANCHESTER UNIVERSITY NHS FOUNDATION TRUST the exome sequencing was not done"
 Usage: #example
 * meta.lastUpdated = "2026-09-12T10:00:00+00:00"
-* eventCoding = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* eventCoding = http://hl7.org/fhir/uv/cow/CodeSystem/cow-message-header-event#order-update "The message is an update to an existing order"
 * sender.identifier.system = $ods-code
 * sender.identifier.value = "699X0"
 * sender.display = "NORTH WEST GLH"
@@ -524,6 +534,7 @@ Usage: #example
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/RIE"
 * source.software = "RIE"
 * focus.reference = "urn:uuid:8150ffbf-c4e4-438a-b876-c95d07c557d4"
+* focus.type = "Task"
 * definition = "https://fhir.nwgenomics.nhs.uk/MessageDefinition/referral-order-status"
 
 Instance: GenomicOrderStatusMessage-RPX-NotTested

@@ -29,19 +29,14 @@ Title: "Event Notification - Order complete (O51)"
 Description: "The event the RIE raises when the order's Task in the FHIR Repository changes to completed (HL7 v2 OSU^O51, ORC-1 SC, ORC-5 CM). It has no destination: the Dynamic Router adds the destinations from the subscriptions."
 Usage: #example
 * meta.lastUpdated = "2025-02-20T11:00:00+00:00"
-* eventCoding = http://terminology.hl7.org/CodeSystem/v2-0003#O51 "OSU – Order Status Update"
+* eventCoding = http://hl7.org/fhir/uv/cow/CodeSystem/cow-message-header-event#order-update "The message is an update to an existing order"
 * sender.identifier.system = $ods-code
 * sender.identifier.value = "699X0"
 * sender.display = "NORTH WEST GLH"
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/RIE"
 * source.software = "RIE"
-* focus[0].type = "Patient"
-* focus[0].identifier.type = $v2-0203#NH
-* focus[0].identifier.system = $nhs-number
-* focus[0].identifier.value = "9449305552"
-* focus[0].display = "Octavia CHISLETT"
-* focus[1].reference = "urn:uuid:4c8e2a17-9b3d-4f6a-a2e5-7d1b0c9f3e64"
-* focus[1].type = "Task"
+* focus.reference = "urn:uuid:4c8e2a17-9b3d-4f6a-a2e5-7d1b0c9f3e64"
+* focus.type = "Task"
 
 Instance: OrderCompleteEventMessage
 InstanceOf: BundleMessage

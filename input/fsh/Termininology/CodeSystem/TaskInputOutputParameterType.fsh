@@ -14,3 +14,4 @@ TODO Placeholder
 * ^date = "2026-06-21"
 
 * #reference-results
+* #specimen "Specimen" "A specimen used to fulfil the order (Task.input), as in HL7 Clinical Order Workflows. Its status (available, unsatisfactory) is on the Specimen."

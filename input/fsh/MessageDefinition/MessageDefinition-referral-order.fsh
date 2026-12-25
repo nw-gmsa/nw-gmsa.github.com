@@ -47,7 +47,9 @@ Usage:  #definition
 * status = #draft
 * experimental = true
 * date = "2026-11-03"
-* eventCoding = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+// The focus is a Task, so the event is the CoW order-update (MessageEventVS, invariant nw-mh-event-task). The HL7 v2
+// equivalent is OSU^O51
+* eventCoding = http://hl7.org/fhir/uv/cow/CodeSystem/cow-message-header-event#order-update "The message is an update to an existing order"
 * category = #notification
 * description = """
 **For future use.** FHIR Message equivalent of the IHE 360X HL7 v2.5.1 `OSU^O51^OSU_O51`
@@ -56,7 +58,9 @@ Referral](StructureDefinition-GeneticClinicalReferral.html) or a laboratory orde
 Test Order](StructureDefinition-GenomicTestOrder.html)). The
 [Task](StructureDefinition-Task.html) carries the status
 (`status`, `businessStatus`, `statusReason`). The message contains only the
-`MessageHeader` and the `Task`. For an outcome [PCC-57], `Task.output` references the
+`MessageHeader` and the `Task`. As the focus is a `Task`, `MessageHeader.eventCoding` is the HL7 [Clinical Order
+Workflows](https://build.fhir.org/ig/HL7/fhir-cow-ig/en/) event `order-update`, not the HL7 v2 `O51` (see
+[Message Event](ValueSet-message-event.html)). For an outcome [PCC-57], `Task.output` references the
 clinical document or reports externally - for a laboratory order, the genomic test reports
 in the NHS England Unified Genomic Record (UGR), each with its Report Identifier.
 

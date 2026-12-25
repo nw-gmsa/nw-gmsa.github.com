@@ -5,12 +5,6 @@ Description: "**For future use.** Referral Outcome [PCC-57]: the NW GLH has issu
 Usage: #example
 * insert GenomicOrderStatusTask
 
-* identifier[+].
-  * value = "25GEN-029GN00001"
-  * system = "http://www.acme.org/specimen/Beaker"
-  * assigner.identifier.system = $ods-code
-  * assigner.identifier.value = "R0A"
-
 * status = #completed
 * businessStatus = ReferralWorkflowStatus#completed
 * lastModified = "2025-02-20T11:00:00+00:00"

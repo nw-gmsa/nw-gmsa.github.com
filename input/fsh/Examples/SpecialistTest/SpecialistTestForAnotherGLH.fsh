@@ -227,12 +227,19 @@ Usage: #example
 // Sub-order status (O51)
 
 RuleSet: SPTSubOrderTask
-// The O51 carries only the Task, so the sub-order and patient are identified, not referenced
+// The O51 carries only the Task, so the sub-order and patient are identified, not referenced. CoW Coordination Task:
+// identifier is the sub-order's Order Placer Number, focus the sub-order, basedOn the Laboratory Order it fulfils
+* identifier[+].type = $v2-0203#PLAC
+* identifier[=].system = "http://www.acme.org/servicerequest/NorthThamesGLH"
+* identifier[=].value = "NT26-80455"
+* identifier[=].assigner.identifier.system = $ods-code
+* identifier[=].assigner.identifier.value = "69A70"
+* basedOn.type = "ServiceRequest"
 * basedOn.identifier.type = $v2-0203#PLAC
-* basedOn.identifier.system = "http://www.acme.org/servicerequest/NorthThamesGLH"
-* basedOn.identifier.value = "NT26-80455"
+* basedOn.identifier.system = "http://www.acme.org/servicerequest/RP4"
+* basedOn.identifier.value = "GOSH-5520917"
 * basedOn.identifier.assigner.identifier.system = $ods-code
-* basedOn.identifier.assigner.identifier.value = "69A70"
+* basedOn.identifier.assigner.identifier.value = "RP4"
 * focus.identifier.type = $v2-0203#PLAC
 * focus.identifier.system = "http://www.acme.org/servicerequest/NorthThamesGLH"
 * focus.identifier.value = "NT26-80455"
@@ -254,7 +261,7 @@ RuleSet: SPTSubOrderTask
 
 RuleSet: SPTSubOrderStatusHeader(focus, date)
 * meta.lastUpdated = {date}
-* eventCoding = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* eventCoding = http://hl7.org/fhir/uv/cow/CodeSystem/cow-message-header-event#order-update "The message is an update to an existing order"
 * sender.identifier.system = $ods-code
 * sender.identifier.value = "699X0"
 * sender.display = "NORTH WEST GLH"
@@ -265,6 +272,7 @@ RuleSet: SPTSubOrderStatusHeader(focus, date)
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/RIE"
 * source.software = "RIE"
 * focus.reference = {focus}
+* focus.type = "Task"
 * definition = "https://fhir.nwgenomics.nhs.uk/MessageDefinition/referral-order-status"
 
 Instance: Task-SPT-SubOrder-Accepted
@@ -324,10 +332,10 @@ Usage: #example
 Instance: Task-SPT-SubOrder-LaterDeclined
 InstanceOf: Task
 Title: "Task - R67.1 sub-order declined after acceptance (sample unsuitable)"
-Description: "Fictitious example: the North West GLH accepted the sub-order, then found the DNA unsuitable, so declines it"
+Description: "Fictitious example: the North West GLH accepted the sub-order, then found the DNA unsuitable, so declines it. The Task is `failed`: it was accepted, then could not be done (HL7 Clinical Order Workflows)"
 Usage: #example
 * insert SPTSubOrderTask
-* status = #rejected
+* status = #failed
 * businessStatus = ReferralWorkflowStatus#declined
 * statusReason = ReferralStatusReason#sample-unsuitable
 * statusReason.text = "DNA concentration too low for testing. Please send a new DNA sample with a new sub-order."

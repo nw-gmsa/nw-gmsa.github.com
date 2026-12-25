@@ -214,7 +214,7 @@ Usage: #example
 Instance: MessageHeaderPatientMergeEvent
 InstanceOf: EventNotification
 Title: "Event Notification - Patient merged (A40)"
-Description: "The event the RIE raises when a duplicate patient record is merged (HL7 v2 ADT^A40 Merge patient - patient identifier list). The focus is the surviving patient, by NHS Number, and the deprecated duplicate record, which is in the message."
+Description: "The event the RIE raises when a duplicate patient record is merged (HL7 v2 ADT^A40 Merge patient - patient identifier list). The focus is the deprecated duplicate record, which is in the message, inactive with a replaced-by link to the surviving patient by NHS Number."
 Usage: #example
 * meta.lastUpdated = "2025-03-05T14:20:00+00:00"
 * eventCoding = http://terminology.hl7.org/CodeSystem/v2-0003#A40 "ADT/ACK - Merge patient - patient identifier list"
@@ -223,11 +223,9 @@ Usage: #example
 * sender.display = "NORTH WEST GLH"
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/RIE"
 * source.software = "RIE"
-* focus[0].type = "Patient"
-* focus[0] insert OctaviaFocus
-* focus[1].reference = "urn:uuid:1d6a9c3e-7b4f-4e28-9a05-c3e8b2f7d146"
-* focus[1].type = "Patient"
-* focus[1].display = "Duplicate record (MRN 633), merged"
+* focus.reference = "urn:uuid:1d6a9c3e-7b4f-4e28-9a05-c3e8b2f7d146"
+* focus.type = "Patient"
+* focus.display = "Duplicate record (MRN 633), merged"
 
 Instance: PatientMergeEventMessage
 InstanceOf: BundleMessage

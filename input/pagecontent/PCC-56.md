@@ -32,7 +32,7 @@ sequenceDiagram
     participant RI as Referral Initiator
     participant RR as Referral Recipient<br/>(Clinical Genetics)
     Note over RI,RR: Referral already accepted [PCC-55]
-    RR ->> RI: Referral Decline<br/>OSU^O51 UA/CA / Task rejected
+    RR ->> RI: Referral Decline<br/>OSU^O51 UA/CA / Task failed
     RI -->> RI: Show decline, end referral
 ```
 
@@ -48,12 +48,12 @@ MNS](PCC-55.html#status-updates-from-goms-via-mns).
 
 ### Content
 
-The message is the same as the Referral Decline in [PCC-55](PCC-55.html#referral-decline):
+The message is the same as the Referral Decline in [PCC-55](PCC-55.html#referral-decline), except that the FHIR `Task.status` is `failed`:
 
 | Data item | HL7 v2 (OSU^O51) | FHIR ([Task](StructureDefinition-Task.html)) |
 |---|---|---|
-| Order control | ORC-1 `UA` | `status` `rejected` (Task was `accepted` or `in-progress`) |
-| Referral ID | ORC-2 | `basedOn.identifier`, `focus` |
+| Order control | ORC-1 `UA` | `status` `failed` (Task was `accepted` or `in-progress`). Not `rejected`, which is for a decline before acceptance [PCC-55]: as in HL7 [Clinical Order Workflows](https://build.fhir.org/ig/HL7/fhir-cow-ig/en/), the order was accepted and then could not be done |
+| Referral ID | ORC-2 | `identifier` and `focus.identifier` (`basedOn` only for a sub-order: the order it is based on) |
 | Order status | ORC-5 `CA` | `businessStatus` `declined` |
 | Reason | ORC-16 (at least text) | `statusReason`, e.g. `sample-unsuitable`, `patient-declined`, `not-eligible` |
 {:.grid}
@@ -77,7 +77,7 @@ ORC|UA|1601737^R0A|R25012345^699X0||CA||||20250205100000+0000|||C3456789^Darwin^
 
 FHIR Message: [Bundle Message - Order Status (O51), declined after acceptance](Bundle-GenomicOrderStatusLaterDeclineMessage.html)
 (focus [Task Genomic Test Declined after acceptance](Task-TaskGenomicOrderDeclinedAfterAcceptance.html):
-`status` `rejected`, `businessStatus` `declined`, `statusReason` `sample-unsuitable` with
+`status` `failed`, `businessStatus` `declined`, `statusReason` `sample-unsuitable` with
 the text).
 
 ### Expected Actions

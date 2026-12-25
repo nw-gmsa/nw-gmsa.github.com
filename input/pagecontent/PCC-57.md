@@ -55,7 +55,7 @@ The outcome is a status update and a clinical document.
 | Data item | HL7 v2 (OSU^O51) | FHIR ([Task](StructureDefinition-Task.html)) |
 |---|---|---|
 | Order control | ORC-1 `SC` | `status` `completed` |
-| Referral ID | ORC-2 | `basedOn.identifier`, `focus` |
+| Referral ID | ORC-2 | `identifier` and `focus.identifier` (`basedOn` only for a sub-order: the order it is based on) |
 | Order status | ORC-5 `CM` | `businessStatus` `completed` |
 | Referrer | ORC-12 and ORC-21 - **required** in this guide | `requester` (unchanged) |
 | Document | [`MDM^T02`](hl7v2.html#mdm_t02-original-document-notification-and-content) or OBX `ED` / `RP` | `output` - an external reference to the document; for a laboratory order, every report issued, in the NHS England Unified Genomic Record (UGR), with its Report Identifier (see [Genomic Orders with Multiple Reports](#genomic-orders-with-multiple-reports)) |

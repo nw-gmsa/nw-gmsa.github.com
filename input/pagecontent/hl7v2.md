@@ -604,7 +604,9 @@ Updates from GOMS via MNS](PCC-55.html#status-updates-from-goms-via-mns).
 | Status update | ORC-1 | ORC-5 | FHIR `Task.status` | `Task.businessStatus` ([Referral Workflow Status](CodeSystem-referral-workflow-status.html)) |
 |---|---|---|---|---|
 | Accept [PCC-55] | `OK` | `IP` | `accepted` | `accepted` |
-| Decline [PCC-55, PCC-56] | `UA` | `CA` | `rejected` | `declined` |
+| Decline [PCC-55] | `UA` | `CA` | `rejected` | `declined` |
+| Decline after acceptance [PCC-56] | `UA` | `CA` | `failed` | `declined` |
+| Specimen rejected (IHE SET `S44`) | `UA` | `CA` | `failed` | `specimen-unsuitable` |
 | Interim Consultation Note [PCC-59] | `SC` | `A` | `in-progress` | `interim-report` |
 | Referral Outcome [PCC-57] | `SC` | `CM` | `completed` | `completed` |
 | Cancel Request [PCC-58] | `CA` | `CA` | `cancelled` | `cancel-requested` |

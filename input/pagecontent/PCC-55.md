@@ -104,7 +104,7 @@ patient identifier and Referral ID from the request in every later message.
 | Data item | HL7 v2 (OSU^O51) | FHIR ([Task](StructureDefinition-Task.html)) |
 |---|---|---|
 | Order control | ORC-1 `OK` | `status` `accepted` |
-| Referral ID | ORC-2 | `basedOn.identifier`, `focus` |
+| Referral ID | ORC-2 | `identifier` and `focus.identifier` (`basedOn` only for a sub-order: the order it is based on) |
 | Order status | ORC-5 `IP` | `businessStatus` `accepted` |
 | Referrer | ORC-12 and ORC-21 - **required** in this guide | `requester` (unchanged) |
 | Responsible service | MSH-3 / MSH-4 | `owner` |
@@ -118,7 +118,7 @@ Recipient has taken responsibility for the referral.
 | Data item | HL7 v2 (OSU^O51) | FHIR ([Task](StructureDefinition-Task.html)) |
 |---|---|---|
 | Order control | ORC-1 `UA` | `status` `rejected` |
-| Referral ID | ORC-2 | `basedOn.identifier`, `focus` |
+| Referral ID | ORC-2 | `identifier` and `focus.identifier` (`basedOn` only for a sub-order: the order it is based on) |
 | Order status | ORC-5 `CA` | `businessStatus` `declined` |
 | Referrer | ORC-12 and ORC-21 - **required** in this guide | `requester` (unchanged) |
 | Reason | ORC-16 (at least text in ORC-16.2) | `statusReason` ([Referral Status Reason](ValueSet-referral-status-reason-vs.html), example) |

@@ -74,8 +74,8 @@ This mapping is based on this example from MNS for `pds-change-of-gp2`
 | source | MessageHeader.source.endpoint                           |                       | 
 | type | MessageHeader.eventCoding.code                          |                       | 
 | time |                            | Bundle.timestamp                      | 
-| subject | MessageHeader.focus[patient].reference.identifier.value |                       | 
-| dataref | MessageHeader.focus[resource].reference                 |                       | 
+| subject | MessageHeader.focus.identifier.value (a Patient focus), or the focus resource's patient |                       | 
+| dataref | MessageHeader.focus.reference                 |                       | 
 {:.grid}
 
 The MNS example above is for a `pds-change-of-gp-2` event and is mapped to FHIR as 

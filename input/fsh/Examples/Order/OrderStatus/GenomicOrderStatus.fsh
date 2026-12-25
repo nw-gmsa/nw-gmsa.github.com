@@ -5,12 +5,13 @@
 // references to the NHS England Unified Genomic Record (UGR), not carried in the message.
 
 RuleSet: GenomicOrderStatusTask
-* basedOn.reference = "ServiceRequest/ServiceRequestGenomicsOrderAttachment"
-* basedOn.identifier.type = $v2-0203#PLAC
-* basedOn.identifier.value = "1601737"
-* basedOn.identifier.system = "urn:oid:1.2.840.114350.1.13.0.1.7.2.798268"
-* basedOn.identifier.assigner.identifier.system = $ods-code
-* basedOn.identifier.assigner.identifier.value = "R0A"
+// CoW Coordination Task: identifier is the Order Placer Number (ORC-2), focus the order being fulfilled. No basedOn: the
+// Laboratory Order is not fulfilling a higher-level order
+* identifier[+].type = $v2-0203#PLAC
+* identifier[=].value = "1601737"
+* identifier[=].system = "urn:oid:1.2.840.114350.1.13.0.1.7.2.798268"
+* identifier[=].assigner.identifier.system = $ods-code
+* identifier[=].assigner.identifier.value = "R0A"
 * focus.reference = "ServiceRequest/ServiceRequestGenomicsOrderAttachment"
 * focus.identifier.type = $v2-0203#PLAC
 * focus.identifier.value = "1601737"
@@ -65,10 +66,10 @@ Usage: #example
 Instance: TaskGenomicOrderDeclinedAfterAcceptance
 InstanceOf: Task
 Title: "Task Genomic Test Declined after acceptance (sample unsuitable)"
-Description: "**For future use.** Referral Decline [PCC-56]: the laboratory order was accepted, then the sample was found to be unsuitable, so the NW GLH declines the order (HL7 v2 OSU^O51, ORC-1 UA, ORC-5 CA, reason in ORC-16)."
+Description: "**For future use.** Referral Decline [PCC-56]: the laboratory order was accepted, then the sample was found to be unsuitable, so the NW GLH declines the order (HL7 v2 OSU^O51, ORC-1 UA, ORC-5 CA, reason in ORC-16). The Task is `failed`, not `rejected`: it was accepted, then could not be done (HL7 Clinical Order Workflows)."
 Usage: #example
 * insert GenomicOrderStatusTask
-* status = #rejected
+* status = #failed
 * businessStatus = ReferralWorkflowStatus#declined
 * statusReason = ReferralStatusReason#sample-unsuitable
 * statusReason.text = "Insufficient DNA extracted from the sample. Please send a new blood sample with a new order."
@@ -78,7 +79,7 @@ Usage: #example
 
 RuleSet: GenomicOrderStatusHeader(focus, date)
 * meta.lastUpdated = {date}
-* eventCoding = http://terminology.hl7.org/CodeSystem/v2-0003#O51
+* eventCoding = http://hl7.org/fhir/uv/cow/CodeSystem/cow-message-header-event#order-update "The message is an update to an existing order"
 * sender.identifier.system = $ods-code
 * sender.identifier.value = "699X0"
 * sender.display = "NORTH WEST GLH"
@@ -89,6 +90,7 @@ RuleSet: GenomicOrderStatusHeader(focus, date)
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/RIE"
 * source.software = "RIE"
 * focus.reference = {focus}
+* focus.type = "Task"
 * definition = "https://fhir.nwgenomics.nhs.uk/MessageDefinition/referral-order-status"
 
 Instance: MessageHeaderGenomicOrderStatusAccept

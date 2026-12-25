@@ -71,13 +71,8 @@ Usage: #example
 * sender.display = "NORTH WEST GLH"
 * source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/RIE"
 * source.software = "RIE"
-* focus[0].type = "Patient"
-* focus[0].identifier.type = $v2-0203#NH
-* focus[0].identifier.system = $nhs-number
-* focus[0].identifier.value = "9449305552"
-* focus[0].display = "Octavia CHISLETT"
-* focus[1].reference = "urn:uuid:5b0e7d3a-2f4c-4e8a-9c61-7d2f0a4b8e15"
-* focus[1].type = "Specimen"
+* focus.reference = "urn:uuid:5b0e7d3a-2f4c-4e8a-9c61-7d2f0a4b8e15"
+* focus.type = "Specimen"
 
 Instance: SpecimenAcceptedEventMessage
 InstanceOf: BundleMessage
@@ -87,6 +82,51 @@ Usage: #example
 * insert MessageBundle("urn:uuid:0c9f6a2e-8d41-4b7f-a35e-61e2b9d07c48", "2025-02-01T11:02:10+00:00")
 * insert EntryDocument("urn:uuid:a7d3e1f0-6b52-4c9e-8f14-2e5c7b90d3a6", MessageHeaderSpecimenAcceptedEvent)
 * insert EntryDocument("urn:uuid:5b0e7d3a-2f4c-4e8a-9c61-7d2f0a4b8e15", SpecimenAccepted)
+
+// 1b. The Task event: the same change seen from the order. The order's Task is in progress, with the accepted
+//     Specimen as an input (CoW), and the event is the CoW order-update (focus Task), not S43
+
+Instance: TaskGenomicOrderSpecimenAccepted
+InstanceOf: Task
+Title: "Task Genomic Test - specimen accepted, in progress"
+Description: "The order's Task when the North West GLH accepts the specimen (IHE SET `S43`): `in-progress`, with the accepted Specimen in `Task.input`, as in HL7 Clinical Order Workflows. Raised with the Specimen event, as a second event whose focus is the Task."
+Usage: #example
+* insert GenomicOrderStatusTask
+* status = #in-progress
+* businessStatus = ReferralWorkflowStatus#specimen-accepted
+* lastModified = "2025-02-01T11:02:10+00:00"
+* input[specimen].type = TaskInputOutputParameterType#specimen
+* input[specimen].valueReference.reference = "Specimen/SpecimenAccepted"
+* input[specimen].valueReference.type = "Specimen"
+* input[specimen].valueReference.identifier.type = $v2-0203#PLAC
+* input[specimen].valueReference.identifier.system = "http://www.acme.org/specimen/Beaker"
+* input[specimen].valueReference.identifier.value = "25GEN-029GN00001"
+* input[specimen].valueReference.identifier.assigner.identifier.system = $ods-code
+* input[specimen].valueReference.identifier.assigner.identifier.value = "R0A"
+
+Instance: MessageHeaderOrderSpecimenAcceptedEvent
+InstanceOf: EventNotification
+Title: "Event Notification - Order updated, specimen accepted (order-update)"
+Description: "The second event for a specimen accepted: the order's Task changed, so the event is the HL7 Clinical Order Workflows `order-update`, with the Task as focus. Raised with the `S43` Specimen event."
+Usage: #example
+* meta.lastUpdated = "2025-02-01T11:02:10+00:00"
+* eventCoding = http://hl7.org/fhir/uv/cow/CodeSystem/cow-message-header-event#order-update "The message is an update to an existing order"
+* sender.identifier.system = $ods-code
+* sender.identifier.value = "699X0"
+* sender.display = "NORTH WEST GLH"
+* source.endpoint = "https://fhir.nwgenomics.nhs.uk/Endpoint/RIE"
+* source.software = "RIE"
+* focus.reference = "urn:uuid:3e8b1c6d-4f2a-4d97-a1b5-9c0e7f2d6a84"
+* focus.type = "Task"
+
+Instance: OrderSpecimenAcceptedEventMessage
+InstanceOf: BundleMessage
+Title: "Bundle Message - Event Notification, Order updated, specimen accepted (order-update)"
+Description: "The Task event raised with the Specimen accepted (`S43`) event: the MessageHeader and the order's Task, with the Specimen as an input."
+Usage: #example
+* insert MessageBundle("urn:uuid:9a4f2d7e-1b6c-4e83-b0d5-7c2e8f1a3b69", "2025-02-01T11:02:10+00:00")
+* insert EntryDocument("urn:uuid:c5d8e2a1-7f3b-4a96-8e0c-1b4d6f9a2e37", MessageHeaderOrderSpecimenAcceptedEvent)
+* insert EntryDocument("urn:uuid:3e8b1c6d-4f2a-4d97-a1b5-9c0e7f2d6a84", TaskGenomicOrderSpecimenAccepted)
 
 // 2. REST Hook channel (id-only)
 
