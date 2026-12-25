@@ -3,8 +3,8 @@ InstanceOf: ConceptMap
 Title: "Genomic Clinical Indication to Genomic Test Code (narrower)"
 Description: """
 Every `GenomicTestCode` (`England-GenomicTestDirectory`) entry belongs to
-exactly one `GenomicClinicalIndication` entry, by construction (`<CI>.<n>`
-under `<CI>`) - not an empirical mapping like the legacy/digital ConceptMaps
+exactly one `GenomicClinicalIndication` entry, by construction (a test code
+such as `R21.1` sits under its clinical indication `R21`) - not an empirical mapping like the legacy/digital ConceptMaps
 below, so every element uses `equivalence = #narrower` (the target, a specific
 test, is always narrower in scope than the source, the clinical indication it
 sits under), regardless of how many tests a given indication has.
