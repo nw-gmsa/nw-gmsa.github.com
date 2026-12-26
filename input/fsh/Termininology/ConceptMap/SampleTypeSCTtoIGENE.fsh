@@ -144,11 +144,11 @@ Usage:  #definition
     * code = #"SAMPLE: FFPE-PCS"
     * equivalence = #relatedto
 
-//* group.element[+]
-//  * code = #3040001000004100 "Paraffin embedded tissue block specimen"
-//  * target[+]
-//    * code = #"SAMPLE: FFPE-WB"
-//    * equivalence = #equivalent
+* group.element[+]
+  * code = #3040001000004107 "Paraffin embedded tissue block specimen"
+  * target[+]
+    * code = #"SAMPLE: FFPE-WB"
+    * equivalence = #equivalent
 
 * group.element[+]
   * code = #122571007 "Pericardial fluid specimen"

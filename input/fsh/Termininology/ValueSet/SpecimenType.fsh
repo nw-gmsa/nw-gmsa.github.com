@@ -28,7 +28,7 @@ Local codes are provided for backward compatibility, SNOMED codes are preferred.
 * $sct#258566005
 * $sct#441652008
 
-// * $sct#3040001000004100	 "Paraffin embedded tissue block specimen"
+* $sct#3040001000004107 "Paraffin embedded tissue block specimen"
 
 * $sct#1003517007 "Freeze dried specimen"
 * $sct#122571007 "Pericardial fluid specimen"
