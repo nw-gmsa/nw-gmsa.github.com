@@ -3,7 +3,7 @@
   "id": "GenomicGeneralAskAtOrderEntry-OctaviaCHISLETT",
   "meta": {
     "profile": [
-      "https://fhir.nwgenomics.nhs.uk/StructureDefinition/QuestionnaireResponse"
+      "https://fhir.nwgenomics.nhs.uk/StructureDefinition/QuestionnaireResponseGenomicGeneralAskAtOrderEntry"
     ]
   },
   "questionnaire": "https://fhir.nwgenomics.nhs.uk/Questionnaire/GenomicGeneralAskAtOrderEntry",

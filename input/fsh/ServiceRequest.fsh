@@ -181,7 +181,7 @@ Description:    """
 * reasonReference only Reference(Condition or Observation)
 
 * supportingInfo 0..*
-* supportingInfo only Reference(ObservationOrder or DocumentReference or FamilyGeneticGroup or DiagnosticReport)
+* supportingInfo only Reference(ObservationOrder or QuestionnaireResponseGenomicGeneralAskAtOrderEntry or DocumentReference or FamilyGeneticGroup or DiagnosticReport)
 
 * supportingInfo ^slicing.discriminator.type = #profile
 * supportingInfo ^slicing.discriminator.path = "$this.resolve()"
@@ -189,9 +189,13 @@ Description:    """
 * supportingInfo ^slicing.description = "Slice based on the coding.system"
 * supportingInfo ^slicing.ordered = false
 * supportingInfo contains
-  OrderEntryQuestions 0..* and clinicalContext 0..* and familyGeneticGroup 0..1 and priorResult 0..*
+  OrderEntryQuestions 0..* and questionnaireResponse 0..* and clinicalContext 0..* and familyGeneticGroup 0..1 and priorResult 0..*
 
 * supportingInfo[OrderEntryQuestions] only Reference(ObservationOrder)
+
+* supportingInfo[questionnaireResponse] only Reference(QuestionnaireResponseGenomicGeneralAskAtOrderEntry)
+* supportingInfo[questionnaireResponse] ^short = "The completed NW Genomic General Ask At Order Questions, as a QuestionnaireResponse"
+* supportingInfo[questionnaireResponse] ^comment = "The Ask At Order Entry form (Questionnaire GenomicGeneralAskAtOrderEntry) as completed by the Order Placer. Its answers can also be sent as Observations (supportingInfo[OrderEntryQuestions], HL7 v2 OBX), which is what HL7 v2 receivers get."
 
 * supportingInfo[clinicalContext] only Reference(DocumentReference)
 
