@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE HTML>
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+{% comment %}Pages are keyed by file name: in the ci-build they sit under en/, so page.path doesn't match (the
+template's template-page.html sets localPage before including this){% endcomment %}{% unless localPage %}{% assign localPage = page.path | split: "/" | last %}{% endunless %}
   <head>{% comment %}The content security policy, first in the page (on the ci-build: site.data.fhir.csp; template AUTHOR-RULES.md rule 18){% endcomment %}{% if site.data.fhir.csp %}<meta http-equiv="Content-Security-Policy" content="{{site.data.fhir.csp | escape}}"/>{% endif %}
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>{{site.data.pages[page.path].title | escape_once}} - {{site.data.fhir.ig.title | escape_once}} v{{site.data.fhir.ig.version | escape_once}}</title>
+    <title>{{site.data.pages[localPage].titlelang[include.lang] | escape_once}} - {{site.data.fhir.ig.title | escape_once}} v{{site.data.fhir.ig.version | escape_once}}</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -44,7 +46,7 @@
       <link rel="stylesheet" href="{{site.data.info.assets}}font-awesome.min.css">
   </head>
   <body>{% comment %}No event handlers: the content security policy refuses them (template AUTHOR-RULES.md rule 18){% endcomment %}
-{% assign label = {{site.data.pages[page.path].label}} | split: '.0' %}
+{% assign label = {{site.data.pages[localPage].label}} | split: '.0' | join: '' %}
     {% comment %}Only the template's and the publisher's scripts: the ci-build refuses an IG's own. The template's
     mermaid-init.js renders the mermaid diagrams, loading mermaid.js only on pages that have one{% endcomment %}
     <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/prism.js"></script>
@@ -53,7 +55,7 @@
 
 
 <style type="text/css">h2{--heading-prefix:"{{site.data.info.headingOffset}}{{label}}"}
- h3,h4,h5,h6{--heading-prefix:"{{site.data.info.headingOffset}}{{site.data.pages[page.path].label}}"}</style>
+ h3,h4,h5,h6{--heading-prefix:"{{site.data.info.headingOffset}}{{site.data.pages[localPage].label}}"}</style>
  <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
         {% include fragment-header.html %}
@@ -109,15 +111,15 @@
     <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
-          {{site.data.pages[page.path].breadcrumb}}
+          {{site.data.pages[localPage].breadcrumblang[include.lang]}}
 {% if shownav == 'y' %}
           <span style="float:right;">
-{% if site.data.pages[page.path].previous %}
-            <a href="{{site.data.pages[page.path].previous}}">&lt;prev</a> | 
+{% if site.data.pages[localPage].previous %}
+            <a href="{{site.data.pages[localPage].previous}}">&lt;prev</a> | 
 {% endif %}
             <a href="#bottom">bottom</a>
-{% if site.data.pages[page.path].next %}
-          | <a href="{{site.data.pages[page.path].next}}">next&gt;</a>
+{% if site.data.pages[localPage].next %}
+          | <a href="{{site.data.pages[localPage].next}}">next&gt;</a>
 {% endif %}
           </span>
 {% endif %}
