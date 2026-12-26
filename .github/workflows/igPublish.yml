@@ -19,8 +19,10 @@ jobs:
       - name: Install SUSHI
         run: npm install -g fsh-sushi
       
+      # No scripts in the repository's root folder (the IG Publisher's ci-build refuses them): download the
+      # publisher directly
       - name: Install Publisher
-        run: ./_updatePublisher.sh -y
+        run: mkdir -p input-cache && curl -sSL https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar -o input-cache/publisher.jar
 
       - name: Install Java
         uses: actions/setup-java@v5
@@ -38,7 +40,7 @@ jobs:
         run: sudo apt install graphviz
 
       - name: Build IG
-        run: ./_genonce.sh ${{ vars.VALIDATOR_OFFLINE }}
+        run: java -Dfile.encoding=UTF-8 -jar input-cache/publisher.jar -ig . ${{ vars.VALIDATOR_OFFLINE }}
 
       - name: Lighten OpenAPI files for Swagger UI
         run: python3 .github/scripts/lighten_openapi.py output

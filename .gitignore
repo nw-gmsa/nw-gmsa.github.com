@@ -17,3 +17,6 @@
 /_build.bat
 /Specifications/NationalGenomics/
 /validation/out/
+# the IG Publisher's ci-build refuses scripts in the root folder: keep local copies only
+/_updatePublisher.bat
+/_updatePublisher.sh
