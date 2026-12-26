@@ -27,6 +27,7 @@
     {% include fragment-css.html %}
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]>
@@ -44,12 +45,11 @@
   </head>
   <body>{% comment %}No event handlers: the content security policy refuses them (template AUTHOR-RULES.md rule 18){% endcomment %}
 {% assign label = {{site.data.pages[page.path].label}} | split: '.0' %}
-    <script src="{{site.data.info.assets}}assets/js/prism.js"></script>
-<!--   <script type="text/javascript"src="{{site.data.info.assets}}mermaid.min.js"></script>
-     <script type="text/javascript" src="{{site.data.info.assets}}assets/js/mermaid-init.js"></script>
-   <script type="text/javascript"src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script> -->
-   <script type="text/javascript" src="{{site.data.info.assets}}assets/js/mermaid.js"></script>
-   <script type="text/javascript"src="{{site.data.info.assets}}mermaid-init.js"></script>
+    {% comment %}Only the template's and the publisher's scripts: the ci-build refuses an IG's own. The template's
+    mermaid-init.js renders the mermaid diagrams, loading mermaid.js only on pages that have one{% endcomment %}
+    <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/prism.js"></script>
+    <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/prism-fhirpath.js"></script>
+    <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/mermaid-init.js"></script>
 
 
 <style type="text/css">h2{--heading-prefix:"{{site.data.info.headingOffset}}{{label}}"}
