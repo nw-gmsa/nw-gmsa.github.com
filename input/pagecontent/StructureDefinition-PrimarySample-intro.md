@@ -91,7 +91,7 @@ editions, LOINC). The MDS column shows the code given in the MDS, where it diffe
 **Specimen type (PS-011)** to SNOMED CT, from the HL7 Europe Laboratory [Specimen
 Types](https://build.fhir.org/ig/hl7-eu/laboratory/ValueSet-lab-specimenType-eu-lab.html)
 value set. Several are not yet in this IG's [Specimen Type](ValueSet-specimen-type.html)
-subset.
+value set.
 
 | MDS | SNOMED CT | MDS | SNOMED CT |
 |---|---|---|---|

@@ -2,8 +2,9 @@ ValueSet: SpecimenType
 Id: specimen-type
 Title: "Specimen Type"
 Description: """
-A subset of [HL7 Europe Laboratory Report ValueSet: Specimen Types](https://build.fhir.org/ig/hl7-eu/laboratory/ValueSet-lab-specimenType-eu-lab.html)
-Local codes are provided for backward compatability, SNOMED codes are preferred.
+Based on [HL7 Europe Laboratory Report ValueSet: Specimen Types](https://build.fhir.org/ig/hl7-eu/laboratory/ValueSet-lab-specimenType-eu-lab.html), using the codes needed for genomics.
+It is not a strict subset: it adds SNOMED CT codes the HL7 Europe value set doesn't have, for formalin-fixed paraffin-embedded (FFPE) tissue, freeze dried specimens, cultured cells, thyroid cyst fluid and ribonucleic acid (RNA).
+Local codes are provided for backward compatibility, SNOMED codes are preferred.
 """
 
 * ^experimental  = false
