@@ -3,7 +3,7 @@ Id:             PrimarySample
 Title:          "Primary Sample"
 Description:    """
 The Primary sample: the initial material provided directly to the first laboratory.
-Requirements are from the NHS England [Genomics Master Dataset (MDS)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/NHSGenomics/Genomics%20Master%20Dataset%20_MDS_%20v1.062.xlsx)
+Requirements are from the NHS England [Genomics Master Dataset (MDS)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/reference/NHSGenomics/Genomics%20Master%20Dataset%20_MDS_%20v1.062.xlsx)
 v1.062, Genomic Test Ordering, **Data group - Primary sample** (PS-nnn data elements).
 
 The model follows international standards in preference to the MDS picklists: the HL7 Europe
@@ -97,7 +97,7 @@ the order should reference the pathology report where one exists (see Genomic Te
 
 Mapping:        PrimarySample-MDS
 Source:         PrimarySampleModel
-Target:         "https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/NHSGenomics/Genomics%20Master%20Dataset%20_MDS_%20v1.062.xlsx"
+Target:         "https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/reference/NHSGenomics/Genomics%20Master%20Dataset%20_MDS_%20v1.062.xlsx"
 Id:             mds
 Title:          "Genomics Master Dataset (MDS) v1.062"
 * identifier.value -> "PS-002 Primary sample - Local identifier"
