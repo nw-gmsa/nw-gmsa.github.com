@@ -23,7 +23,7 @@ to the registries and data platforms downstream of it.
 For running the FHIR Validator against these profiles, see
 [FHIR Validation](testing-resources.html). How the validator is installed and
 configured in the Regional Integration Engine (RIE) is described in the use
-case [Data Security - FHIR Validator Setup](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/DataSecurity.md).
+case [Data Security - FHIR Validator Setup](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/DataSecurity.md).
 
 ### Define once, apply to many formats
 

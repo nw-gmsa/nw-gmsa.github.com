@@ -132,7 +132,7 @@ The current IHE ILW specification relies on HL7 v2.x, HL7 v3, and IHE XDS. Sever
 
 #### NHS England Genomic Order Management Service FHIR API
 
-See [NHS England Genomic Order Management Service (GOMS)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/GenomicOrderManagementService.md) for the future use of the [GOMS FHIR API](https://digital.nhs.uk/developer/api-catalogue/genomic-order-management-service-fhir) to deliver sub-contracted orders (LAB-35) to, and receive results (LAB-36) from, other GMSAs.
+See [NHS England Genomic Order Management Service (GOMS)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md) for the future use of the [GOMS FHIR API](https://digital.nhs.uk/developer/api-catalogue/genomic-order-management-service-fhir) to deliver sub-contracted orders (LAB-35) to, and receive results (LAB-36) from, other GMSAs.
 
 See [Haemato-Oncology Diagnostic Pathway](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/HaematoOncologyPathway.md) for the
 CFT Shire → HODS-orchestrated reflex use case (pathology test order following on

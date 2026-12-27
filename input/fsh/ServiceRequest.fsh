@@ -25,7 +25,7 @@ Description:    """
   OrderPlacerNumber 0..1 MS and
   OrderFillerNumber 0..1 MS
 
-// Obligations from https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/InformaticsIssues.md (pathway identifiers)
+// Obligations from https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md (pathway identifiers)
 * identifier[OrderPlacerNumber] only OrderPlacerNumber
 * identifier[OrderPlacerNumber] ^short = "Identifier assigned by the Order Placer, or by the Requestor for a sub-order. (HL7 v2 ORC-2/OBR-2 Placer Order Number). Optional for a sub-order (recommended in LAB-36): the placer specimen identifier can identify the sub-order instead"
 * identifier[OrderPlacerNumber] insert Obligation(#SHALL:populate, https://fhir.nwgenomics.nhs.uk/ActorDefinition/OrderPlacer)

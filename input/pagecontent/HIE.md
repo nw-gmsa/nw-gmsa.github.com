@@ -158,7 +158,7 @@ DiagnosticReport o-- Observation
 ### Resource Exchange (PCC-44)
 
 Used by these Use Cases:
-- [NHS England Genomic Order Management Service (GOMS)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/GenomicOrderManagementService.md) - the RIE retrieves Laboratory Orders exposed by GOMS this way
+- [NHS England Genomic Order Management Service (GOMS)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/research/GenomicOrderManagementService.md) - the RIE retrieves Laboratory Orders exposed by GOMS this way
 
 ```mermaid
 graph LR
