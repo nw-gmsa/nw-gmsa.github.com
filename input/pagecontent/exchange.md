@@ -8,6 +8,95 @@ built from. Most are [Enterprise Integration Patterns](https://www.enterpriseint
 applied to diagnostic orders and reports; each is shown with the NW Genomics systems that use it. The
 use cases that follow show how they combine for NHS England integration.
 
+### Three kinds of message: command, event and document
+
+Enterprise Integration Patterns names three kinds of message, by what the sender intends the receiver to do
+with it. All three are in use in health today:
+
+| Kind | The sender is saying | Today (HL7 v2 and IHE) |
+|---|---|---|
+| [**Command Message**](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CommandMessage.html) | "Do this." The receiver is asked to carry out an action. | **Orders**: `OML_O21` (IHE LTW LAB-1), and for radiology `OMG_O19` (IHE RAD-2), including requests to cancel (`ORC-1` = `CA`). **Queries**: IHE Patient Demographics Query [ITI-21] and PIX Query [ITI-9]. |
+| [**Event Message**](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventMessage.html) | "This has happened." The receiver decides whether and how to react. | **Patients and encounters**: HL7 v2 ADT, such as admit (`ADT^A01`), discharge (`ADT^A03`) and merge (`ADT^A40`), as profiled by IHE PAM, and in FHIR by IHE PEM. **Orders**: order status, such as accepted or rejected (`OSU_O51`). **Specimens**: IHE Specimen Event Tracking (SET) events (LAB-40), such as collected, departed, arrived and accepted. **National**: NHS England Multicast Notification Service (MNS) events. |
+| [**Document Message**](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DocumentMessage.html) | "Here is the data." The data structure itself is what is being transferred. | **Reports**: `ORU_R01` (IHE LTW LAB-3). **Documents**: `MDM_T02` with a PDF, IHE XDS Provide and Register [ITI-41] and Simplified Publish [ITI-105], and FHIR Documents, as sent to the [Single Patient Record (UGR)](#single-patient-record-ugr). |
+{:.grid}
+
+The diagram follows one laboratory order through the three kinds: the order is placed, accepted or rejected,
+and the report is issued.
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-message-kinds.svg" alt="Three kinds of message, with HL7 v2 examples in use today"/>
+<br clear="all"/>
+<p class="figureTitle">Three kinds of message, with HL7 v2 examples in use today</p>
+
+In practice one HL7 v2 message often does more than one job. The new order (`OML_O21`) is a command in intent,
+"do this test", but it carries the whole order, so it travels as a document. The final report (`ORU_R01`) is a
+document, and its arrival is also the event "the report has been issued". That is why HL7 v2 is described as
+full payload messaging: the message is the event.
+
+#### Refactoring: from document messages to events and FHIR REST APIs
+
+Events already exist, and so do commands. What the refactoring changes is mostly the **document messages**.
+Today the order and the report each travel in full, and every system along the way keeps its own copy. The
+refactoring replaces each document message with two things:
+
+- an **event message**, saying what has happened, such as the order has been placed or the report has been
+  issued, with little or no clinical content; and
+- a **FHIR RESTful query API**, where the receiver reads the order or the report when it needs it
+  ([REST API](APIPatterns.html#1-rest-api-share-persisted-data-as-resources)).
+
+**FHIR REST APIs are the prerequisite.** An event saying "the report has been issued" is only useful if the
+receiver can then read the report. So the order has to be readable where the Order Placer holds it, and the
+report where the Order Filler holds it, or in a shared care record or FHIR Repository that holds it for them.
+Where a system has no FHIR API, one can be provided for it: the NW Genomics FHIR Repository provides the API for
+the NW LIMS. Without the APIs, there is nothing for an event to
+point to, and the document messages have to stay.
+
+[HL7 FHIR Clinical Order Workflows (CoW)](https://build.fhir.org/ig/HL7/fhir-cow-ig/en/index.html) describes
+where this refactoring leads for orders. CoW is a framework for request and fulfilment workflows, drawn from the
+[FHIR Workflow](https://hl7.org/fhir/workflow.html) module. It supports both RESTful exchange (Tasks, optionally
+with Subscriptions) and messaging, with the same data model in either. The same three kinds of message remain,
+but each changes:
+
+| Kind | What changes with CoW | In a laboratory order with CoW |
+|---|---|---|
+| **Command** | A command becomes a `Task`, delivered as an event. The order is held once, as a `ServiceRequest` on the Order Placer's FHIR server, and only the party that created a request may change it. A shared **Coordination Task**, on the Order Placer's or the Order Filler's FHIR server as the two agree, asks for the work to be done. | **Order placed.** The Order Placer creates the `ServiceRequest` and a Coordination Task with status `requested`. The Order Filler is told of the new Task as an event, then reads the order, the `ServiceRequest`, with a RESTful `GET`. |
+| **Event** | An event is a change to the Coordination Task, and the other party is told of it. | **Order accepted, rejected or completed.** The Order Filler sets the Coordination Task to `accepted` or `rejected`, and to `completed` when the report has been issued. The Order Placer is told by a FHIR Subscription notification, or by a FHIR Message with the `Task` in `MessageHeader.focus`. |
+| **Document** | The report isn't sent. The Order Filler makes it available on its own FHIR server, and the Order Placer is told it is there: a document notification, with no clinical content. | **Report issued.** The Order Filler publishes the `DiagnosticReport`, or a FHIR Document, with a `DocumentReference`, and references it from the Coordination Task's `Task.output`. The Order Placer is notified that a report is available, the FHIR form of `MDM_T01`, as profiled by [IHE Document Subscription for Mobile (DSUBm)](https://profiles.ihe.net/ITI/DSUBm/). It then reads the report with a RESTful `GET` (IHE MHD [ITI-68] for a document), and may keep its own copy. The regional shared care records subscribe in the same way, and read the report when they are told it is available. |
+{:.grid}
+
+<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-message-kinds-cow.svg" alt="The three kinds of message with HL7 FHIR Clinical Order Workflows"/>
+<br clear="all"/>
+<p class="figureTitle">The three kinds of message with HL7 FHIR Clinical Order Workflows</p>
+
+So each step is an event message followed by a RESTful read: the order and the report stay where they are held,
+and the Order Placer and the Order Filler only tell each other what has happened. This is pattern 10,
+[Event Message](#10-event-message-notify-dont-send-the-document). CoW is at ballot (1.0.0-ballot, trial use), so
+this is a direction rather than something to build on today. 
+
+#### Messaging, REST and FHIR: what replaces what
+
+Three points are often confused.
+
+**Pipes and topics are both messaging.** A message can be sent on a
+[point-to-point channel](#1-message-channel-the-pipe-between-two-systems), where the sender addresses one
+receiver, as with an MLLP connection or a MESH mailbox. Or it can be published to a topic, where whoever has
+subscribed receives it, as with MNS or FHIR Subscriptions
+([Publish-Subscribe Channel](#11-publish-subscribe-channel-every-subscriber-gets-the-event), and
+*Journey Alerts* (Diagnostics Interoperability Handbook)). The kind of message, command, event or document, does not
+depend on the kind of channel.
+
+**REST doesn't replace messaging.** A REST API shares what a system has persisted: a consumer reads or searches
+it when it needs it ([Diagnostic API Patterns: API Implementation Patterns](APIPatterns.html)). It does not
+move work from one organisation to another, or tell anyone that something has happened. The two work together:
+an event message says what has changed, and the REST API is where the receiver reads it. MNS and the NHS
+England Patient Data Manager (PDM) already work this way.
+
+**FHIR doesn't replace HL7 v2, in the sense usually meant.** This is the same point. FHIR is a data model
+that can be exchanged in several ways: REST, FHIR Messaging, FHIR Documents and Subscriptions. Swapping an
+`OML_O21` for a FHIR Message, as GOMS does, changes the format, not the architecture: it is still a document
+message on a pipe, and every system along the way still keeps its own copy of the order. That is why the
+Pathology to Genomics Reflex plan keeps HL7 v2 for now, rather than
+replacing it like for like.
+
 ### How it works: fourteen proven patterns
 
 The RIE is built from established
