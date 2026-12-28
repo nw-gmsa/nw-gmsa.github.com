@@ -3,7 +3,7 @@ This page is a draft. It is being elaborated and is subject to change.
 </div>
 
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 2: Process Models of the Diagnostics Interoperability Handbook.
+This page is published from Chapter 3: Process Models of the Diagnostics Interoperability Handbook.
 Edit the handbook, not this page.
 </div>
 
@@ -27,7 +27,7 @@ The chapter draws on our article *Standardising HL7 v2 for a Regional Genomic
 Diagnostic Service* (draft, for HL7 Netherlands), which describes how NW
 Genomics built one model for order and report exchange with around 30
 hospitals and several laboratory systems. Its process sections are here; its
-data sections are in chapter 6.
+data sections are in chapter 5.
 
 ### Background
 
@@ -394,6 +394,32 @@ PDF**. Laboratories and analytic pipelines exchange detailed, structured
 genomic results. We did not have to invent this split. It was already present
 in IHE LTW.
 
+### Imaging: where IHE RAD overlaps with IHE LTW
+
+Radiology's equivalent of IHE LTW is IHE Radiology **Scheduled Workflow.b (SWF.b)**. The two profiles share
+the order loop between the person asking for the test (Order Placer) and the department doing it (Order
+Filler). They differ inside the department, and in how the results are held and shared.
+
+| Interaction | IHE LTW (pathology, genomics) | IHE RAD (radiology) | Overlap |
+| --- | --- | --- | --- |
+| Patient registration and updates | Carried in each order (`PID`, `PV1`); see [IHE PIX and PAM](#the-patient-and-the-encounter-ihe-pix-and-pam) | RAD-1 Patient Registration, RAD-12 Patient Update (`ADT`) | Same patient and encounter foundation |
+| Order from the requester | LAB-1 Placer Order Management (`OML_O21`) | RAD-2 Placer Order Management (`OMG_O19`) | **Same pattern**: create, cancel or change an order (`ORC-1` order control), with the Order Placer Number |
+| Order from the department | LAB-2 Filler Order Management | RAD-3 Filler Order Management | **Same pattern**: the department creates or changes the order on its side, with the Order Filler Number |
+| Work inside the department | LAB-4 Work Order Management, LAB-5 Test Results Management (analysers, pipelines) | RAD-4 Procedure Scheduled, RAD-13 Procedure Update, RAD-5 Query Modality Worklist (modalities, DICOM) | Different: specific to each department |
+| Report back | LAB-3 Order Results Management (`ORU_R01`) | RAD-128 Send Imaging Result (Results Distribution, a trial implementation supplement); RAD-28 Structured Report Export (`ORU^R01` from the Report Manager to an Enterprise Report Repository) | Similar purpose, but radiology's report transactions sit outside the SWF.b order loop |
+| Sharing beyond the organisation | IHE XDS and XCA documents, or MHD | IHE XDS-I.b and XCA-I, for example RAD-75 Cross Gateway Retrieve Imaging Document Set, used by the [National Imaging Registry](APIPatterns.html#radiology-national-imaging-registry) | Both build on IHE ITI document sharing |
+{:.grid}
+
+**What this means.** The part the two profiles share is the **order lifecycle** between requester and
+department: create, accept or reject, cancel, complete and report, matched on the Order Placer and Order
+Filler Numbers. That is the part [HL7 Clinical Order Workflows (CoW)](https://build.fhir.org/ig/HL7/fhir-cow-ig/en/)
+modernises, with a `ServiceRequest` and a `Task`. So one workflow standard could cover radiology, pathology
+and genomics, while worklists, analysers and images stay specific to each department. It would complement the
+document sharing standards (IHE XCA) already used by the National Imaging Registry: those share the reports,
+and the workflow standard would coordinate the work. 
+
+RAD transaction titles are from the IHE Radiology Technical Framework, Volume 2, Rev. 23.0 (2025-08-08).
+
 ### The patient and the encounter: IHE PIX and PAM
 
 Every order and report is about a patient, and usually belongs to an encounter, such as a hospital spell.
@@ -709,7 +735,7 @@ The as-is process, as far as the handbook describes it:
   automatically: see [one spell, many orders](#one-spell-many-orders).
 - **Gathering by hand is a missing query.** The reports are already persisted in the EPR. Finding them
   for the MDT is a query across repositories, the
-  [API Composition](exchange.html#16-api-composition-one-call-many-systems-one-result)
+  [API Composition](APIPatterns.html#3-api-composition-one-call-many-systems-one-result)
   pattern, or a document search in a shared care record
  .
 - **The outcome references the reports.** The MDT outcome is a new record, persisted by the MDT system. 
@@ -730,7 +756,7 @@ or Camunda Modeler.*
 ### References
 
 1. [NHS North West Genomics Implementation Guide](index.html)
-2. [IHE Laboratory Testing Workflow (LTW)](https://wiki.ihe.net/index.php/Laboratory_Testing_Workflow)
+2. [IHE Laboratory Testing Workflow (LTW)](https://wiki.ihe.net/index.php/Laboratory_Testing_Workflow) and [IHE Radiology Technical Framework](https://profiles.ihe.net/RAD/) (Scheduled Workflow.b, Results Distribution)
 3. [HL7 Europe Laboratory Report](https://hl7.eu/fhir/laboratory/)
 4. [EU Health Data API](https://build.fhir.org/ig/euridice-org/eu-health-data-api/en/index.html)
 5. [HL7 FHIR Workflow](https://hl7.org/fhir/R4/workflow.html) and [FHIR Workflow Management Communication Patterns](https://hl7.org/fhir/workflow-management.html), Options G and H

@@ -187,7 +187,7 @@ Three rules keep the gossip trustworthy:
 
 A notice changes what everyone knows, not where the trains go. Each company still sets its own signals: routing rules are still reviewed and agreed. Gossip makes sure every hub is reading the same timetable.
 
-> **See also:** [Diagnostic Integration Patterns: Gossip](exchange.html#17-gossip-every-engine-learns-every-route) · [Endpoint Gossip [$gossip]](EndpointGossip.html) · [Test Directory, Annex A: sharing Endpoints between RIEs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
+> **See also:** [Diagnostic Integration Patterns: Gossip](exchange.html#14-gossip-every-engine-learns-every-route)
 
 #### Tracking the wagons
 

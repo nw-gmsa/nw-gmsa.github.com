@@ -3,7 +3,7 @@ This page is a draft, shared for comment. It is not yet linked from the menu, an
 </div>
 
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 16: EU Reports and the NHS England Single Patient Record of the Diagnostics Interoperability Handbook.
+This page is published from Chapter 14: EU Reports and the NHS England Single Patient Record of the Diagnostics Interoperability Handbook.
 Edit the handbook, not this page.
 </div>
 
@@ -31,7 +31,7 @@ believed to be similar. Three report sources are in view:
 {:.grid}
 
 NIR already has most of its infrastructure in place (see
-[Diagnostic Integration Patterns: National Imaging Registry](exchange.html#radiology-national-imaging-registry)).
+[Diagnostic API Patterns: National Imaging Registry](APIPatterns.html#radiology-national-imaging-registry)).
 However, an Imaging Report has **not yet been specified for NIR**: current work
 is looking at sharing the images themselves through the National Record
 Locator (NRL). The HL7 Europe Imaging Report is shown here as the likely

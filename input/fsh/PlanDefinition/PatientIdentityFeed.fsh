@@ -49,7 +49,7 @@ identifiers (PIX Query, ITI-9). In IHE Patient Administration Management (PAM) t
 * action[=].relatedAction[+].actionId = "cross-reference"
 * action[=].relatedAction[=].relationship = #after-end
 
-// Signals (Chapter 9). A signal an action emits is its HL7 Table 0003 event (action.code); a named-event
+// Signals (Chapter 7). A signal an action emits is its HL7 Table 0003 event (action.code); a named-event
 // trigger is a signal an action waits for. Each system keeps the patient, as action.output Patient: the
 // PIX Manager in the Patient Identifier Cross-reference Manager, the others in a Patient Identity Registry
 * action[0].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#A04

@@ -4,7 +4,7 @@ still to be written.
 </div>
 
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 3: Informatics Models of the Diagnostics Interoperability Handbook.
+This page is published from Chapter 17: Informatics Models of the Diagnostics Interoperability Handbook.
 Edit the handbook, not this page.
 </div>
 
@@ -332,7 +332,7 @@ decoupled PDF.
 
 *To write: a domain event is something that has happened, such as Order Created or Report Final,
 published for other systems to react to. See
-[Diagnostic Integration Patterns: Event Message](exchange.html#11-event-message-notify-dont-send-the-document).*
+[Diagnostic Integration Patterns: Event Message](exchange.html#10-event-message-notify-dont-send-the-document).*
 
 #### Mapping the three views
 
@@ -365,8 +365,8 @@ The [terminology diagram](#a-ubiquitous-language-problem) gives the full set of 
 For practical and historic reasons we often use document messaging instead (`OML_O21` and `ORU_R01`).
 With FHIR RESTful, resource based APIs, the messaging can become event based and the data retrieved
 through the resource API: Domain Event = Resource. See
-[Diagnostic Integration Patterns: REST API](exchange.html#10-rest-api-share-persisted-data-as-resources) and
-[Event Message](exchange.html#11-event-message-notify-dont-send-the-document).*
+[Diagnostic API Patterns: REST API](APIPatterns.html#1-rest-api-share-persisted-data-as-resources) and
+[Event Message](exchange.html#10-event-message-notify-dont-send-the-document).*
 
 The three models below reflect an evolving architecture. In practical terms it moved from HL7 v2
 messaging, to HL7 v2 plus IHE XDS document sharing, to FHIR Workflow events, IHE MHD and FHIR Query

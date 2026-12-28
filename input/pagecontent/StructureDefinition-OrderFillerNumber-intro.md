@@ -20,7 +20,7 @@ Number, Accession Number (radiology).
 
 ### Obligations
 
-From [Informatics Issues - Pathway identifiers](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/12-InformaticsIssues.md).
+From [Informatics Issues - Pathway identifiers](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/Diagnostics%20Interoperability%20Handbook/19-InformaticsIssues.md).
 
 | Data Item               | Order Placer (LAB-1) | Order Filler (LAB-3) | Requestor (LAB-4/LAB-35) | Subcontractor (LAB-5/LAB-36) |
 |-------------------------|----------------------|----------------------|--------------------------|------------------------------|

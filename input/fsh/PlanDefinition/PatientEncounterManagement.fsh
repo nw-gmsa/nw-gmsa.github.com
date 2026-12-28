@@ -75,7 +75,7 @@ than ITI-31 itself; which one is still to be confirmed.
 * action[=].relatedAction[+].actionId = "discharge"
 * action[=].relatedAction[=].relationship = #after-end
 
-// Signals (Chapter 9). A signal an action emits is its HL7 Table 0003 event (action.code); a named-event
+// Signals (Chapter 7). A signal an action emits is its HL7 Table 0003 event (action.code); a named-event
 // trigger is a signal an action waits for. Each system keeps the encounter in its own repository, as
 // action.output Encounter
 * action[0].code[+] = http://terminology.hl7.org/CodeSystem/v2-0003#A01

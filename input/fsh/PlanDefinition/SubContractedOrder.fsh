@@ -102,7 +102,7 @@ it, and laboratory B accepts or rejects the sub-order.
 * action[=].relatedAction[+].actionId = "lab-3"
 * action[=].relatedAction[=].relationship = #after-end
 
-// Signals and messages (Chapter 9). A signal an action emits is its HL7 Table 0003 specimen event
+// Signals and messages (Chapter 7). A signal an action emits is its HL7 Table 0003 specimen event
 // (action.code), with the resource it changes (action.output). A message an action sends is the
 // MessageDefinition it depends on. A named-event trigger is what an action waits for: a signal, or a
 // message named by its MessageDefinition label. Both ends keep a copy in their own repository: the

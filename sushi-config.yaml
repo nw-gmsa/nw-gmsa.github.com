@@ -159,6 +159,9 @@ pages:
   exchange.md:
     title: Diagnostic Integration Patterns
     generation: markdown
+  APIPatterns.md:
+    title: Diagnostic API Patterns
+    generation: markdown
   DiagnosticRailNetwork.md:
     title: "Diagnostic 'Rail' Network"
     generation: markdown
@@ -390,6 +393,7 @@ menu:
     Process Models: ProcessModels.html
     Informatics and Implementation Models: InformaticsModels.html
     Diagnostic Integration Patterns: exchange.html
+    Diagnostic API Patterns: APIPatterns.html
     Appendix A - Environments and Testing: testing.html
     Appendix B - FHIR Validation: testing-resources.html
     Appendix C - Developer Guides: DeveloperGuides.html

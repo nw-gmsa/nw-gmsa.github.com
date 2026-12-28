@@ -1,5 +1,5 @@
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 5: Health (Diagnostics) Implementation Patterns of the Diagnostics Interoperability Handbook, which also gives the business case.
+This page is published from Chapter 4: Health (Diagnostics) Implementation Patterns of the Diagnostics Interoperability Handbook, which also gives the business case.
 Edit the handbook, not this page.
 </div>
 
@@ -8,7 +8,7 @@ built from. Most are [Enterprise Integration Patterns](https://www.enterpriseint
 applied to diagnostic orders and reports; each is shown with the NW Genomics systems that use it. The
 use cases that follow show how they combine for NHS England integration.
 
-### How it works: seventeen proven patterns
+### How it works: fourteen proven patterns
 
 The RIE is built from established
 [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/), the common
@@ -16,9 +16,9 @@ language integration architects use worldwide. The diagrams follow the same nota
 are systems, pipes are message channels, yellow boxes are patterns, and the small token on each
 pipe shows the message format. Most are Enterprise Integration Patterns. Pattern 8, System of
 Systems, comes from systems engineering and describes how systems are built from other systems.
-Pattern 10, REST API, is the FHIR RESTful API, the main way FHIR is used for integration. Patterns 15
-and 16, API Gateway and API Composition, are patterns for APIs. Pattern 17, Gossip, comes from distributed
-systems, and keeps the engines' knowledge of each other's destinations in step.
+Pattern 14, Gossip, comes from distributed systems, and keeps the engines' knowledge of each other's
+destinations in step. The patterns for sharing data and documents through APIs, REST API, API Gateway and API
+Composition, are in [Diagnostic API Patterns: API Implementation Patterns](APIPatterns.html).
 
 #### The general pattern
 
@@ -125,7 +125,7 @@ NHS Trust that ordered it, and also, when the content calls for it, a partner GL
 service, NHS England or the original order placer of a reflex order. The RIE works out that list for each
 message from its content. In Enterprise Integration Patterns terms this is a
 [Recipient List](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RecipientList.html). A
-[Message Filter](#14-message-filter-only-what-each-recipient-should-receive) then decides whether each
+[Message Filter](#13-message-filter-only-what-each-recipient-should-receive) then decides whether each
 recipient should receive it, such as a shared care record that takes only cancer reports.
 
 **Not yet a Dynamic Router.** In a
@@ -134,7 +134,7 @@ recipient tells the router which messages it wants, over a control channel, and 
 as recipients come and go. The RIE's rules are changed by the integration team instead. FHIR Subscription
 would add the Dynamic Router: a system registers a `Subscription` (for example, order status updates for
 its own ODS code), and that registration is its routing rule. See
-[Publish-Subscribe Channel](#12-publish-subscribe-channel-every-subscriber-gets-the-event).
+[Publish-Subscribe Channel](#11-publish-subscribe-channel-every-subscriber-gets-the-event).
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: Which station takes which train](DiagnosticRailNetwork.html#which-station-takes-which-train)
 
@@ -343,7 +343,7 @@ TIE pairs the dispatcher with a
 
 Joined this way, the EPR, the EDMS and the TIE form a small
 [system of systems](#8-system-of-systems-systems-built-from-systems). The RIE builds on the same idea.
-A [Publish-Subscribe Channel](#12-publish-subscribe-channel-every-subscriber-gets-the-event), such as
+A [Publish-Subscribe Channel](#11-publish-subscribe-channel-every-subscriber-gets-the-event), such as
 FHIR Subscription, can enhance it: recipients subscribe to what they need, rather than being listed in
 the dispatcher.
 
@@ -481,7 +481,7 @@ Messaging Bridge, including the link to a national system such as NHS England GO
 | Local network | A region, for example the North West or NE&Y |
 | Router | An RIE instance |
 | Routing table | The RIE's routing rules (Content-Based Router) |
-| Routers telling each other which networks they reach (a routing protocol) | RIEs sharing their Endpoint sets by [gossip](#17-gossip-every-engine-learns-every-route) |
+| Routers telling each other which networks they reach (a routing protocol) | RIEs sharing their Endpoint sets by [gossip](#14-gossip-every-engine-learns-every-route) |
 | Router to router link | RIE to RIE: a [Messaging Bridge](#9-messaging-bridge-joining-two-integration-engines) |
 | Link to another network | NHS England GOMS, joined by a Messaging Bridge (the RIE's Messaging Gateway) |
 | Common protocol | The canonical data model (NW Genomics FHIR IG) |
@@ -514,55 +514,7 @@ may see this differently.
 
 > **Railway analogy:** [Diagnostic 'Rail' Network: What's already on our network](DiagnosticRailNetwork.html#whats-already-on-our-network) · [Diagnostic 'Rail' Network: The Transpennine Link (HS3)](DiagnosticRailNetwork.html#the-transpennine-link-hs3)
 
-#### 10. REST API: share persisted data as resources
-
-The [FHIR RESTful API](https://hl7.org/fhir/R4/http.html) is the main use of FHIR as an integration
-pattern. In messaging, the sender pushes each message to its recipients. With a REST API, the data stays
-where it is persisted, and each consumer reads or searches it when it needs it. The API is resource
-based: each report, result and specimen is a resource (`DiagnosticReport`, `Observation`, `Specimen`)
-with its own address.
-
-At present we use the pattern to share persisted data, not to populate it. Orders and reports still reach
-each system by messaging (patterns 1 to 9). The REST API makes what has been stored available to others.
-
-<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-rest-api.svg" alt="REST API: persisted data shared as resources"/>
-<br clear="all"/>
-<p class="figureTitle">REST API: persisted data shared as resources</p>
-
-- **What we mean.** EPRs and LIMS adopting the
-  [HL7 Europe Health Data API](https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/) and the European
-  Health Data Space (EHDS) data model. Any consumer, such as another EPR, a shared care record, decision
-  support or the RIE's [Content Enricher](#5-message-enrichment-narrative-and-structured-results-in-one-report),
-  then reads the data in the same way, whoever the supplier is.
-- **The alternative.** Adopting the [US Core](https://hl7.org/fhir/us/core/) APIs and their data model,
-  instead of the EU standards. Some EPR suppliers already provide APIs of this kind.
-- **Where NW Genomics is.** The NW LIMS don't have a FHIR API. The RIE populates a FHIR Repository from
-  their messages, and the FHIR Repository provides the API for them. It follows the EU Health Data and
-  Document API. Our FHIR resources, and our HL7 v2 segments, use EU Core and the EU Laboratory Report as
-  the core of our [Canonical Data Model](#6-canonical-data-model-the-reason-the-other-patterns-stay-simple).
-
-**Documents are resources too.** Reports shared as documents, such as PDFs and FHIR Documents, use the
-same RESTful approach, following [IHE MHD](https://profiles.ihe.net/ITI/MHD/) and the EU Health Document
-API. The consumer works in two steps:
-
-<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-rest-api-documents.svg" alt="REST API for documents: DocumentReference and the document"/>
-<br clear="all"/>
-<p class="figureTitle">REST API for documents: DocumentReference and the document</p>
-
-1. It searches a Document Registry for the patient's `DocumentReference`s (IHE Find Document References
-   [ITI-67]). The registry can be national, the National Record Locator (NRL), or regional, such as an
-   IHE XDS or MHD shared care record.
-2. It follows the attachment URL in the chosen `DocumentReference` and retrieves the document from the
-   Document Repository (IHE Retrieve Document [ITI-68]). The same API returns a PDF or a FHIR Document.
-
-So one API covers both structured data and documents, and the consumer doesn't need a different
-interface for each kind of report.
-
-[Event Messages](#11-event-message-notify-dont-send-the-document) build on this pattern: an event says
-what has changed, and the REST API is where the receiver reads it. The [GOMS](#goms-national-order-entry)
-and [Single Patient Record (UGR)](#single-patient-record-ugr) use cases share their orders and reports in the same way.
-
-#### 11. Event Message: notify, don't send the document
+#### 10. Event Message: notify, don't send the document
 
 An [Event Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/EventMessage.html) gives "reliable, asynchronous event notification
 between applications". A [Document Message](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DocumentMessage.html) is different: it
@@ -628,7 +580,7 @@ Because the order and the report are held in one place, there are no copies to d
 report is amended. A new party, such as another shared care record, reads the record instead of needing a
 feed of its own, and the network carries only what has changed.
 
-#### 12. Publish-Subscribe Channel: every subscriber gets the event
+#### 11. Publish-Subscribe Channel: every subscriber gets the event
 
 A [Publish-Subscribe Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PublishSubscribeChannel.html) delivers each event to every receiver that has asked for it. The
 publisher sends the event once and doesn't need to know who the subscribers are.
@@ -655,7 +607,7 @@ NHS England's Multicast Notification Service is a national Publish-Subscribe Cha
 [MNS use case](#mns-push-the-notification-pull-the-data) describes how to adopt it with NHS England's
 FHIR APIs, such as PDS, to form Domain Events.
 
-#### 13. Wire Tap: an audit record of every exchange
+#### 12. Wire Tap: an audit record of every exchange
 
 A [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html) inspects the
 messages on a channel without changing them. It is a simple
@@ -701,7 +653,7 @@ If each system records to the same Audit Record Repository, or to repositories t
 together, one patient's order or report could be followed from end to end: from the Trust, through the
 RIE, to the laboratory and the shared care record.
 
-#### 14. Message Filter: only what each recipient should receive
+#### 13. Message Filter: only what each recipient should receive
 
 A [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html) passes on only the messages a recipient should receive, and drops the rest.
 It doesn't change the messages it passes.
@@ -737,51 +689,7 @@ access token.
 Because filter rules decide who sees a patient's results, they should be agreed with the clinical
 safety and information governance leads, and changed with the same care.
 
-#### 15. API Gateway: one front door for the APIs behind it
-
-An [API Gateway](https://microservices.io/patterns/apigateway.html) is the single entry point for the
-APIs behind it. It does the work every API would otherwise repeat, before passing each request to the
-API that serves it:
-
-- **Authentication:** who is calling, for example OAuth2, IHE IUA or signed JWT.
-- **Rate limiting:** how often each client may call.
-- **Access restrictions:** what the caller may see, often with a
-  [Message Filter](#14-message-filter-only-what-each-recipient-should-receive) applying role-based access.
-- **Audit:** a [Wire Tap](#13-wire-tap-an-audit-record-of-every-exchange) recording each request.
-
-<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-api-gateway.svg" alt="API Gateway: one front door for the APIs behind it"/>
-<br clear="all"/>
-<p class="figureTitle">API Gateway: one front door for the APIs behind it</p>
-
-It is the API counterpart of the
-[Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api): the Messaging Gateway is
-how the RIE reaches other systems' APIs, and the API Gateway is how other systems reach ours. Examples in
-this guide are the gateway in front of the [National Imaging Registry](#radiology-national-imaging-registry),
-and the NE&Y API Gateway, a FHIR facade that restricts access to the Genomic Archive and Communication
-System (GACS). 
-
-#### 16. API Composition: one call, many systems, one result
-
-[API Composition](https://microservices.io/patterns/data/api-composition.html) turns one API call into
-calls to several systems, and aggregates their results into one result. It is the API form of the
-[Scatter-Gather](https://www.enterpriseintegrationpatterns.com/patterns/messaging/BroadcastAggregate.html)
-pattern.
-
-<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-api-composition.svg" alt="API Composition: one call, many systems, one result"/>
-<br clear="all"/>
-<p class="figureTitle">API Composition: one call, many systems, one result</p>
-
-The client makes one call and doesn't need to know which systems hold the data. Two examples:
-
-- **The [National Imaging Registry](#radiology-national-imaging-registry):** one query to NIR is
-  forwarded to each imaging network, and the results come back as one list.
-- **The Yorkshire and Humber Care Record (YHCR, Interweave):** data providers publish `DocumentReference`
-  metadata, and a regional FHIR Aggregator answers each query from all of them.
-
-The results are only as complete as the systems that answer: if one is slow or unavailable, the
-API either waits, or returns what it has and says so.
-
-#### 17. Gossip: every engine learns every route
+#### 14. Gossip: every engine learns every route
 
 In a network of RIEs, each engine knows the destinations it delivers to: its NHS Trusts, its laboratory
 LIMS, the regional shared care records, and its bridges to other regions. Each region changes these in its
@@ -834,6 +742,7 @@ Three everyday questions show it working:
 | Which line serves this station? London North Thames GLH has no RIE: its Trusts order through NHS England's Genomic Order Management Service (GOMS). We think Great Ormond Street Hospital (GOSH) is one of them, but today that's only in our own hand-written copy of North Thames's details | One RIE reads North Thames's Endpoints from NHS England (its directory, Care Directory Services, or GOMS serving `$gossip`), makes North Thames's set and signs it, and gossip passes it to every RIE. Every engine then knows for certain which organisations North Thames serves, and learns within a round when that changes |
 | A new station is served: a Trust in NE&Y starts receiving reports | NE&Y's RIE adds it to its set, which goes up a version. Within a round or two, the North West RIE holds the new set and its network map shows the Trust, reached over the bridge |
 | A train no longer stops: a LIMS is taken offline for an upgrade | Its RIE suspends the connection; its next set says so, and every engine's map shows the LIMS as suspended, with its queue, rather than anyone finding out when results fail to arrive |
+{:.grid}
 
 Gossip changes what each engine **knows**, not where it **sends**. Each engine's
 [Content-Based Router](#3-content-based-router-one-inbound-channel-many-destinations) still routes from
@@ -841,7 +750,7 @@ reviewed rules: a set received from another region never redirects patient messa
 see the others as they are now, and is the first step towards routing rules that each engine keeps in step
 with its partners.
 
-> **Railway analogy:** [Diagnostic 'Rail' Network: A new station, or a train that no longer stops](DiagnosticRailNetwork.html#a-new-station-or-a-train-that-no-longer-stops) · **Design:** [Test Directory, Annex A: sharing Endpoints between RIEs (gossip)](https://github.com/nw-gmsa/nw-gmsa-use-cases/blob/main/TestDirectory-AnnexA-EndpointGossip.md)
+> **Railway analogy:** [Diagnostic 'Rail' Network: A new station, or a train that no longer stops](DiagnosticRailNetwork.html#a-new-station-or-a-train-that-no-longer-stops) · **Design:** Test Directory, Annex A: sharing Endpoints between RIEs (gossip)
 
 ### Use cases
 
@@ -909,7 +818,7 @@ with GOMS yet.
 To the Primary LIMS, an order from GOMS looks the same as one from a Trust EPR, so adding GOMS needs no change to
 the LIMS. Polling could later be replaced by NHS England's
 MNS Genomic Order Event, an
-[Event Message](#11-event-message-notify-dont-send-the-document). At present, orders taken from GOMS are
+[Event Message](#10-event-message-notify-dont-send-the-document). At present, orders taken from GOMS are
 for the proband only. 
 
 #### Single Patient Record (UGR)
@@ -959,7 +868,7 @@ types means changing the filter.
 #### MNS: push the notification, pull the data
 
 The NHS England Multicast Notification Service (MNS) builds on
-[Event Message](#11-event-message-notify-dont-send-the-document). GOMS and the Single Patient Record (UGR), the two use cases
+[Event Message](#10-event-message-notify-dont-send-the-document). GOMS and the Single Patient Record (UGR), the two use cases
 above, share orders and reports as data and documents, through FHIR RESTful APIs. They provide the
 shared record that Event Messages need. MNS adds the notification. Used together, MNS **pushes** a
 notification and the receiver **pulls** the event and the data from GOMS or the Single Patient Record (UGR). Nothing large crosses the network until someone
@@ -997,7 +906,7 @@ The same approach works with NHS England's other FHIR APIs. MNS also publishes p
 Personal Demographics Service (PDS), for example a change of GP or a death. The receiver retrieves the
 `Patient` from the PDS FHIR API: the Domain Event is the `Patient`. Sent on to another system with the
 event metadata, it is `MessageHeader` + `Patient`, the same shape as an IHE PAM patient event (see
-[Event Message](#11-event-message-notify-dont-send-the-document)).
+[Event Message](#10-event-message-notify-dont-send-the-document)).
 
 #### NHS England Pathology API
 
@@ -1049,52 +958,6 @@ PDM is also where the [Single Patient Record (UGR)](#single-patient-record-ugr) 
 Documents, so the same national store serves both. For the RIE it is one more filter and gateway: the
 LIMS sends its results once, as it already does, and the gateway adds the NHS England interaction.
 
-#### Radiology: National Imaging Registry
-
-NHS England's
-[National Imaging Registry (NIR) API](https://digital.nhs.uk/developer/api-catalogue/national-imaging-registry-api)
-lets authorised systems view a patient's imaging history, including examinations, diagnostic reports and
-imaging studies, for direct care. It is federated: one query to NIR is forwarded to the imaging networks,
-and the results come back as one list.
-
-This is the [REST API](#10-rest-api-share-persisted-data-as-resources) pattern applied to imaging. At
-present NIR's client interactions are XML based, and we use their REST equivalents. So an
-[integration adaptor](#integration-adaptor-a-micro-rie) sits in front of NIR. Its API Gateway, like a
-[Messaging Gateway](#4-messaging-gateway-one-way-to-reach-every-external-api), gives clients the EU Health Document and Data APIs over REST. Clients use the same API as for any other
-document or data source, and don't need to know how the gateway reaches NIR. Behind the gateway, it calls
-NIR's IHE interactions: Cross Gateway Query [ITI-38], Cross Gateway Retrieve [ITI-39] and Cross Gateway
-Retrieve Imaging Document Set [RAD-75].
-
-In the same adaptor, a [Wire Tap](#13-wire-tap-an-audit-record-of-every-exchange) records each query in the Audit Record
-Repository, so we can say who looked at which patient's imaging. NIR audits the same queries on its
-own side.
-
-<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-nir.svg" alt="National Imaging Registry behind an API Gateway"/>
-<br clear="all"/>
-<p class="figureTitle">National Imaging Registry behind an API Gateway</p>
-
-#### Radiology consumer: imaging and genomic reports together
-
-A radiology system, such as Sectra PACS, can show a patient's genomic reports alongside their imaging,
-using IHE document sharing on both sides:
-
-- **Radiology reports and images** come from NIR, through the IHE interactions it already supports:
-  Cross Gateway Query [ITI-38] and Cross Gateway Retrieve [ITI-39] for reports, and Cross Gateway
-  Retrieve Imaging Document Set [RAD-75] for images.
-- **Genomic reports** come from the RIE, through its IHE MHD API, the EU Health Document API: Find
-  Document References [ITI-67] and Retrieve Document [ITI-68]. The reports are held in the FHIR
-  Repository (see [REST API](#10-rest-api-share-persisted-data-as-resources)).
-  A [Wire Tap](#13-wire-tap-an-audit-record-of-every-exchange) records each access as an IHE BALP
-  `AuditEvent` in the Audit Record Repository, so we can say who looked at which patient's genomic
-  report.
-
-<img style="float:none;display:block;max-width:100%;padding:3px;" src="rie-uc-radiology-consumer.svg" alt="A radiology consumer retrieving imaging and genomic reports"/>
-<br clear="all"/>
-<p class="figureTitle">A radiology consumer retrieving imaging and genomic reports</p>
-
-Both are standard IHE document sharing profiles, so the radiology supplier needs no new kind of
-interface: it finds and retrieves documents in the same way, whichever service holds them.
-
 #### Integration adaptor: a micro RIE
 
 The integration adaptor is a micro version of the RIE for NHS Trusts. It does two jobs the Trust's own
@@ -1134,12 +997,9 @@ on Apache Camel in a Docker container.
 | Deliver outside the region | Forward to a partner RIE over a Messaging Bridge, using routing rules |
 | Reports with narrative and structured results | Message enrichment: stored results from the FHIR Repository added to the attested report as it passes the Results Switch |
 | Standards compliance (NHS, EU, international) | Canonical Data Model: the NW Genomics FHIR IG |
-| Share stored orders, reports and results with any system | REST API: the HL7 Europe Health Data API and the EHDS model (or US Core); for the NW LIMS, provided by the FHIR Repository |
 | Placer and Filler kept in step without copying documents | Event Messages (Order Created, Accepted, Rejected, Completed), once orders and reports are held in a shared record |
 | Accountability: who sent, received or viewed which patient's data | Wire Tap on every message exchange and API query, recorded as IHE BALP `AuditEvent`s in the Audit Record Repository |
 | Each recipient gets only what it should (information governance, clinical safety) | Message Filter, for example only cancer reports for patients in the GMCR catchment |
-| One secure front door for many APIs | API Gateway: authentication, rate limiting, role-based access (Message Filter) and audit (Wire Tap) |
-| One query across many systems | API Composition, for example NIR across the imaging networks |
 | Every engine knows what the others reach, with no central register | Gossip: each RIE publishes its own signed Endpoint set, and every RIE pulls and passes on newer sets |
 | Low cost of adoption for Trusts | Runs on Health Connect, on site or in the cloud |
 {:.grid}

@@ -45,7 +45,7 @@
             ]
           }
         ],
-        "description": "IHE Internet User Authorization (IUA): an OAuth2 access token from the authorization server (Get Access Token [ITI-71]), presented on every request (Incorporate Access Token [ITI-72]). For the EU Health Data API this is SMART Backend Services: JWT client credentials (RFC 7523), TLS 1.2 or higher, scopes system/[Resource].read and system/[Resource].search for each resource below. Each access is recorded as an IHE BALP AuditEvent (including the access token used), which can be retrieved with ITI-81. Unauthorised requests return 401, 403 or 404. See the Diagnostics Interoperability Handbook, Chapter 13: Security Considerations."
+        "description": "IHE Internet User Authorization (IUA): an OAuth2 access token from the authorization server (Get Access Token [ITI-71]), presented on every request (Incorporate Access Token [ITI-72]). For the EU Health Data API this is SMART Backend Services: JWT client credentials (RFC 7523), TLS 1.2 or higher, scopes system/[Resource].read and system/[Resource].search for each resource below. Each access is recorded as an IHE BALP AuditEvent (including the access token used), which can be retrieved with ITI-81. Unauthorised requests return 401, 403 or 404. See the Diagnostics Interoperability Handbook, Chapter 15: Security Considerations."
       },
       "resource": [
         {

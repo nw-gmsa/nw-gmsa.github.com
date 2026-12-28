@@ -122,7 +122,7 @@ from pathology (see PathologyToGenomicsReflexLynch) rather than a hospital order
 * action[=].relatedAction[+].actionId = "send-outcome"
 * action[=].relatedAction[=].relationship = #after-end
 
-// Signals and messages (Chapter 9). A message an action sends is the MessageDefinition it depends on
+// Signals and messages (Chapter 7). A message an action sends is the MessageDefinition it depends on
 // (or, for the imaging order, a message with no MessageDefinition in this guide yet). A named-event
 // trigger is what an action waits for, named by the message label. Both ends keep a copy in their own
 // repository, as action.output: ServiceRequest (the Order), DiagnosticReport (the Report) or

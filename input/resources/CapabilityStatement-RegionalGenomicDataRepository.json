@@ -33,7 +33,7 @@
             ]
           }
         ],
-        "description": "OAuth2 (IHE IUA). Every look-up is audited (AuditEvent). See the Diagnostics Interoperability Handbook, Chapter 13: Security Considerations."
+        "description": "OAuth2 (IHE IUA). Every look-up is audited (AuditEvent). See the Diagnostics Interoperability Handbook, Chapter 15: Security Considerations."
       },
       "resource": [
         {
