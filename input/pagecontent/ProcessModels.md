@@ -3,7 +3,7 @@ This page is a draft. It is being elaborated and is subject to change.
 </div>
 
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 3: Process Models of the Health Interoperability Handbook.
+This page is published from Chapter 4: Process Models of the Health Interoperability Handbook.
 Edit the handbook, not this page.
 </div>
 
@@ -27,7 +27,11 @@ The chapter draws on our article *Standardising HL7 v2 for a Regional Genomic
 Diagnostic Service* (draft, for HL7 Netherlands), which describes how NW
 Genomics built one model for order and report exchange with around 30
 hospitals and several laboratory systems. Its process sections are here; its
-data sections are in chapter 5.
+data sections are in chapter 6.
+
+> **Before the process: the pathway.** A process model starts from a clinical
+> pathway, usually from NICE or GIRFT. How a business analyst reads one is in
+> *Clinical Pathways* (Health Interoperability Handbook).
 
 ### Background
 
@@ -93,7 +97,7 @@ workflow definition:
 <br clear="all"/>
 <p class="figureTitle">Laboratory Order and Report: BPMN view of the PlanDefinition</p>
 
-*Laboratory Order and Report as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-LaboratoryOrderAndReport.bpmn](PlanDefinition-LaboratoryOrderAndReport.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-LaboratoryOrderAndReport&from=03-ProcessModels.html) to view and edit it in your browser.*
+*Laboratory Order and Report as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-LaboratoryOrderAndReport.bpmn](PlanDefinition-LaboratoryOrderAndReport.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-LaboratoryOrderAndReport&from=04-ProcessModels.html) to view and edit it in your browser.*
 
 ### A process model, mapped to IHE LTW
 
@@ -226,7 +230,7 @@ case. The NW Genomics Implementation Guide describes the process as a FHIR workf
 <br clear="all"/>
 <p class="figureTitle">Reflex Order: BPMN view of the PlanDefinition</p>
 
-*Reflex Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-ReflexOrder.bpmn](PlanDefinition-ReflexOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-ReflexOrder&from=03-ProcessModels.html) to view and edit it in your browser.*
+*Reflex Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-ReflexOrder.bpmn](PlanDefinition-ReflexOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-ReflexOrder&from=04-ProcessModels.html) to view and edit it in your browser.*
 
 #### Work sent to another laboratory: sub-contracted orders
 
@@ -260,7 +264,7 @@ Genomics Implementation Guide describes the process as a FHIR workflow definitio
 <br clear="all"/>
 <p class="figureTitle">Sub-contracted Order: BPMN view of the PlanDefinition</p>
 
-*Sub-contracted Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-SubContractedOrder.bpmn](PlanDefinition-SubContractedOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SubContractedOrder&from=03-ProcessModels.html) to view and edit it in your browser.*
+*Sub-contracted Order as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-SubContractedOrder.bpmn](PlanDefinition-SubContractedOrder.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SubContractedOrder&from=04-ProcessModels.html) to view and edit it in your browser.*
 
 What's different is who the hospital deals with:
 
@@ -307,7 +311,7 @@ page, and as a FHIR workflow definition:
 <p class="figureTitle">Specimen Transportation and Management: BPMN view of the PlanDefinition</p>
 
 *Specimen Transportation and Management as BPMN, generated from the PlanDefinition: one lane per actor and a
-task per action. The BPMN 2.0 file, [PlanDefinition-SpecimenEventTracking.bpmn](PlanDefinition-SpecimenEventTracking.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SpecimenEventTracking&from=03-ProcessModels.html) to view and edit it in your browser.*
+task per action. The BPMN 2.0 file, [PlanDefinition-SpecimenEventTracking.bpmn](PlanDefinition-SpecimenEventTracking.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-SpecimenEventTracking&from=04-ProcessModels.html) to view and edit it in your browser.*
 
 #### Tests ordered together: the Placer Group Number
 
@@ -451,7 +455,7 @@ The NW Genomics Implementation Guide describes this as a FHIR workflow definitio
 
 *Patient demographics as BPMN, generated from the PlanDefinition: each change is a signal, and each system
 keeps the patient in its own repository. The BPMN 2.0 file,
-[PlanDefinition-PatientIdentityFeed.bpmn](PlanDefinition-PatientIdentityFeed.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientIdentityFeed&from=03-ProcessModels.html) to view and edit it in your browser.*
+[PlanDefinition-PatientIdentityFeed.bpmn](PlanDefinition-PatientIdentityFeed.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientIdentityFeed&from=04-ProcessModels.html) to view and edit it in your browser.*
 
 #### Admissions, transfers and discharges: IHE PAM
 
@@ -476,7 +480,7 @@ The NW Genomics Implementation Guide describes this as a FHIR workflow definitio
 
 *Admissions, transfers and discharges as BPMN, generated from the PlanDefinition. The GP system and social
 care are dashed: they receive the events only when they are on the patient's pathway. The BPMN 2.0 file,
-[PlanDefinition-PatientEncounterManagement.bpmn](PlanDefinition-PatientEncounterManagement.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientEncounterManagement&from=03-ProcessModels.html) to view and edit it in your browser.*
+[PlanDefinition-PatientEncounterManagement.bpmn](PlanDefinition-PatientEncounterManagement.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PatientEncounterManagement&from=04-ProcessModels.html) to view and edit it in your browser.*
 
 ### Process and data: two branches
 
@@ -595,7 +599,7 @@ The NW Genomics Implementation Guide describes this process as a FHIR workflow d
 <br clear="all"/>
 <p class="figureTitle">NW Children's Cancer: blood tests during treatment: BPMN view of the PlanDefinition</p>
 
-*NW Children's Cancer: blood tests during treatment as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-NWChildrensCancerBloodTest.bpmn](PlanDefinition-NWChildrensCancerBloodTest.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-NWChildrensCancerBloodTest&from=03-ProcessModels.html) to view and edit it in your browser.*
+*NW Children's Cancer: blood tests during treatment as BPMN, generated from the PlanDefinition: one lane per actor and a task per action. The BPMN 2.0 file, [PlanDefinition-NWChildrensCancerBloodTest.bpmn](PlanDefinition-NWChildrensCancerBloodTest.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-NWChildrensCancerBloodTest&from=04-ProcessModels.html) to view and edit it in your browser.*
 
 #### Pathology to genomics: a reflex order
 
@@ -675,7 +679,7 @@ The NW Genomics Implementation Guide describes this process as a FHIR workflow d
 <p class="figureTitle">Pathology to genomics reflex: BPMN view of the PlanDefinition</p>
 
 *Pathology to genomics reflex as BPMN, generated from the PlanDefinition. The BPMN 2.0 file,
-[PlanDefinition-PathologyToGenomicsReflexLynch.bpmn](PlanDefinition-PathologyToGenomicsReflexLynch.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PathologyToGenomicsReflexLynch&from=03-ProcessModels.html) to view and edit it in your browser.*
+[PlanDefinition-PathologyToGenomicsReflexLynch.bpmn](PlanDefinition-PathologyToGenomicsReflexLynch.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-PathologyToGenomicsReflexLynch&from=04-ProcessModels.html) to view and edit it in your browser.*
 
 #### Cancer MDT: imaging, pathology and genomic reports together
 
@@ -746,7 +750,7 @@ confirmed with an MDT:
 
 *Cancer MDT as BPMN, generated from the draft PlanDefinition. The imaging order has no MessageDefinition in
 the Implementation Guide yet, but is still drawn as a message. The BPMN 2.0 file,
-[PlanDefinition-CancerMDT.bpmn](PlanDefinition-CancerMDT.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-CancerMDT&from=03-ProcessModels.html) to view and edit it in your browser.*
+[PlanDefinition-CancerMDT.bpmn](PlanDefinition-CancerMDT.bpmn), opens in BPMN tools such as Camunda Modeler, or [open it in the BPMN editor](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/bpmn-viewer.html?diagram=PlanDefinition-CancerMDT&from=04-ProcessModels.html) to view and edit it in your browser.*
 
 ### Worked examples
 
