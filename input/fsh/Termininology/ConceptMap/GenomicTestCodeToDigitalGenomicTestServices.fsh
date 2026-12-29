@@ -11,7 +11,7 @@ consolidated into one `GT` code (`equivalence = #equivalent`), and a smaller
 number split or shared across more than one `GT` code, recorded as multiple
 `target`s with `equivalence = #relatedto` rather than an arbitrary pick.
 
-Built by [nw-gmsa/Testing notebook 14](https://github.com/nw-gmsa/Testing/blob/main/notebooks/14-national-genomic-test-directory-codesystems.ipynb), checked against v1.1/v2 on 2026-09-08.
+Built by [nw-gmsa/Testing notebook 14](https://github.com/KevinMayfield/HealthInteroperabilityHandbook/blob/main/notebooks/14-national-genomic-test-directory-codesystems.ipynb), checked against v1.1/v2 on 2026-09-08.
 """
 Usage:  #definition
 

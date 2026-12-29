@@ -9,7 +9,7 @@ below, so every element uses `equivalence = #narrower` (the target, a specific
 test, is always narrower in scope than the source, the clinical indication it
 sits under), regardless of how many tests a given indication has.
 
-Built by [nw-gmsa/Testing notebook 14](https://github.com/nw-gmsa/Testing/blob/main/notebooks/14-national-genomic-test-directory-codesystems.ipynb), checked against v9/v16 on 2026-09-08.
+Built by [nw-gmsa/Testing notebook 14](https://github.com/KevinMayfield/HealthInteroperabilityHandbook/blob/main/notebooks/14-national-genomic-test-directory-codesystems.ipynb), checked against v9/v16 on 2026-09-08.
 """
 Usage:  #definition
 

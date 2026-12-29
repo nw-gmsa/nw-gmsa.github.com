@@ -17,7 +17,7 @@ Display text for the old CI numbers has no live source any more (see notebook
 14's own note on this) - taken from the current `EnglandTestCode.fsh`'s own
 `M*.*` entries for that number.
 
-Built by [nw-gmsa/Testing notebook 14](https://github.com/nw-gmsa/Testing/blob/main/notebooks/14-national-genomic-test-directory-codesystems.ipynb), checked against v1.1/v2 on 2026-09-08.
+Built by [nw-gmsa/Testing notebook 14](https://github.com/KevinMayfield/HealthInteroperabilityHandbook/blob/main/notebooks/14-national-genomic-test-directory-codesystems.ipynb), checked against v1.1/v2 on 2026-09-08.
 """
 Usage:  #definition
 

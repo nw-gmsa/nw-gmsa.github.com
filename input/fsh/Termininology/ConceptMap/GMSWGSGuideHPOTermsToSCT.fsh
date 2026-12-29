@@ -13,7 +13,7 @@ Built against the Genomics England terminology server
 only publishes a **SNOMED CT to HPO** `ConceptMap` (`sct-to-hpo`) by name,
 but does support querying it in the HPO-to-SNOMED direction directly via
 `ConceptMap/sct-to-hpo/$translate?...&reverse=true` - see [nw-gmsa/Testing
-notebook 13](https://github.com/nw-gmsa/Testing/blob/main/notebooks/13-snomed-to-hpo-genomic-clinical-indication.ipynb),
+notebook 13](https://github.com/KevinMayfield/HealthInteroperabilityHandbook/blob/main/notebooks/13-snomed-to-hpo-genomic-clinical-indication.ipynb),
 which uses the same server and surfaced this parameter. An initial pass of
 this ConceptMap missed that: it instead found a candidate SNOMED CT concept
 for each HPO term (`ValueSet/$expand` free-text search under the Clinical
