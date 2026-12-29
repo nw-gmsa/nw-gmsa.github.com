@@ -1,5 +1,5 @@
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 1: Building a Diagnostic Rail Network of the Diagnostics Interoperability Handbook, which goes on to the detail of each part of the network.
+This page is published from Chapter 1: Building a Diagnostic Rail Network of the Health Interoperability Handbook, which goes on to the detail of each part of the network.
 Edit the handbook, not this page.
 </div>
 

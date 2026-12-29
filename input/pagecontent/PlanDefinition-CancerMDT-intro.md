@@ -1,5 +1,5 @@
 <div class="alert alert-warning" role="alert">
-<b>Draft:</b> put together from the Diagnostics Interoperability Handbook, not yet from a description by
+<b>Draft:</b> put together from the Health Interoperability Handbook, not yet from a description by
 the clinical teams. The steps need to be confirmed with an MDT.
 </div>
 

@@ -1,5 +1,5 @@
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 11: API Implementation Patterns of the Diagnostics Interoperability Handbook.
+This page is published from Chapter 11: API Implementation Patterns of the Health Interoperability Handbook.
 Edit the handbook, not this page.
 </div>
 
@@ -157,3 +157,10 @@ interface: it finds and retrieves documents in the same way, whichever service h
 | One secure front door for many APIs | API Gateway: authentication, rate limiting, role-based access (Message Filter) and audit (Wire Tap) |
 | One query across many systems | API Composition, for example NIR across the imaging networks |
 {:.grid}
+
+### Worked examples
+
+Notebooks that work through this chapter's ideas, shown with their saved outputs:
+
+- [Notebook 01: FHIR search basics: querying a FHIR repository](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/notebooks/01-fhir-search-basics.html)
+- [Notebook 16: PractitionerRole: one resource built in five stacks](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/notebooks/16-practitionerrole-across-languages.html)

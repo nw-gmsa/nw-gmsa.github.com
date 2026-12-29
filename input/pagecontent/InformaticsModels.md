@@ -4,7 +4,7 @@ still to be written.
 </div>
 
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 17: Informatics Models of the Diagnostics Interoperability Handbook.
+This page is published from Chapter 19: Informatics Models of the Health Interoperability Handbook.
 Edit the handbook, not this page.
 </div>
 
@@ -24,7 +24,7 @@ is described three ways: by health informatics (archetypes, templates, compositi
 Design tends to be the hidden bridge between the other two.*
 
 Much of the confusion described in
-*different groups, different languages* (Diagnostics Interoperability Handbook)
+*different groups, different languages* (Health Interoperability Handbook)
 comes from treating one kind as the other: a clinical document model applied to workflow, or an
 exchange format used as the clinical model.
 
@@ -111,7 +111,7 @@ templates, so a specimen means the same thing on a request form and in a report.
 *To write: templates are mostly about data capture, such as an order entry form.*
  How archetypes and templates fit a
 national standards chain is described in
-*a standards delivery chain* (Diagnostics Interoperability Handbook).
+*a standards delivery chain* (Health Interoperability Handbook).
 
 #### Compositions: the record as documents
 
@@ -178,7 +178,7 @@ each with its own models and standards:
 Laboratory informatics, bioinformatics and imaging informatics belong together as **diagnostic
 informatics**. They share a common data model, for orders, specimens, results and reports, and a common
 process model: orders go out and reports come back (see [Process Models](ProcessModels.html) and
-the Diagnostics Interoperability Handbook). Clinical informatics sends the orders and receives the reports, and
+the Health Interoperability Handbook). Clinical informatics sends the orders and receives the reports, and
 health data science works from copies.
 
 <img style="float:none;display:block;max-width:100%;padding:3px;" src="informatics-groupings.svg" alt="Health informatics groupings as bounded contexts"/>
@@ -249,8 +249,8 @@ fills a section.
 <p class="figureTitle">Events to Composition: events assembled into the report</p>
 
 *To write: link to the wagon versions of these two steps, in
-*from the form to the wagons* (Diagnostics Interoperability Handbook) and
-*assembling the document from the wagons* (Diagnostics Interoperability Handbook).*
+*from the form to the wagons* (Health Interoperability Handbook) and
+*assembling the document from the wagons* (Health Interoperability Handbook).*
 
 ##### Assembling the aggregate from many messages
 
@@ -352,11 +352,11 @@ The [terminology diagram](#a-ubiquitous-language-problem) gives the full set of 
 
 | Implementation model | What it fixes | Where it is covered |
 |---|---|---|
-| HL7 v2 segments (`PID`, `PV1`, `ORC`, `OBR`, `OBX`, `SPM`) and FHIR resources | What each message carries | *the wagons* (Diagnostics Interoperability Handbook) |
-| The canonical data model, built on EU Core and the EU Laboratory Report | One definition per data item, applied to HL7 v2 and FHIR | the Diagnostics Interoperability Handbook, [Diagnostic Integration Patterns, pattern 6](exchange.html#6-canonical-data-model-the-reason-the-other-patterns-stay-simple) |
-| FHIR profiles and HL7 v2 conformance profiles | The data contract between systems | *the data contract* (Diagnostics Interoperability Handbook) |
-| FHIR Questionnaires | The order entry form, `$populate` and `$extract` | the Diagnostics Interoperability Handbook |
-| Messages, events and APIs (IHE LTW, FHIR Messaging, the EU Health Data API) | How the data moves | [Process Models](ProcessModels.html), the Diagnostics Interoperability Handbook, [Diagnostic Integration Patterns](exchange.html) |
+| HL7 v2 segments (`PID`, `PV1`, `ORC`, `OBR`, `OBX`, `SPM`) and FHIR resources | What each message carries | *the wagons* (Health Interoperability Handbook) |
+| The canonical data model, built on EU Core and the EU Laboratory Report | One definition per data item, applied to HL7 v2 and FHIR | the Health Interoperability Handbook, [Diagnostic Integration Patterns, pattern 6](exchange.html#6-canonical-data-model-the-reason-the-other-patterns-stay-simple) |
+| FHIR profiles and HL7 v2 conformance profiles | The data contract between systems | *the data contract* (Health Interoperability Handbook) |
+| FHIR Questionnaires | The order entry form, `$populate` and `$extract` | the Health Interoperability Handbook |
+| Messages, events and APIs (IHE LTW, FHIR Messaging, the EU Health Data API) | How the data moves | [Process Models](ProcessModels.html), the Health Interoperability Handbook, [Diagnostic Integration Patterns](exchange.html) |
 {:.grid}
 
 ### 5. From document messaging to Domain Events and Resource APIs
@@ -401,7 +401,7 @@ before and none needing the Trusts to change first:
 1. **Align the model with the EU Laboratory Report, plus workflow.** From the early stages the canonical model followed HL7 Europe Core and the EU Laboratory Report for its semantics. What we added was the workflow modelling those models leave out: the IHE LTW loops and the identifiers that close them ([above](ProcessModels.html#several-closed-related-loops)). That model was carried in HL7 v2, because that is what the Trusts and laboratories already used.
 2. **Populate a FHIR repository, and gain the EU Health Data API.** Wiretapping the HL7 v2 flows into an off-the-shelf FHIR repository assembled the aggregate ([the general pattern](exchange.html#the-general-pattern)), and its FHIR RESTful API brought us into line with the Euridice EU Health Data API without changing any endpoint. The EU Laboratory Report then becomes an output of that aggregate.
 3. **Use the API to move to FHIR Workflow, and eventually replace HL7 v2.** Once orders and reports are available through the API, FHIR Workflow can be introduced alongside HL7 v2, one Trust or one interaction at a time, using the options in
-*FHIR Workflow alongside IHE LTW* (Diagnostics Interoperability Handbook). As more Order Placers and Order Fillers move over, HL7 v2 can be retired interaction by interaction rather than in a single switch-over.
+*FHIR Workflow alongside IHE LTW* (Health Interoperability Handbook). As more Order Placers and Order Fillers move over, HL7 v2 can be retired interaction by interaction rather than in a single switch-over.
 
 ```mermaid
 flowchart LR

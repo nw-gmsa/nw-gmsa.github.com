@@ -17,7 +17,7 @@ outcome (diagnosis, stage, treatment intent and plan), and the outcome is sent t
 treating team, today usually as a PDF in an HL7 v2 MDM_T02 message. The genomic test is often a reflex
 from pathology (see PathologyToGenomicsReflexLynch) rather than a hospital order.
 """
-* purpose = "A process model example, drafted from the Diagnostics Interoperability Handbook, where imaging, pathology and genomic loops meet."
+* purpose = "A process model example, drafted from the Health Interoperability Handbook, where imaging, pathology and genomic loops meet."
 * relatedArtifact[+].type = #depends-on
 * relatedArtifact[=].label = "Laboratory Order and Report (LAB-1 and LAB-3)"
 * relatedArtifact[=].resource = Canonical(LaboratoryOrderAndReport)

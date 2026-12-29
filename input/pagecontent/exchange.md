@@ -1,5 +1,5 @@
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 4: Health (Diagnostics) Implementation Patterns of the Diagnostics Interoperability Handbook, which also gives the business case.
+This page is published from Chapter 4: Health (Diagnostics) Implementation Patterns of the Health Interoperability Handbook, which also gives the business case.
 Edit the handbook, not this page.
 </div>
 
@@ -81,7 +81,7 @@ Three points are often confused.
 receiver, as with an MLLP connection or a MESH mailbox. Or it can be published to a topic, where whoever has
 subscribed receives it, as with MNS or FHIR Subscriptions
 ([Publish-Subscribe Channel](#11-publish-subscribe-channel-every-subscriber-gets-the-event), and
-*Journey Alerts* (Diagnostics Interoperability Handbook)). The kind of message, command, event or document, does not
+*Journey Alerts* (Health Interoperability Handbook)). The kind of message, command, event or document, does not
 depend on the kind of channel.
 
 **REST doesn't replace messaging.** A REST API shares what a system has persisted: a consumer reads or searches
@@ -1096,3 +1096,10 @@ on Apache Camel in a Docker container.
 The RIE gives North West Genomics, and potentially other GMSAs and NHS Trusts, one NHS owned,
 standards based route for genomic orders and reports. It already works with today's HL7 v2
 systems, and it is ready for NHS England's national genomic services.
+
+### Worked examples
+
+Notebooks that work through this chapter's ideas, shown with their saved outputs:
+
+- [Notebook 04: Converting an HL7 v2 ORU_R01 laboratory report into a FHIR Message](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/notebooks/04-laboratory-report-fhir-from-hl7v2.html)
+- [Notebook 09: Genomic Order Management Service: FHIR to HL7 v2 for a LIMS](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/notebooks/09-genomic-order-management-fhir-to-hl7v2-for-lims.html)

@@ -3,7 +3,7 @@ This page is a draft, shared for comment. It is not yet linked from the menu, an
 </div>
 
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 14: EU Reports and the NHS England Single Patient Record of the Diagnostics Interoperability Handbook.
+This page is published from Chapter 14: EU Reports and the NHS England Single Patient Record of the Health Interoperability Handbook.
 Edit the handbook, not this page.
 </div>
 
@@ -14,7 +14,7 @@ Edit the handbook, not this page.
 
 ### One pattern, three reports
 
-*Reports at the Depot* (Diagnostics Interoperability Handbook) described reports leaving the
+*Reports at the Depot* (Health Interoperability Handbook) described reports leaving the
 running line and being delivered to the depots: regional shared care records
 and the SPR. It asked how each report should arrive: as a PDF, as a readable
 HTML document, or as a readable document with structured data.
@@ -532,7 +532,7 @@ Five sections are required: **problems**, **allergies and intolerances**,
 **medication summary**, **history of procedures** and **medical devices**. If
 there is nothing to record, the section says so. The rest are optional, from
 immunisations and results to advance directives, pregnancy, social and travel
-history. As *Diagnostic Reports for Single Patient Record* (Diagnostics Interoperability Handbook)
+history. As *Diagnostic Reports for Single Patient Record* (Health Interoperability Handbook)
 noted, the IPS puts problems before allergies.
 
 Almost every section has entries, so the patient summary leans most towards
@@ -566,7 +566,7 @@ same archetypes.
   summaries follow the same pattern, and can include the diagnostic reports.
 - **Narrative first, structure in steps.** A report can start as readable,
   coded sections and add structured entries as systems allow, as described in
-  *Reports at the Depot* (Diagnostics Interoperability Handbook).
+  *Reports at the Depot* (Health Interoperability Handbook).
   The Composition doesn't change; more of its sections carry data.
 - **The narrative needs to arrive in sections.** Today's HL7 v2 reports carry
   the narrative as one PDF or as lines of text. Sending the same text with each
@@ -590,11 +590,17 @@ same archetypes.
   laboratory standard is a continuous build. The detail in the diagrams may
   change; the shape is unlikely to.
 
+### Worked examples
+
+Notebooks that work through this chapter's ideas, shown with their saved outputs:
+
+- [Notebook 06: From FHIR Messages to an EU Laboratory Report FHIR Document](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/notebooks/06-eu-laboratory-report-fhir-document.html)
+
 ### Further reading
 
 - [Informatics and Implementation Models: Compositions, the record as documents](InformaticsModels.html#compositions-the-record-as-documents)
-- *Reports at the Depot* (Diagnostics Interoperability Handbook), including the Composition wagon
-- *The Rail Yard* (Diagnostics Interoperability Handbook)
+- *Reports at the Depot* (Health Interoperability Handbook), including the Composition wagon
+- *The Rail Yard* (Health Interoperability Handbook)
 - UGR Delivery
 - [HL7 Europe Imaging Report](https://hl7.eu/fhir/imaging/1.0.0-ballot/en/index.html) (1.0.0 ballot)
 - [HL7 Europe Laboratory Report](https://build.fhir.org/ig/hl7-eu/laboratory/) (continuous build)
