@@ -499,8 +499,9 @@ reappear.
 The [HL7 Europe Hospital Discharge Report](https://build.fhir.org/ig/hl7-eu/hdr/en/StructureDefinition-composition-eu-hdr.html)
 (HDR) is a set of LOINC-coded headings covering admission, the stay and
 discharge. Every section is optional, but each report must have a discharge
-summary or a hospital course. In England, discharge summaries already travel as
-FHIR Documents under Transfer of Care.
+summary or a hospital course. In England, NHS England's Transfer of Care
+specifications define discharge summaries as FHIR Documents, but in practice many are still
+sent in other formats, such as Kettering XML.
 
 Most sections carry entries: diagnoses and problems (`Condition`), procedures,
 devices, medicines, allergies, immunisations and the care plan. Some stay
