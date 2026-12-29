@@ -1103,3 +1103,4 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 
 - [Notebook 04: Converting an HL7 v2 ORU_R01 laboratory report into a FHIR Message](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/notebooks/04-laboratory-report-fhir-from-hl7v2.html)
 - [Notebook 09: Genomic Order Management Service: FHIR to HL7 v2 for a LIMS](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/notebooks/09-genomic-order-management-fhir-to-hl7v2-for-lims.html)
+- [Pathology notebook 01: Converting NHS England's HL7 v2 ORU_R01 pathology examples into FHIR Messages](https://github.com/KevinMayfield/PathologyAndLaboratory/blob/main/notebooks/01-oru-r01-to-fhir-message.ipynb), from the [Pathology and Laboratory guide](https://kevinmayfield.github.io/PathologyAndLaboratory/): the same approach as notebook 04, for pathology

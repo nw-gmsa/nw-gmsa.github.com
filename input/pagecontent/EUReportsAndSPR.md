@@ -595,6 +595,7 @@ same archetypes.
 Notebooks that work through this chapter's ideas, shown with their saved outputs:
 
 - [Notebook 06: From FHIR Messages to an EU Laboratory Report FHIR Document](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/notebooks/06-eu-laboratory-report-fhir-document.html)
+- [Pathology notebook 02: From a FHIR Message to the FHIR Document for the NHS England Pathology Reporting API](https://github.com/KevinMayfield/PathologyAndLaboratory/blob/main/notebooks/02-fhir-message-to-fhir-document.ipynb), from the [Pathology and Laboratory guide](https://kevinmayfield.github.io/PathologyAndLaboratory/): the document NHS England stores in Patient Data Manager
 
 ### Further reading
 
