@@ -4,7 +4,7 @@ still to be written.
 </div>
 
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 19: Informatics Models of the Health Interoperability Handbook.
+This page is published from Chapter 20: Informatics Models of the Health Interoperability Handbook.
 Edit the handbook, not this page.
 </div>
 
