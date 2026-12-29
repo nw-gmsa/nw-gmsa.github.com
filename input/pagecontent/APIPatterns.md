@@ -1,5 +1,5 @@
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 11: API Implementation Patterns of the Health Interoperability Handbook.
+This page is published from Chapter 12: API Implementation Patterns of the Health Interoperability Handbook.
 Edit the handbook, not this page.
 </div>
 

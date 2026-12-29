@@ -3,7 +3,7 @@ This page is a draft, shared for comment. It is not yet linked from the menu, an
 </div>
 
 <div class="alert alert-info" role="alert">
-This page is published from Chapter 14: EU Reports and the NHS England Single Patient Record of the Health Interoperability Handbook.
+This page is published from Chapter 15: EU Reports and the NHS England Single Patient Record of the Health Interoperability Handbook.
 Edit the handbook, not this page.
 </div>
 
