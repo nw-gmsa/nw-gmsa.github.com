@@ -66,22 +66,14 @@ messages, documents and resources described in this IG. Its source is on [GitHub
 | 21 | [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/21-MonitoringNetworkPerformance.html) | Monitoring turnaround from copies of the network's traffic, and the downstream registries and data platforms that reuse its data |
 {:.grid}
 
-### Part 5: EHR standards: data capture in applications
+### Part 5: Informatics: EHR standards and issues for NHS England
 
-*For: Clinical informaticians, business analysts and application developers.*
+*For: Clinical informaticians, business analysts, application developers, architects and NHS England.*
 
 | Chapter | Title | What it covers |
 |---|---|---|
 | 22 | [Informatics Models](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/22-InformaticsModels.html) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
 | 23 | [The Order Entry Form](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/23-OrderEntryForm.html) | Where the order starts: paper request forms that travel with the specimen, electronic forms defined once as FHIR Questionnaires or openEHR templates, pre-population from the EPR (SDC `$populate`), and extraction into the wagons (`$extract`, `OML_O21`) |
-{:.grid}
-
-### Part 6: Across all four
-
-*For: Architects and NHS England.*
-
-| Chapter | Title | What it covers |
-|---|---|---|
 | 24 | [Informatics Issues for NHS England](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/24-InformaticsIssues.html) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
 {:.grid}
 
