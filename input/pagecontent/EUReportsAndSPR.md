@@ -14,7 +14,7 @@ Edit the handbook, not this page.
 
 ### One pattern, three reports
 
-*Reports at the Depot* (Health Interoperability Handbook) described reports leaving the
+*Shared Care Records and the SPR* (Health Interoperability Handbook) described reports leaving the
 running line and being delivered to the depots: regional shared care records
 and the SPR. It asked how each report should arrive: as a PDF, as a readable
 HTML document, or as a readable document with structured data.
@@ -566,7 +566,7 @@ same archetypes.
   summaries follow the same pattern, and can include the diagnostic reports.
 - **Narrative first, structure in steps.** A report can start as readable,
   coded sections and add structured entries as systems allow, as described in
-  *Reports at the Depot* (Health Interoperability Handbook).
+  *Shared Care Records and the SPR* (Health Interoperability Handbook).
   The Composition doesn't change; more of its sections carry data.
 - **The narrative needs to arrive in sections.** Today's HL7 v2 reports carry
   the narrative as one PDF or as lines of text. Sending the same text with each
@@ -600,8 +600,8 @@ Notebooks that work through this chapter's ideas, shown with their saved outputs
 ### Further reading
 
 - [Informatics and Implementation Models: Compositions, the record as documents](InformaticsModels.html#compositions-the-record-as-documents)
-- *Reports at the Depot* (Health Interoperability Handbook), including the Composition wagon
-- *The Rail Yard* (Health Interoperability Handbook)
+- *Shared Care Records and the SPR* (Health Interoperability Handbook), including the Composition wagon
+- *A Genomic Clinical Repository* (Health Interoperability Handbook)
 - UGR Delivery
 - [HL7 Europe Imaging Report](https://hl7.eu/fhir/imaging/1.0.0-ballot/en/index.html) (1.0.0 ballot)
 - [HL7 Europe Laboratory Report](https://build.fhir.org/ig/hl7-eu/laboratory/) (continuous build)

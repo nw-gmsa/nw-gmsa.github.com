@@ -81,7 +81,7 @@ Three points are often confused.
 receiver, as with an MLLP connection or a MESH mailbox. Or it can be published to a topic, where whoever has
 subscribed receives it, as with MNS or FHIR Subscriptions
 ([Publish-Subscribe Channel](#11-publish-subscribe-channel-every-subscriber-gets-the-event), and
-*Journey Alerts* (Health Interoperability Handbook)). The kind of message, command, event or document, does not
+*Topic-Based Subscriptions* (Health Interoperability Handbook)). The kind of message, command, event or document, does not
 depend on the kind of channel.
 
 **REST doesn't replace messaging.** A REST API shares what a system has persisted: a consumer reads or searches
