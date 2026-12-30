@@ -59,9 +59,11 @@ messages, documents and resources described in this IG. Its source is on [GitHub
 | Chapter | Title | What it covers |
 |---|---|---|
 | 16 | [Data Engineering: Domains, Contracts and APIs on the Railway](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/16-DataEngineering.html) | For data engineers: the earlier parts' messages, events and APIs in ETL terms; Domain Driven Design and data mesh as the same domain approach; FHIR profiles as data contracts; the NHS Data Dictionary as the common root; data and document APIs as the main link |
-| 17 | [Data Pipelines from Files to FHIR: Loading the Wagons](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/17-DataPipelines.html) | CSVs, VCFs and spreadsheets loaded onto the network's wagons: extract, map, validate against the profile, load. Worked examples: an order from a CSV, test results from a VCF, and the Test Directory CodeSystems |
-| 18 | [From Free Text to Coded Data: Labelling the Wagons](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/18-StructuredData.html) | Why coded data is where the two sides depend on each other: structuring free-text cytogenetics, SNOMED CT to HPO, and a coded genomic outcome back onto the EPR problem list |
-| 19 | [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/19-MonitoringNetworkPerformance.html) | Monitoring turnaround from copies of the network's traffic, and the downstream registries and data platforms that reuse its data |
+| 17 | [Data Engineering Patterns: Domains, Products and Contracts](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/17-DataEngineeringPatterns.html) | The four data mesh principles as patterns, and their link to Domain Driven Design: Domain Ownership; Data as a Product, with FHIR profiles as openly published data contracts; Self-Serve Data Platform (the ROX, repositories, terminology services and the IG toolchain); Federated Computational Governance (UK Core, the NHS Data Dictionary and regional IGs, enforced by validation) |
+| 18 | [Data Pipelines from Files to FHIR: Loading the Wagons](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/18-DataPipelines.html) | CSVs, VCFs and spreadsheets loaded onto the network's wagons: extract, map, validate against the profile, load. Worked examples: an order from a CSV, test results from a VCF, and the Test Directory CodeSystems |
+| 19 | [From Free Text to Coded Data: Labelling the Wagons](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/19-StructuredData.html) | Why coded data is where the two sides depend on each other: structuring free-text cytogenetics, SNOMED CT to HPO, and a coded genomic outcome back onto the EPR problem list |
+| 20 | [Terminology Patterns: Translating Codes and Units](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/20-TerminologyPatterns.html) | Six patterns, simplest first: Lookup Table (local codes to SNOMED CT, LOINC and UCUM); Value Set (which standard codes a field may carry); Concept Map (shared maps, such as standard codes to the MDS); Terminology Service (IHE SVCM `ITI-101`); External Terminology Service (`ITI-99`); and AI-Assisted Mapping for building the maps. Use cases: NPEx and SNOMED CT PaLM, GM Pathology and Snoflake; and where national bodies can reduce technical debt. A specimen type, a tumour cell content Observation and its UCUM unit as examples, simplest pattern first |
+| 21 | [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/21-MonitoringNetworkPerformance.html) | Monitoring turnaround from copies of the network's traffic, and the downstream registries and data platforms that reuse its data |
 {:.grid}
 
 ### Part 5: EHR standards: data capture in applications
@@ -70,8 +72,8 @@ messages, documents and resources described in this IG. Its source is on [GitHub
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 20 | [Informatics Models](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/20-InformaticsModels.html) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
-| 21 | [The Order Entry Form](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/21-OrderEntryForm.html) | Where the order starts: paper request forms that travel with the specimen, electronic forms defined once as FHIR Questionnaires or openEHR templates, pre-population from the EPR (SDC `$populate`), and extraction into the wagons (`$extract`, `OML_O21`) |
+| 22 | [Informatics Models](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/22-InformaticsModels.html) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
+| 23 | [The Order Entry Form](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/23-OrderEntryForm.html) | Where the order starts: paper request forms that travel with the specimen, electronic forms defined once as FHIR Questionnaires or openEHR templates, pre-population from the EPR (SDC `$populate`), and extraction into the wagons (`$extract`, `OML_O21`) |
 {:.grid}
 
 ### Part 6: Across all four
@@ -80,8 +82,7 @@ messages, documents and resources described in this IG. Its source is on [GitHub
 
 | Chapter | Title | What it covers |
 |---|---|---|
-| 22 | [Informatics Issues for NHS England](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/22-InformaticsIssues.html) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
-| 23 | [Terminology Patterns: Translating Codes and Units](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/23-TerminologyPatterns.html) | Six patterns, simplest first: Lookup Table (local codes to SNOMED CT, LOINC and UCUM); Value Set (which standard codes a field may carry); Concept Map (shared maps, such as standard codes to the MDS); Terminology Service (IHE SVCM `ITI-101`); External Terminology Service (`ITI-99`); and AI-Assisted Mapping for building the maps. Use cases: NPEx and SNOMED CT PaLM, GM Pathology and Snoflake; and where national bodies can reduce technical debt. A specimen type, a tumour cell content Observation and its UCUM unit as examples, simplest pattern first |
+| 24 | [Informatics Issues for NHS England](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/24-InformaticsIssues.html) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
 {:.grid}
 
 ### Annexes
