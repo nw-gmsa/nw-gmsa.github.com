@@ -91,4 +91,5 @@ messages, documents and resources described in this IG. Its source is on [GitHub
 | Annex | Title | What it covers |
 |---|---|---|
 | A | [Identifiers and Codes, the Links Between the Models](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/AnnexA-IdentifiersAndCodes.html) | How HL7 v2, the NW Genomics and Interweave FHIR IGs, GP Connect and the NHS FDP Canonical Data Model hold the key identifiers (NHS Number, MRN, spell, placer and filler, accession, UBRN, PPID, ODS) and national code systems: the join keys between operational and analytic models |
+| B | [The NHS FDP Canonical Data Model and the Upstream Operational Models](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/AnnexB-FDPCanonicalDataModel.html) | Which Canonical Data Model (the FDP CDM and NHS England's DAPB4121), the operational and data engineering models beneath a national standard, and a comparison of the NW Genomics and Interweave (YHCR) FHIR IGs, GP Connect and the FDP CDM by FHIR module |
 {:.grid}
