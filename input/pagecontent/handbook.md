@@ -1,0 +1,95 @@
+The guidance behind this Implementation Guide is in the
+**[Health Interoperability Handbook](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/)**. It explains how diagnostic orders, specimens,
+reports and results move between NHS Trusts, laboratories, regional services and national services,
+drawn from the work of NW Genomics: the process models, the integration patterns used by the Regional
+Integration Engine, the core data model, events and routing, APIs, and the issues found along the way.
+
+This IG holds the specifications: the profiles, interactions and examples. The handbook holds the
+reasoning and the patterns. Each chapter starts with a railway analogy that anyone can follow, then moves
+into the engineering.
+
+The handbook's [worked-example notebooks](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/notebooks/README.html) build and check the
+messages, documents and resources described in this IG. Its source is on [GitHub](https://github.com/KevinMayfield/HealthInteroperabilityHandbook).
+
+
+### Part 1: Foundations
+
+*For: Everyone, and especially business analysts: read these first.*
+
+| Chapter | Title | What it covers |
+|---|---|---|
+| 0 | [Introduction: Interoperability, the Hard Parts](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/00-Introduction.html) | The NHS as a system of systems: four levels of scope, the system types in each care setting, organisations joined by communication that is often not defined, and the types of interoperability (software engineering, data engineering, EHR standards). Then avoiding snake oil and evangelism: why the golden record (openEHR or FHIR, profiles or Compositions) quickly fails and tends to be an analytic data platform rather than an operational record (as is FDP), and the three patterns real architectures are built from: pipes and filters with queues, topics and publish-subscribe, and APIs, with openEHR and FHIR profiles as the data contracts for every exchange. The Composition comes last |
+| 1 | [Building a Diagnostic Rail Network](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/01-DiagnosticRailNetwork.html) | The rail network analogy used throughout the handbook: track gauge, locomotives and wagons, station announcements, depots and yards |
+| 2 | [Distributed Systems/Organisations Integration Patterns](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/02-DistributedIntegrationPatterns.html) | Draft. Follows on from the introduction: inside each level NHS systems are distributed across: care settings (GP practice, NHS Trust), the Integrated Care System (shared care records, and shared RIS, PACS and LIMS as an emerging structure), the region (genomics), and national NHS England services (care directory services, e-RS and EPS). The health standards at each level: HL7 v2 and FHIR APIs, then IHE XDS and LTW, then IHE XCA and mCSD |
+| 3 | [Clinical Pathways: Where Processes Come From](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/03-ClinicalPathways.html) | For business analysts: clinical pathways from NICE and GIRFT as source material; reading a pathway into actors, hand-offs, decisions and timings, and the usual analysis outputs (BPMN, DMN, user stories); why software supports pathways rather than data exchanges; delivery following the IHE methodology |
+| 4 | [Cancer Pathways and a Standards Delivery Chain](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/04-CancerPathwaysAndStandards.html) | How the network scales to a complex pathway, where diagnostic testing fits in a cancer pathway, and how the pathway could be standardised end to end |
+| 5 | [Process Models](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/05-ProcessModels.html) | The process: who orders, who accepts, who reports, and how each report finds its way back. IHE LTW loops, order types, reflex orders, tests ordered together, unsolicited reports, the aggregate, national services and FHIR Workflow |
+{:.grid}
+
+### Part 2: Workflow: orders, reports and closed loops
+
+*For: Integration engineers, LIMS and EPR suppliers, laboratory and service managers.*
+
+| Chapter | Title | What it covers |
+|---|---|---|
+| 6 | [Health (Diagnostics) Implementation Patterns](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/06-ImplementationPatterns.html) | One engine for regional diagnostics: connect each system once, then reach every partner. The engine's integration patterns (channel, translator, gateway, enrichment, canonical model, system of systems, wire tap) and its use cases, with a list of all fourteen patterns |
+| 7 | [Core Data Model](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/07-CoreDataModel.html) | What each message carries: the Patient (`PID`), Encounter (`PV1`), Service Request (`ORC`, `OBR`) and Diagnostic Report (`OBR`, `OBX`) wagons in HL7 v2 and FHIR, the data contract, the canonical model, and back- and forward porting |
+| 8 | [Events and Message Patterns: Station Announcements](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/08-EventNotifications.html) | Three kinds of message (command, event, document); refactoring document messages into events and FHIR REST APIs; what NHS England is doing, and whether regions could go first; agreed workflow events (accepted, received, cancelled, final); the Event Message and Publish-Subscribe patterns; MNS; one event model carried several ways |
+| 9 | [Directory Services and Routing: Which Station Takes Which Train](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/09-DirectoryServicesAndRouting.html) | A directory of which lab accepts which test, and routing that uses it to send each order to the right lab automatically: the Content-Based Router, Message Dispatcher, Message Filter, Messaging Bridge and Gossip patterns |
+| 10 | [Specimen Tracking with GS1: Tracking the Wagons](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/10-TrackingTheWagons.html) | Following physical specimens from hospital to hub to lab with GS1 barcodes, location numbers and EPCIS tracking events |
+| 11 | [Topic-Based Subscriptions: Journey Alerts](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/11-JourneyAlerts.html) | Follows on from Chapter 8: who hears each announcement, and how they ask to. How the RIE distributes messages today (Content-Based Router, Recipient List), publish-subscribe and the RIE as a Dynamic Router, and topic-based subscriptions in three steps, with specimen tracking and regional management information as examples |
+{:.grid}
+
+### Part 3: Data and document sharing
+
+*For: Shared care record and HIE teams, ICS and national architects, and anyone securing APIs.*
+
+| Chapter | Title | What it covers |
+|---|---|---|
+| 12 | [API Implementation Patterns](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/12-APIImplementationPatterns.html) | Sharing persisted data and documents through APIs: the REST API (EU Health Data API, IHE MHD), the API Gateway and API Composition, with the National Imaging Registry and radiology consumer use cases |
+| 13 | [Regional Shared Care Records and the Single Patient Record: Reports at the Depot](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/13-SharedCareRecordsAndSPR.html) | Sending diagnostic reports to regional shared care records and the NHS Single Patient Record, including the Unified Genomic Record: message trains marshalled into document trains (PDF, HTML, structured), and the Composition wagon |
+| 14 | [A Genomic Clinical Repository: The Rail Yard](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/14-GenomicClinicalRepository.html) | The FHIR Repository every order and report is copied into, message enrichment of attested reports with stored results, REST access following the EU Health Data API, how it goes deeper than the SPR's Patient Data Manager, and why it is operational, not analytical |
+| 15 | [EU Reports and the NHS England Single Patient Record](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/15-EUReportsAndSPR.html) | An executive view of imaging (NIR), pathology (NHS Pathology) and genomic (UGR) reports sent to the SPR as FHIR Documents following the HL7 Europe Imaging and Laboratory Report standards. Part 1 covers the report as narrative: the sections of each Composition, and the narrative in HL7 v2 coded by section. Part 2 adds structured data: archetypes on each section, and pathology discrete results. The same patterns are then shown in the EU Hospital Discharge Report and the International Patient Summary |
+| 16 | [Security Considerations](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/16-SecurityConsiderations.html) | Encryption, authentication, OAuth2 authorisation (IHE IUA), scopes, audit logging (IHE BALP) and consent |
+{:.grid}
+
+### Part 4: Data engineering: from messages to data
+
+*For: Data engineers, analysts, performance and commissioning teams, researchers, and the software engineers whose systems feed them.*
+
+| Chapter | Title | What it covers |
+|---|---|---|
+| 17 | [Data Engineering: Domains, Contracts and APIs on the Railway](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/17-DataEngineering.html) | For data engineers: the earlier parts' messages, events and APIs in ETL terms; Domain Driven Design and data mesh as the same domain approach; FHIR profiles as data contracts; the NHS Data Dictionary as the common root; data and document APIs as the main link |
+| 18 | [Data Pipelines from Files to FHIR: Loading the Wagons](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/18-DataPipelines.html) | CSVs, VCFs and spreadsheets loaded onto the network's wagons: extract, map, validate against the profile, load. Worked examples: an order from a CSV, test results from a VCF, and the Test Directory CodeSystems |
+| 19 | [From Free Text to Coded Data: Labelling the Wagons](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/19-StructuredData.html) | Why coded data is where the two sides depend on each other: structuring free-text cytogenetics, SNOMED CT to HPO, and a coded genomic outcome back onto the EPR problem list |
+| 20 | [Monitoring Network Performance: Data Engineering with NDRS, FDP and OMOP](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/20-MonitoringNetworkPerformance.html) | Monitoring turnaround from copies of the network's traffic, and the downstream registries and data platforms that reuse its data |
+{:.grid}
+
+### Part 5: EHR standards: data capture in applications
+
+*For: Clinical informaticians, business analysts and application developers.*
+
+| Chapter | Title | What it covers |
+|---|---|---|
+| 21 | [Informatics Models](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/21-InformaticsModels.html) | Two kinds of model for the same data: informatics models (compositions, archetypes and templates, logical models, and the spreadsheets BAs and project staff use) and implementation models (HL7 v2, FHIR profiles, Questionnaires, APIs), joined by a logical model mapped to each |
+| 22 | [The Order Entry Form](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/22-OrderEntryForm.html) | Where the order starts: paper request forms that travel with the specimen, electronic forms defined once as FHIR Questionnaires or openEHR templates, pre-population from the EPR (SDC `$populate`), and extraction into the wagons (`$extract`, `OML_O21`) |
+{:.grid}
+
+### Part 6: Across all four
+
+*For: Architects and NHS England.*
+
+| Chapter | Title | What it covers |
+|---|---|---|
+| 23 | [Informatics Issues for NHS England](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/23-InformaticsIssues.html) | Issues found along the clinical pathway and across NHS England services, with recommendations, written for discussion with NHS England |
+| 24 | [Terminology Patterns: Translating Codes and Units](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/24-TerminologyPatterns.html) | Six patterns, simplest first: Lookup Table (local codes to SNOMED CT, LOINC and UCUM); Value Set (which standard codes a field may carry); Concept Map (shared maps, such as standard codes to the MDS); Terminology Service (IHE SVCM `ITI-101`); External Terminology Service (`ITI-99`); and AI-Assisted Mapping for building the maps. Use cases: NPEx and SNOMED CT PaLM, GM Pathology and Snoflake; and where national bodies can reduce technical debt. A specimen type, a tumour cell content Observation and its UCUM unit as examples, simplest pattern first |
+{:.grid}
+
+### Annexes
+
+*Reference material.*
+
+| Annex | Title | What it covers |
+|---|---|---|
+| A | [Identifiers and Codes, the Links Between the Models](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/AnnexA-IdentifiersAndCodes.html) | How HL7 v2, the NW Genomics and Interweave FHIR IGs, GP Connect and the NHS FDP Canonical Data Model hold the key identifiers (NHS Number, MRN, spell, placer and filler, accession, UBRN, PPID, ODS) and national code systems: the join keys between operational and analytic models |
+{:.grid}

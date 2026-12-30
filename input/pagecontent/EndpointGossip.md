@@ -9,7 +9,7 @@ Each Regional Integration Engine (RIE) knows the `Endpoint`s it routes to: its T
 
 Nothing is ever written into another RIE: a peer only answers reads. That is also what makes it acceptable to a national service such as NHS England, which only has to answer a search.
 
-This is the [Gossip pattern](exchange.html#14-gossip-every-engine-learns-every-route) of the Diagnostic Integration Patterns: in the [Diagnostic 'Rail' Network](DiagnosticRailNetwork.html#a-new-station-or-a-train-that-no-longer-stops), each company prints numbered notices of its own timetable changes, a new station served or a train that no longer stops, and every company passes on every notice it holds, so all of them hear of a change with no central office.
+This is the [Gossip pattern](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/09-DirectoryServicesAndRouting.html#14-gossip-every-engine-learns-every-route) of the [Health Interoperability Handbook](handbook.html): in the [Diagnostic 'Rail' Network](https://kevinmayfield.github.io/HealthInteroperabilityHandbook/01-DiagnosticRailNetwork.html#a-new-station-or-a-train-that-no-longer-stops), each company prints numbered notices of its own timetable changes, a new station served or a train that no longer stops, and every company passes on every notice it holds, so all of them hear of a change with no central office.
 
 ### Actors
 

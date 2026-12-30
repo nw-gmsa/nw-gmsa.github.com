@@ -156,23 +156,8 @@ pages:
   architecture.md:
     title: Architecture
     generation: markdown
-  exchange.md:
-    title: Diagnostic Integration Patterns
-    generation: markdown
-  APIPatterns.md:
-    title: Diagnostic API Patterns
-    generation: markdown
-  DiagnosticRailNetwork.md:
-    title: "Diagnostic 'Rail' Network"
-    generation: markdown
-  ProcessModels.md:
-    title: Process Models
-    generation: markdown
-  InformaticsModels.md:
-    title: Informatics and Implementation Models
-    generation: markdown
-  EUReportsAndSPR.md:
-    title: EU Reports and the NHS England Single Patient Record
+  handbook.md:
+    title: Health Interoperability Handbook
     generation: markdown
   diagnostic-core.md:
     title: Diagnostic Model Overview
@@ -354,7 +339,6 @@ menu:
  #  Patient Administration (PAM): PAM.html
 
   Interfaces (Volume 2):
- ##   Exchange Overview: exchange.html
  ##   Placer Order Management [LAB-1] HL7 FHIR: LAB-1.html
 ##    Filler Order Management [LAB-2]: LAB-2.html
 ##    Order Results Management [LAB-3] HL7 FHIR: LAB-3.html
@@ -388,12 +372,8 @@ menu:
     HL7 FHIR R4: artifacts.html
     HL7 v2.5.1: hl7v2.html
     IHE XDS.b/MHD: StructureDefinition-DocumentReference.html
-  Diagnostic Interoperability Handbook:
-    Diagnostic 'Rail' Network: DiagnosticRailNetwork.html
-    Process Models: ProcessModels.html
-    Informatics and Implementation Models: InformaticsModels.html
-    Diagnostic Integration Patterns: exchange.html
-    Diagnostic API Patterns: APIPatterns.html
+  Developer:
+    Health Interoperability Handbook: handbook.html
     Appendix A - Environments and Testing: testing.html
     Appendix B - FHIR Validation: testing-resources.html
     Appendix C - Developer Guides: DeveloperGuides.html
